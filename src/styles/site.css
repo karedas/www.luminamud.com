@@ -912,7 +912,24 @@
     margin-left: 0;
   }
   .hero-painting {
-    opacity: 0.35;
+    opacity: 0.8;
+    filter: saturate(1) contrast(1.05) brightness(0.9);
+  }
+  .hero-painting::after {
+    background:
+      radial-gradient(
+        ellipse 60% 50% at 50% 45%,
+        transparent 0%,
+        rgba(5, 6, 11, 0.2) 60%,
+        rgba(5, 6, 11, 0.7) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(5, 6, 11, 0.1) 0%,
+        rgba(5, 6, 11, 0.2) 50%,
+        rgba(5, 6, 11, 0.6) 85%,
+        rgba(5, 6, 11, 0.9) 100%
+      );
   }
   .section,
   .pillars-section,
