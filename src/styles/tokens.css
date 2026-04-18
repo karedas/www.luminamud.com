@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --lumina-ink: #05060b;
+  --lumina-bg: #0a0c17;
+  --lumina-panel: #111427;
+  --lumina-panel-2: #171a30;
+  --lumina-field: #0c0e1a;
+  --lumina-border: #1f2340;
+  --lumina-border-soft: #151831;
+
+  --lumina-gold: #d4a84b;
+  --lumina-gold-hi: #f5d27a;
+  --lumina-gold-lo: #9a7624;
+  --lumina-gold-dim: #6e5318;
+  --lumina-gold-glow: rgba(212, 168, 75, 0.35);
+
+  --lumina-fg: #e8e3d4;
+  --lumina-fg-muted: #b6ae98;
+  --lumina-fg-dim: #7a735e;
+  --lumina-fg-gold: #e6c573;
+
+  --lumina-success: #6dda68;
+  --lumina-danger: #fe6442;
+  --lumina-info: #5dc4ff;
+  --lumina-rare: #cf25df;
+
+  --font-display: 'Cinzel', 'Trajan Pro', 'Cormorant SC', serif;
+  --font-serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --shadow-panel: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 2px 0 rgba(212, 168, 75, 0.05) inset;
+  --shadow-gold: 0 0 0 1px rgba(212, 168, 75, 0.35), 0 8px 24px -6px rgba(212, 168, 75, 0.25);
+  --shadow-inset:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#05060b" />
+
+    <title>Lumina — Frammenti dell'ignoto</title>
+    <meta
+      name="description"
+      content="Lumina è un gioco di ruolo testuale in un mondo fantasy vivo e dettagliato. Forgia la tua storia, raccogli frammenti dell'ignoto, varca la soglia del regno."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lumina — Frammenti dell'ignoto" />
+    <meta
+      property="og:description"
+      content="Un gioco di ruolo testuale in un mondo fantasy vivo e dettagliato."
+    />
+    <meta property="og:image" content="/assets/art-altar-crystal.png" />
+    <meta property="og:url" content="https://www.luminamud.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="#" class="nav-brand">
+        <img src="/assets/logo.png" alt="Lumina" />
+        <span class="wm">LUMINA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#il-mondo">Il Mondo</a>
+        <a href="#pilastri">Pilastri</a>
+        <a href="#classi">Classi</a>
+        <a href="#iniziare">Come Iniziare</a>
+      </div>
+      <a href="#" data-play class="btn-enter">Entra nel Regno</a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-sky"></div>
+      <div class="nebula"></div>
+      <div class="stars"></div>
+      <div class="stars-2"></div>
+      <div class="stars-3"></div>
+      <div class="hero-painting"></div>
+      <div class="embers" id="embers"></div>
+
+      <div class="hero-content">
+        <img src="/assets/logo.png" class="hero-crystal" alt="" />
+        <h1 class="hero-wordmark">LUMINA</h1>
+        <div class="hero-tagline">Frammenti dell'ignoto</div>
+
+        <div class="rune-divider">◆</div>
+
+        <p class="hero-desc">
+          Un gioco di ruolo testuale in un mondo fantasy vivo e dettagliato. Forgia la tua storia in
+          terre che respirano, tra chi scrive cronache attorno al fuoco e chi custodisce segreti
+          dimenticati dal tempo.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#" data-play class="btn-primary">Entra nel Regno</a>
+          <a href="#il-mondo" class="btn-secondary">Scopri il Mondo</a>
+        </div>
+      </div>
+
+      <div class="scroll-hint">Scendi ◆ Verso le Terre</div>
+    </section>
+
+    <section class="section" id="il-mondo">
+      <div class="about">
+        <div class="about-image">
+          <img
+            src="/assets/art-torchbearer.png"
+            alt="Un viandante con torcia esplora antiche rovine sotterranee"
+          />
+        </div>
+        <div class="about-text">
+          <div class="eyebrow-block">Il Mondo</div>
+          <h2 class="section-title">Terre che si scrivono con le tue gesta</h2>
+          <p>
+            Lumina è un <em>MUD</em>. Un mondo fatto di parole. Nessun poligono, nessuna animazione:
+            soltanto la descrizione di ciò che ti circonda, la voce di chi ti sta accanto, e la tua
+            scelta di cosa dire, fare, diventare.
+          </p>
+          <p>
+            Dove gli altri giochi mostrano, Lumina racconta. Dove gli altri cronometrano, Lumina
+            attende. Il regno è grande quanto la tua immaginazione è disposta a seguirlo. Ogni
+            <em>frammento dell'ignoto</em> che strapperai al silenzio diventerà parte della sua
+            storia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars-section" id="pilastri">
+      <div class="pillars-wrap">
+        <div class="pillars-head">
+          <div class="eyebrow-block">Ciò che ci distingue</div>
+          <h2 class="section-title">Tre pilastri, un regno</h2>
+          <p>Quello che troverai a Lumina, e che altrove non si dà più.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">I</div>
+            <div class="pillar-glyph">❦</div>
+            <h3>Interpretazione</h3>
+            <p>
+              Il roleplay è il cuore di Lumina. Il tuo personaggio ha una cultura, una classe, un
+              corpo e una voce. Ogni riga che scrivi ne forgia la leggenda.
+            </p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">II</div>
+            <div class="pillar-glyph">✦</div>
+            <h3>Mondo Vivo</h3>
+            <p>
+              Fiumi, strade, mura, ponti: le terre di Lumina sono tessute con mappe reali. Ciò che
+              fai modifica il tessuto del regno, e resta.
+            </p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">III</div>
+            <div class="pillar-glyph">◆</div>
+            <h3>Comunità</h3>
+            <p>
+              Un gioco testuale vive di chi lo scrive con te. A Lumina trovi viandanti, compagni
+              d'arme e custodi di storie. Non avatar, ma persone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="classes-section" id="classi">
+      <div class="eyebrow-block">Le Quattro Vie</div>
+      <h2 class="section-title">Scegli chi sarai</h2>
+      <p>Ogni viandante entra nel regno per una porta. Qual è la tua?</p>
+
+      <div class="classes">
+        <div class="class-card">
+          <div class="class-glyph">⚔</div>
+          <div class="class-name">Combattente</div>
+          <div class="class-desc">Acciaio, sangue, onore. Vive dove gli altri fuggono.</div>
+        </div>
+        <div class="class-card">
+          <div class="class-glyph">✦</div>
+          <div class="class-name">Esploratore</div>
+          <div class="class-desc">Conosce sentieri che nessuno ha camminato prima.</div>
+        </div>
+        <div class="class-card">
+          <div class="class-glyph">❦</div>
+          <div class="class-name">Studioso</div>
+          <div class="class-desc">Cerca nei libri ciò che il mondo ha dimenticato.</div>
+        </div>
+        <div class="class-card">
+          <div class="class-glyph">◆</div>
+          <div class="class-name">Lavoratore</div>
+          <div class="class-desc">Le sue mani costruiscono ciò che gli altri abitano.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="start-section" id="iniziare">
+      <div class="start-wrap">
+        <div class="eyebrow-block">Come Iniziare</div>
+        <h2 class="section-title">Tre soglie ti separano dal regno</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">I</div>
+            <h3>Crea un Accesso</h3>
+            <p>Una email, una parola d'ordine. Niente moduli. Niente abbonamenti.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">II</div>
+            <h3>Forgia un Personaggio</h3>
+            <p>Scegli nome, aspetto, classe e cultura. Gli altri ti vedranno così.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">III</div>
+            <h3>Varca la Soglia</h3>
+            <p>Il regno è aperto. Le tue gesta iniziano dal respiro successivo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <img src="/assets/logo.png" class="final-cta-crystal" alt="" />
+      <h2>Il regno ti attende</h2>
+      <div class="tagline">Frammenti dell'ignoto, da raccogliere</div>
+      <a href="#" data-play class="btn-primary">Entra nel Regno</a>
+    </section>
+
+    <footer class="site-footer">
+      <a href="#" class="nav-brand">
+        <img src="/assets/logo.png" alt="" style="width: 24px; height: 24px" />
+        <span class="wm">LUMINA</span>
+      </a>
+      <div class="copy">© Lumina-Mud-Team. Frammenti dell'ignoto</div>
+      <div class="links">
+        <a href="#il-mondo">Il Mondo</a>
+        <a href="#pilastri">Pilastri</a>
+        <a href="#classi">Classi</a>
+        <a href="#iniziare">Iniziare</a>
+      </div>
+    </footer>
+  </body>
+</html>
