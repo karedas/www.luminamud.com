@@ -998,6 +998,20 @@
   transform: translateX(-50%) translateY(0);
 }
 
+/* Flip the tooltip below for the nav-mounted CTA so it never clips
+   above the fixed navbar / viewport edge. */
+.btn-enter[data-gate]::after {
+  bottom: auto;
+  top: calc(100% + 12px);
+}
+
+.btn-enter[data-gate]::before {
+  bottom: auto;
+  top: calc(100% + 6px);
+  border-top-color: transparent;
+  border-bottom-color: var(--lumina-gold-dim);
+}
+
 @media (max-width: 600px) {
   [data-gate]::after {
     white-space: normal;
