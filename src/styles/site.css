@@ -175,7 +175,7 @@
 .hero-painting {
   position: absolute;
   inset: 0;
-  background: url('/assets/art-altar-crystal.png') center center / cover no-repeat;
+  background: url('/assets/art-altar-crystal.webp') center center / cover no-repeat;
   filter: saturate(0.95) contrast(1.05) brightness(0.75);
   z-index: 2;
   -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, transparent 100%);
@@ -513,7 +513,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url('/assets/art-cavern-edge.png') center center / cover no-repeat;
+  background: url('/assets/art-cavern-edge.webp') center center / cover no-repeat;
   filter: brightness(0.55) saturate(0.8);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
@@ -705,7 +705,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url('/assets/art-cavern-edge.png') center center / cover no-repeat;
+  background: url('/assets/art-cavern-edge.webp') center center / cover no-repeat;
   filter: brightness(0.35) saturate(0.7);
   transform: scaleX(-1) translateZ(0);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
@@ -799,7 +799,7 @@
   bottom: 0;
   height: 720px;
   z-index: 0;
-  background: url('/assets/art-panorama.jpg') center top / cover no-repeat;
+  background: url('/assets/art-panorama.webp') center top / cover no-repeat;
   filter: brightness(0.75) saturate(0.9) contrast(1.02);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
