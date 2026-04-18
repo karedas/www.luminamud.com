@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
 
 :root {
   --lumina-ink: #05060b;
@@ -25,10 +25,12 @@
   --lumina-info: #5dc4ff;
   --lumina-rare: #cf25df;
 
-  --font-display: 'Cinzel', 'Trajan Pro', 'Cormorant SC', serif;
-  --font-serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
-  --font-body: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'Cinzel', 'Trajan Pro', serif;
+  --font-serif: 'Crimson Text', Georgia, serif;
+  --font-body: 'Crimson Text', Georgia, serif;
   --font-mono: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+
+  --font-size-base: 19px;
 
   --radius-sm: 2px;
   --radius: 4px;

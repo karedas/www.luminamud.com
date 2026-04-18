@@ -8,18 +8,21 @@ The game client lives at [play.luminamud.com](https://play.luminamud.com). This 
 
 - [Vite](https://vitejs.dev/) — build and dev server
 - TypeScript (strict) — progressive enhancement script
-- ESLint 9 (flat config, type-checked) + Prettier
+- [Biome](https://biomejs.dev/) — linter + formatter
+- pnpm — package manager
 - Deployed to Netlify
 
 ## Scripts
 
 ```bash
-npm install
-npm run dev          # start dev server
-npm run build        # typecheck + production build to dist/
-npm run preview      # preview the production build
-npm run lint         # lint .ts files
-npm run format       # run Prettier over the tree
+pnpm install
+pnpm dev            # start dev server
+pnpm build          # typecheck + production build to dist/
+pnpm preview        # preview the production build
+pnpm lint           # lint (Biome)
+pnpm format         # format (Biome, writes changes)
+pnpm check          # lint + format + apply safe fixes
+pnpm ci             # CI-safe check (no writes, non-zero exit on issues)
 ```
 
 ## Structure

@@ -1,13 +1,17 @@
-import './styles/tokens.css';
-import './styles/base.css';
-import './styles/site.css';
-
-const PLAY_URL = 'https://play.luminamud.com';
 const EMBER_COUNT = 18;
+const GATE_REVEAL_MS = 2600;
 
-function wirePlayLinks(): void {
-  for (const anchor of document.querySelectorAll<HTMLAnchorElement>('[data-play]')) {
-    anchor.href = PLAY_URL;
+function wireGateButtons(): void {
+  for (const anchor of document.querySelectorAll<HTMLAnchorElement>('[data-gate]')) {
+    anchor.setAttribute('role', 'button');
+    anchor.setAttribute('aria-disabled', 'true');
+    anchor.addEventListener('click', (event) => {
+      event.preventDefault();
+      anchor.classList.add('is-sealed');
+      window.setTimeout(() => {
+        anchor.classList.remove('is-sealed');
+      }, GATE_REVEAL_MS);
+    });
   }
 }
 
@@ -30,7 +34,7 @@ function wireHeroParallax(painting: HTMLElement): void {
   const update = (): void => {
     const y = window.scrollY;
     if (y < window.innerHeight) {
-      painting.style.transform = `translateY(${(y * 0.2).toString()}px)`;
+      painting.style.transform = `translate3d(0, ${(y * 0.2).toString()}px, 0)`;
     }
     ticking = false;
   };
@@ -47,10 +51,11 @@ function wireHeroParallax(painting: HTMLElement): void {
 }
 
 function init(): void {
-  wirePlayLinks();
+  wireGateButtons();
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const embersContainer = document.getElementById('embers');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (embersContainer && !prefersReducedMotion) {
     spawnEmbers(embersContainer);
   }

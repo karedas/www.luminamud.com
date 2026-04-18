@@ -14,9 +14,9 @@ body {
 body {
   background: var(--lumina-ink);
   color: var(--lumina-fg);
-  font-family: var(--font-serif);
-  font-size: 17px;
-  line-height: 1.55;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -102,4 +102,9 @@ hr.rune {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--lumina-gold-dim), transparent);
   margin: 2em 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }

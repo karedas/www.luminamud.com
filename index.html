@@ -25,12 +25,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+    <link rel="stylesheet" href="/src/styles/index.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <nav class="nav">
       <a href="#" class="nav-brand">
-        <img src="/assets/logo.png" alt="Lumina" />
+        <img src="/assets/logo.png" alt="Lumina" width="28" height="28" />
         <span class="wm">LUMINA</span>
       </a>
       <div class="nav-links">
@@ -39,7 +40,7 @@
         <a href="#classi">Classi</a>
         <a href="#iniziare">Come Iniziare</a>
       </div>
-      <a href="#" data-play class="btn-enter">Entra nel Regno</a>
+      <a href="#" data-gate class="btn-enter">Entra nel Regno</a>
     </nav>
 
     <section class="hero">
@@ -52,7 +53,15 @@
       <div class="embers" id="embers"></div>
 
       <div class="hero-content">
-        <img src="/assets/logo.png" class="hero-crystal" alt="" />
+        <img
+          src="/assets/logo.png"
+          class="hero-crystal"
+          alt=""
+          width="96"
+          height="96"
+          fetchpriority="high"
+          decoding="async"
+        />
         <h1 class="hero-wordmark">LUMINA</h1>
         <div class="hero-tagline">Frammenti dell'ignoto</div>
 
@@ -65,7 +74,7 @@
         </p>
 
         <div class="hero-ctas">
-          <a href="#" data-play class="btn-primary">Entra nel Regno</a>
+          <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
           <a href="#il-mondo" class="btn-secondary">Scopri il Mondo</a>
         </div>
       </div>
@@ -79,6 +88,10 @@
           <img
             src="/assets/art-torchbearer.png"
             alt="Un viandante con torcia esplora antiche rovine sotterranee"
+            width="800"
+            height="1000"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="about-text">
@@ -192,15 +205,15 @@
     </section>
 
     <section class="final-cta">
-      <img src="/assets/logo.png" class="final-cta-crystal" alt="" />
+      <img src="/assets/logo.png" class="final-cta-crystal" alt="" width="80" height="80" />
       <h2>Il regno ti attende</h2>
       <div class="tagline">Frammenti dell'ignoto, da raccogliere</div>
-      <a href="#" data-play class="btn-primary">Entra nel Regno</a>
+      <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
     </section>
 
     <footer class="site-footer">
       <a href="#" class="nav-brand">
-        <img src="/assets/logo.png" alt="" style="width: 24px; height: 24px" />
+        <img src="/assets/logo.png" alt="" width="24" height="24" />
         <span class="wm">LUMINA</span>
       </a>
       <div class="copy">© Lumina-Mud-Team. Frammenti dell'ignoto</div>
@@ -209,6 +222,12 @@
         <a href="#pilastri">Pilastri</a>
         <a href="#classi">Classi</a>
         <a href="#iniziare">Iniziare</a>
+        <a
+          href="https://discord.com/channels/1152648098393362453/1164277028401467422"
+          target="_blank"
+          rel="noopener"
+          >Discord</a
+        >
       </div>
     </footer>
   </body>
