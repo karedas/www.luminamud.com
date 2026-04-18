@@ -123,7 +123,8 @@
 .stars-3::before {
   content: '';
   position: absolute;
-  inset: -50%;
+  inset: 0;
+  will-change: opacity;
   background-image:
     radial-gradient(1px 1px at 20px 30px, #e8e3d4 50%, transparent 50%),
     radial-gradient(1px 1px at 40px 70px, #d4a84b 50%, transparent 50%),
@@ -169,7 +170,6 @@
     radial-gradient(ellipse 45% 35% at 18% 65%, rgba(120, 70, 150, 0.18), transparent 70%),
     radial-gradient(ellipse 35% 30% at 82% 40%, rgba(200, 130, 60, 0.14), transparent 70%),
     radial-gradient(ellipse 25% 20% at 50% 80%, rgba(90, 50, 30, 0.2), transparent 70%);
-  filter: blur(4px);
 }
 
 .hero-painting {
@@ -178,8 +178,6 @@
   background: url('/assets/art-altar-crystal-02.webp') center center / cover no-repeat;
   filter: saturate(0.95) contrast(1.05) brightness(0.75);
   z-index: 2;
-  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, transparent 100%);
   will-change: transform;
   transform: translate3d(0, 0, 0);
 }
@@ -192,15 +190,15 @@
     radial-gradient(
       ellipse 55% 45% at 50% 45%,
       transparent 0%,
-      rgba(5, 6, 11, 0.35) 55%,
-      rgba(5, 6, 11, 0.8) 100%
+      rgba(5, 6, 11, 0.45) 55%,
+      rgba(5, 6, 11, 0.95) 95%
     ),
     linear-gradient(
       180deg,
-      rgba(5, 6, 11, 0.15) 0%,
-      rgba(5, 6, 11, 0.25) 40%,
-      rgba(5, 6, 11, 0.7) 80%,
-      rgba(5, 6, 11, 0.95) 100%
+      rgba(5, 6, 11, 0.2) 0%,
+      rgba(5, 6, 11, 0.3) 40%,
+      rgba(5, 6, 11, 0.75) 80%,
+      rgba(5, 6, 11, 0.98) 100%
     );
 }
 
@@ -221,6 +219,7 @@
   box-shadow: 0 0 6px 2px rgba(245, 210, 122, 0.6);
   animation: rise linear infinite;
   opacity: 0;
+  will-change: transform, opacity;
 }
 
 @keyframes rise {
@@ -903,9 +902,6 @@
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
   .nav {
-    padding: 16px 24px;
-  }
-  .nav-links {
     display: none;
   }
   .hero-content {
