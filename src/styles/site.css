@@ -175,7 +175,7 @@
 .hero-painting {
   position: absolute;
   inset: 0;
-  background: url('/assets/art-altar-crystal.webp') center center / cover no-repeat;
+  background: url('/assets/art-altar-crystal-02.webp') center center / cover no-repeat;
   filter: saturate(0.95) contrast(1.05) brightness(0.75);
   z-index: 2;
   -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, transparent 100%);
