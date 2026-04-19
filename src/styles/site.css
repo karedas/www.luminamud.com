@@ -849,10 +849,36 @@
 }
 
 .site-footer .copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 16px;
   color: var(--lumina-fg-muted);
+}
+
+.site-footer .copy .discord-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lumina-fg-gold);
+  transition: color 0.15s;
+  border: none;
+}
+
+.site-footer .copy .discord-icon:hover {
+  color: var(--lumina-gold-hi);
+}
+
+.site-footer .copy .discord-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.site-footer .copy > span {
+  padding-left: 12px;
+  border-left: 1px solid var(--lumina-border-soft);
 }
 
 .site-footer .links {
@@ -873,13 +899,6 @@
   color: var(--lumina-gold-hi);
 }
 
-.site-footer .links a[href*="discord.gg"] {
-  color: #5865f2;
-}
-
-.site-footer .links a[href*="discord.gg"]:hover {
-  color: #7983f5;
-}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
