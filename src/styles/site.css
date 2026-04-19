@@ -54,42 +54,6 @@
   color: var(--lumina-gold-hi);
 }
 
-.btn-enter {
-  font-family: var(--font-display);
-  font-size: 13px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: #1a140a;
-  background: linear-gradient(
-    180deg,
-    var(--lumina-gold-hi) 0%,
-    var(--lumina-gold) 55%,
-    var(--lumina-gold-lo) 100%
-  );
-  padding: 12px 24px;
-  border: 1px solid var(--lumina-gold-lo);
-  border-radius: 3px;
-  cursor: pointer;
-  box-shadow:
-    0 0 0 1px rgba(245, 210, 122, 0.15) inset,
-    0 10px 24px -10px rgba(212, 168, 75, 0.55);
-  transition:
-    transform 0.15s,
-    box-shadow 0.2s;
-  text-decoration: none;
-}
-
-.btn-enter:hover {
-  box-shadow:
-    0 0 0 1px rgba(245, 210, 122, 0.35) inset,
-    0 14px 30px -10px rgba(245, 210, 122, 0.7);
-}
-
-.btn-enter:active {
-  transform: translateY(1px);
-}
-
 /* ===== HERO ===== */
 .hero {
   position: relative;
@@ -861,12 +825,22 @@
 .site-footer {
   padding: 40px 56px;
   border-top: 1px solid var(--lumina-border-soft);
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  flex-wrap: wrap;
   gap: 16px;
   background: #04050a;
+}
+
+.site-footer > .nav-brand {
+  justify-self: start;
+}
+.site-footer > .copy {
+  justify-self: center;
+  text-align: center;
+}
+.site-footer > .links {
+  justify-self: end;
 }
 
 .site-footer .nav-brand .wm {
@@ -897,6 +871,14 @@
 
 .site-footer .links a:hover {
   color: var(--lumina-gold-hi);
+}
+
+.site-footer .links a[href*="discord.gg"] {
+  color: #5865f2;
+}
+
+.site-footer .links a[href*="discord.gg"]:hover {
+  color: #7983f5;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -944,10 +926,12 @@
     grid-template-columns: 1fr;
   }
   .site-footer {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
     padding: 32px 24px;
-    text-align: center;
+  }
+  .site-footer > .nav-brand,
+  .site-footer > .links {
+    justify-self: center;
   }
   .scroll-hint {
     display: none;
@@ -1013,20 +997,6 @@
 [data-gate].is-sealed::before {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-/* Flip the tooltip below for the nav-mounted CTA so it never clips
-   above the fixed navbar / viewport edge. */
-.btn-enter[data-gate]::after {
-  bottom: auto;
-  top: calc(100% + 12px);
-}
-
-.btn-enter[data-gate]::before {
-  bottom: auto;
-  top: calc(100% + 6px);
-  border-top-color: transparent;
-  border-bottom-color: var(--lumina-gold-dim);
 }
 
 @media (max-width: 600px) {
