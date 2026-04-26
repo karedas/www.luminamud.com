@@ -153,9 +153,9 @@ body.reame-page {
 /* Panoramic lore hero. The image breathes full-bleed; the bottom edge has a curved dark vignette. */
 .reame-page .hero {
   position: relative;
-  height: 40vh;
+  height: 80vh;
   min-height: 320px;
-  max-height: 480px;
+  max-height: none;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
@@ -963,9 +963,9 @@ body.reame-page {
     padding: 64px 24px 80px;
   }
   .reame-page .hero {
-    height: 40vh;
+    height: 80vh;
     min-height: 280px;
-    max-height: 400px;
+    max-height: none;
   }
   .reame-page .hero-tag {
     padding: 0 24px 22px;
