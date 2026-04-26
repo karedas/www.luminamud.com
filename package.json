@@ -15,6 +15,7 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --write .",
+    "fix": "pnpm run check",
     "check:ci": "biome ci ."
   },
   "devDependencies": {
