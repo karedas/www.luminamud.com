@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Il Reame Eterno · Lumina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#05060b" />
+<link rel="stylesheet" href="/src/styles/index.css" />
+<script type="module" src="/src/main.ts"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  body { background: #05060b; min-height: 100vh; color: var(--lumina-fg); }
+
+  /* ===== NAV ===== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 56px;
+    background: linear-gradient(180deg, rgba(5,6,11,0.85), rgba(5,6,11,0));
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-brand img { width: 28px; height: 28px; filter: drop-shadow(0 0 10px rgba(212,168,75,0.4)); }
+  .nav-brand .wm {
+    font-family: var(--font-display); font-weight: 600;
+    letter-spacing: 0.32em; font-size: 17px; color: var(--lumina-fg-gold);
+  }
+  .nav-links { display: flex; gap: 40px; align-items: center; }
+  .nav-links a {
+    font-family: var(--font-display); font-size: 13px;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--lumina-fg-muted); text-decoration: none;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--lumina-gold-hi); }
+
+  /* ===== HERO COMPATTO (solo immagine) ===== */
+  .hero {
+    position: relative;
+    height: 44vh; min-height: 320px; max-height: 440px;
+    overflow: hidden;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: url('/assets/xandria-hero.jpg') center 35% / cover no-repeat;
+    transform: scale(1.04);
+    animation: heroBreath 22s ease-in-out infinite alternate;
+  }
+  @keyframes heroBreath {
+    from { transform: scale(1.02); }
+    to   { transform: scale(1.07); }
+  }
+  .hero-vignette {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(5,6,11,0.55) 0%, rgba(5,6,11,0.2) 35%, rgba(5,6,11,0.7) 85%, rgba(5,6,11,1) 100%),
+      radial-gradient(ellipse 70% 90% at 50% 0%, rgba(255,228,158,0.18), transparent 70%);
+  }
+  .hero-tag {
+    position: relative; z-index: 2;
+    width: 100%;
+    padding: 0 56px 36px;
+    max-width: 1280px; margin: 0 auto;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.45em; text-transform: uppercase;
+    color: var(--lumina-gold);
+    margin-bottom: 10px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; height: 1px; width: 56px;
+    background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+  }
+  .hero-eyebrow::after { background: linear-gradient(270deg, transparent, var(--lumina-gold-dim)); }
+  .hero-title {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(26px, 2.8vw, 38px);
+    letter-spacing: 0.10em;
+    color: var(--lumina-fg-gold);
+    margin: 0;
+    background: linear-gradient(180deg, #fbe8b3 0%, #f5d27a 40%, #d4a84b 80%, #8a6520 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 60px rgba(245,210,122,0.3);
+    line-height: 1.15;
+  }
+
+  /* ===== LAYOUT CENTRATO ===== */
+  .doc {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 64px 32px 40px;
+  }
+
+  /* TOC orizzontale in alto */
+  .toc {
+    text-align: center;
+    padding-bottom: 40px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--lumina-border-soft);
+  }
+  .toc-eyebrow {
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--lumina-gold);
+    margin-bottom: 22px;
+  }
+  .toc-list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 8px 4px;
+  }
+  .toc-list li { margin: 0; padding: 0; }
+  .toc-list a {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    padding: 4px 9px;
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--lumina-fg-muted);
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    transition: color .2s, background .2s;
+    white-space: nowrap;
+    background: transparent;
+  }
+  .toc-list a:hover {
+    color: var(--lumina-fg-gold);
+    border-color: transparent;
+  }
+  .toc-list a.active {
+    color: var(--lumina-fg-gold);
+    border-color: transparent;
+    background: rgba(212,168,75,0.10);
+  }
+  .toc-num {
+    font-family: var(--font-display); font-size: 8px;
+    letter-spacing: 0.32em;
+    color: var(--lumina-gold-dim);
+  }
+  .toc-list a.active .toc-num { color: var(--lumina-gold); }
+  .toc-meta { display: none; }
+
+  /* CONTENT */
+  .content { min-width: 0; }
+  .chapter {
+    padding: 56px 0 64px;
+    border-bottom: 1px solid var(--lumina-border-soft);
+  }
+  .chapter:first-child { padding-top: 0; }
+  .chapter:last-of-type { border-bottom: none; }
+
+  .chapter-num {
+    display: inline-block;
+    font-family: var(--font-display); font-size: 11px;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--lumina-gold);
+    margin-bottom: 14px;
+  }
+  .chapter h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(28px, 2.6vw, 40px);
+    letter-spacing: 0.10em;
+    color: var(--lumina-fg-gold);
+    margin: 0 0 14px;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .chapter h3 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--lumina-fg-gold);
+    margin: 28px 0 12px;
+  }
+  .chapter .deck {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 19px; color: var(--lumina-fg-muted);
+    margin: 0 0 28px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .chapter p {
+    font-family: var(--font-serif); font-size: 18px; line-height: 1.8;
+    color: var(--lumina-fg);
+    margin: 0 0 1em;
+    text-wrap: pretty;
+  }
+  .chapter p em { color: var(--lumina-fg-gold); font-style: italic; }
+  .chapter p strong { color: var(--lumina-fg-gold); font-weight: 600; }
+
+  /* Lead-card del primo capitolo: cosa è il gioco */
+  .lead-card {
+    padding: 28px 32px;
+    background: linear-gradient(180deg, rgba(17,20,39,0.7) 0%, rgba(10,12,23,0.85) 100%);
+    border: 1px solid var(--lumina-border);
+    border-left: 2px solid var(--lumina-gold);
+    border-radius: 4px;
+    margin-bottom: 28px;
+  }
+  .lead-card p {
+    font-size: 19px; margin: 0;
+    color: var(--lumina-fg);
+    text-wrap: pretty;
+  }
+
+  /* Mini-fact-row (solo nel primo capitolo) */
+  .facts {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 28px 0 8px;
+    border-top: 1px solid var(--lumina-border-soft);
+    border-bottom: 1px solid var(--lumina-border-soft);
+  }
+  .fact {
+    padding: 18px 16px;
+    border-right: 1px solid var(--lumina-border-soft);
+  }
+  .fact:last-child { border-right: none; }
+  .fact .k {
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--lumina-gold-dim); margin-bottom: 6px;
+  }
+  .fact .v {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 16px; color: var(--lumina-fg);
+  }
+
+  /* Pantheon: due liste affiancate */
+  .deity-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    margin-top: 20px;
+  }
+  .deity-col h3 {
+    margin-top: 0;
+    font-size: 14px;
+    color: var(--lumina-fg-gold);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--lumina-gold-dim);
+    margin-bottom: 18px;
+  }
+  .deity-col.shadow h3 {
+    color: #d9928a;
+    border-bottom-color: rgba(170,80,70,0.5);
+  }
+  .deity {
+    padding: 14px 0;
+    border-top: 1px dashed var(--lumina-border-soft);
+  }
+  .deity:first-of-type { border-top: none; padding-top: 0; }
+  .deity .name {
+    font-family: var(--font-display); font-size: 13px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--lumina-fg-gold);
+    margin: 0 0 6px;
+  }
+  .deity-col.shadow .deity .name { color: #e8b8af; }
+  .deity p {
+    font-family: var(--font-serif); font-size: 16px; line-height: 1.65;
+    color: var(--lumina-fg-muted); margin: 0;
+  }
+
+  /* Pull-quote */
+  .pull {
+    margin: 36px 0 8px;
+    padding: 28px 36px;
+    border-top: 1px solid var(--lumina-gold-dim);
+    border-bottom: 1px solid var(--lumina-gold-dim);
+  }
+  .pull p {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 21px;
+    color: var(--lumina-fg);
+    line-height: 1.55;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .pull em { color: var(--lumina-fg-gold); }
+
+  /* ===== DESCENT · momento verticale luce->oscurità ===== */
+  .descent {
+    position: relative;
+    margin: 56px calc(50% - 50vw) 0;  /* full-bleed dal contenitore centrato */
+    width: 100vw;
+    overflow: hidden;
+    background: #000;
+  }
+  .descent-stage {
+    position: relative;
+    height: 92vh; min-height: 640px; max-height: 960px;
+    overflow: hidden;
+  }
+  .descent-img {
+    position: absolute; inset: 0;
+    background: url('/assets/abyss-descent.jpg') center top / cover no-repeat;
+  }
+  .descent-img::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg,
+        rgba(5,6,11,0.0) 0%,
+        rgba(5,6,11,0.0) 35%,
+        rgba(5,6,11,0.4) 70%,
+        rgba(5,6,11,0.92) 92%,
+        rgba(5,6,11,1) 100%);
+  }
+  .descent-marker-top {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    z-index: 2; text-align: center;
+  }
+  .descent-marker-top .k {
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.45em; text-transform: uppercase;
+    color: var(--lumina-gold);
+    text-shadow: 0 0 20px rgba(245,210,122,0.6), 0 1px 6px rgba(0,0,0,0.8);
+  }
+  .descent-marker-top .v {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 14px; color: rgba(245,228,180,0.85);
+    margin-top: 4px;
+  }
+  .descent-line {
+    position: absolute; left: 50%; top: 60px; bottom: 220px;
+    width: 1px;
+    background: linear-gradient(180deg,
+      rgba(245,210,122,0.7) 0%,
+      rgba(245,210,122,0.2) 30%,
+      rgba(170,120,90,0.15) 60%,
+      transparent 100%);
+    z-index: 2;
+  }
+  .descent-text {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 60px 32px 56px;
+    z-index: 3;
+    text-align: center;
+  }
+  .descent-text-inner { max-width: 760px; margin: 0 auto; }
+  .descent-marker-bottom {
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.45em; text-transform: uppercase;
+    color: #b86a5c;
+    margin-bottom: 14px;
+  }
+  .descent-text p {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: clamp(20px, 1.9vw, 26px);
+    color: var(--lumina-fg);
+    line-height: 1.55;
+    margin: 0;
+    text-wrap: balance;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+  }
+  .descent-text em { color: var(--lumina-fg-gold); }
+
+  @media (max-width: 980px) {
+    .descent-stage { height: 82vh; min-height: 520px; }
+    .descent-text { padding: 40px 20px 36px; }
+    .descent-line { bottom: 180px; }
+  }
+
+  /* Image figure inline */
+  figure.inline {
+    margin: 28px 0 32px;
+    border: 1px solid var(--lumina-border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  figure.inline img {
+    width: 100%; display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  figure.inline figcaption {
+    padding: 12px 16px;
+    font-family: var(--font-display); font-size: 10px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--lumina-gold-dim);
+    background: #0a0c17;
+    border-top: 1px solid var(--lumina-border);
+  }
+
+  /* End CTA inline */
+  .end {
+    padding: 56px 36px 8px;
+    text-align: center;
+  }
+  .end h3 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(22px, 2.2vw, 30px);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--lumina-fg-gold);
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .end p {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 18px; color: var(--lumina-fg-muted);
+    margin: 0 0 28px;
+  }
+  .btn-primary {
+    font-family: var(--font-display); font-size: 12px;
+    letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600;
+    color: #1a140a;
+    background: linear-gradient(180deg, var(--lumina-gold-hi) 0%, var(--lumina-gold) 55%, var(--lumina-gold-lo) 100%);
+    padding: 14px 32px; border: 1px solid var(--lumina-gold-lo);
+    border-radius: 3px; text-decoration: none; display: inline-block;
+    box-shadow: 0 0 0 1px rgba(245,210,122,0.25) inset,
+                0 14px 28px -12px rgba(212,168,75,0.6);
+  }
+  .btn-secondary {
+    font-family: var(--font-display); font-size: 12px;
+    letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500;
+    color: var(--lumina-fg-gold); text-decoration: none; display: inline-block;
+    background: transparent;
+    padding: 13px 28px; border: 1px solid var(--lumina-gold-dim);
+    border-radius: 3px; margin-left: 12px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding: 40px 56px;
+    border-top: 1px solid var(--lumina-border-soft);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+    background: #05060b;
+  }
+  footer .nav-brand .wm { font-size: 15px; letter-spacing: 0.28em; }
+  footer .copy {
+    font-family: var(--font-serif); font-style: italic; font-size: 16px;
+    color: var(--lumina-fg-muted);
+  }
+  footer .links { display: flex; gap: 32px; }
+  footer .links a {
+    font-family: var(--font-display); font-size: 12px;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--lumina-fg-muted); text-decoration: none;
+  }
+  footer .links a:hover { color: var(--lumina-gold-hi); }
+
+  @media (max-width: 980px) {
+    .nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero-tag { padding: 0 24px 32px; }
+    .doc {
+      padding: 48px 24px 24px;
+    }
+    .deity-grid { grid-template-columns: 1fr; gap: 18px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .fact:nth-child(2) { border-right: none; }
+    footer { flex-direction: column; padding: 32px 24px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV (no CTA) ===== -->
+<nav class="nav">
+  <a href="/" class="nav-brand">
+    <img src="/assets/logo.png" alt="Lumina">
+    <span class="wm">LUMINA</span>
+  </a>
+  <div class="nav-links">
+    <a href="/#il-mondo">Il Mondo</a>
+    <a href="/reame.html" class="active">Il Reame</a>
+    <a href="/#classi">Classi</a>
+    <a href="/#iniziare">Come Iniziare</a>
+  </div>
+  <span></span>
+</nav>
+
+<!-- ===== HERO COMPATTO ===== -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-tag">
+    <div class="hero-eyebrow"><span>L'Ambientazione</span></div>
+    <h1 class="hero-title">Il Reame Eterno</h1>
+  </div>
+</section>
+
+<!-- ===== DOCUMENTO 2 COLONNE ===== -->
+<div class="doc">
+
+  <!-- SIDEBAR sticky -->
+  <aside class="toc" data-screen-label="02 Indice">
+    <div class="toc-eyebrow">◆ Capitoli</div>
+    <ul class="toc-list">
+      <li><a href="#cosa" class="active"><span class="toc-num">I</span>Il Reame</a></li>
+      <li><a href="#ascensione"><span class="toc-num">II</span>L'Ascensione d'Oro</a></li>
+      <li><a href="#risveglio"><span class="toc-num">III</span>Il Tuo Risveglio</a></li>
+      <li><a href="#xandria"><span class="toc-num">IV</span>Xandria, la Capitale</a></li>
+      <li><a href="#pantheon"><span class="toc-num">V</span>Il Pantheon</a></li>
+      <li><a href="#mondo"><span class="toc-num">VI</span>Un Mondo da Esplorare</a></li>
+    </ul>
+
+    <div class="toc-meta">
+      <div class="k">Era</div>
+      <div class="v">L'Ascensione d'Oro</div>
+      <div class="k">Sovrana</div>
+      <div class="v">Krys-Thea II</div>
+      <div class="k">Dottrina</div>
+      <div class="v">La Prima Luce</div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- I · IL REAME -->
+    <article class="chapter" id="cosa" data-screen-label="03 Il Reame">
+      <div class="chapter-num">◆ Capitolo I</div>
+      <h2>Lumina, il Reame Eterno</h2>
+      <p class="deck">
+        "Io sono un frammento del Vascello. Io sono un filo della trama."
+      </p>
+
+      <div class="lead-card">
+        <p>
+          Lumina è il <strong>Reame Eterno</strong>: una terra immensa e sacra, forgiata
+          dalla volontà di Auron come rifugio per i giusti. È interamente recintata dalla
+          titanica <em>Corona Sorda</em>, che segna il confine stesso dell'esistenza, e
+          dominata all'orizzonte dai colossali pilastri magici dei <em>Sette Eterni</em>.
+        </p>
+      </div>
+
+      <p>
+        Sotto la luce di <em>Syrax, la Madre del Giorno</em>, prosperano templi, capitali
+        e ordini cavallereschi. Ma nelle pieghe più profonde del Reame cospirano fazioni
+        nobiliari, eresie segrete e divinità in agguato, mentre ai suoi margini le
+        Ombre della Discordia tentano di corrompere le nostre terre.
+      </p>
+
+      <div class="facts">
+        <div class="fact"><div class="k">◆ Reame</div><div class="v">Lumina, Eterno</div></div>
+        <div class="fact"><div class="k">◆ Capitale</div><div class="v">Xandria</div></div>
+        <div class="fact"><div class="k">◆ Confine</div><div class="v">La Corona Sorda</div></div>
+        <div class="fact"><div class="k">◆ Pilastri</div><div class="v">I Sette Eterni</div></div>
+      </div>
+    </article>
+
+    <!-- II · ASCENSIONE D'ORO -->
+    <article class="chapter" id="ascensione" data-screen-label="04 Ascensione">
+      <div class="chapter-num">◆ Capitolo II</div>
+      <h2>L'Ascensione d'Oro</h2>
+      <p class="deck">
+        Come un'umanità nel fango fu sollevata sopra l'Abisso.
+      </p>
+
+      <p>
+        In un'epoca remota, l'umanità giaceva nel fango di un mondo antico, soffocata
+        dal peccato e dalla corruzione. Vedendo la nostra miseria, <strong>Auron, il
+        Padre Fondatore</strong>, scelse di elevarci. Egli trasse i giusti fuori dal
+        caos, forgiando per noi <em>Lumina, il Reame Eterno</em>: una terra immensa
+        e sacra, benedetta dalla sua volontà.
+      </p>
+
+      <p>
+        Per vegliare sulla nostra esistenza e infondere la vita in questo mondo
+        perfetto, Auron invocò i <strong>Sette Eterni</strong>, divinità celestiali
+        incarnate in colossali pilastri magici che dominano i nostri orizzonti.
+      </p>
+
+      <figure class="inline">
+        <img src="/assets/xandria-skyline.jpg" alt="Il Reame Eterno di Lumina, dominato dai pilastri dei Sette Eterni">
+        <figcaption>◆ Il Reame Eterno, sotto i pilastri dei Sette Eterni</figcaption>
+      </figure>
+    </article>
+
+    <!-- III · RISVEGLIO -->
+    <article class="chapter" id="risveglio" data-screen-label="05 Risveglio">
+      <div class="chapter-num">◆ Capitolo III</div>
+      <h2>Il Tuo Risveglio</h2>
+      <p class="deck">
+        Aprirai gli occhi senza memoria. Non è una maledizione: è un dono.
+      </p>
+
+      <p>
+        La tua avventura inizia nell'oscurità silenziosa dei <em>Templi della Prima
+        Luce</em>. Aprirai gli occhi senza alcun ricordo del tuo passato, del tuo nome
+        o dei tuoi cari. Non disperare, viandante: i <strong>Custodi</strong> ti
+        spiegheranno presto che questa amnesia non è una maledizione, ma il più grande
+        dei doni divini.
+      </p>
+
+      <p>
+        È la magnifica <em>Tabula Rasa</em>, un'opportunità inestimabile concessa per
+        cancellare i peccati della tua vita precedente e iniziare un nuovo cammino in
+        totale purezza. Dopo aver prestato il tuo <strong>Giuramento del Residuo</strong>
+        all'altare, le immense porte di bronzo del tempio si apriranno, inondandoti
+        con la luce abbagliante della tua nuova vita.
+      </p>
+
+      <figure class="inline">
+        <img src="/assets/xandria-cathedral.jpg" alt="Tempio della Prima Luce">
+        <figcaption>◆ Tempio della Prima Luce · Sala del Risveglio</figcaption>
+      </figure>
+    </article>
+
+    <!-- IV · XANDRIA -->
+    <article class="chapter" id="xandria" data-screen-label="06 Xandria">
+      <div class="chapter-num">◆ Capitolo IV</div>
+      <h2>Xandria, la Capitale</h2>
+      <p class="deck">
+        Marmo bianco e oro. Sotto la luce, le ombre più letali del Reame.
+      </p>
+
+      <p>
+        Il tuo primo respiro da individuo libero avverrà a <strong>Xandria</strong>, la
+        sfarzosa metropoli al centro del mondo. È un miracolo architettonico
+        incapsulato in milioni di tonnellate di purissimo marmo bianco, perennemente
+        inondato dal canto e dalla luce di <em>Syrax, la Madre del Giorno</em>.
+      </p>
+
+      <p>
+        Xandria è il dominio incontrastato degli <strong>Integri</strong>, l'élite
+        nobiliare nelle cui vene non scorre sangue mortale, ma purissimo
+        <em>Icore dorato</em>, simbolo del loro diritto divino al governo. A capo di
+        tutti siede la radiosa e infallibile <strong>Regina Krys-Thea II</strong>.
+      </p>
+
+      <p>
+        Ma presta molta attenzione: sotto la bellezza accecante della capitale, le
+        ombre sono letali. Xandria è un nido di vipere intessuto d'oro, dove fazioni
+        minori complottano in silenzio e i temibili Inquisitori, noti come i
+        <em>Mastini di Xandros</em>, pattugliano le strade pronti a estirpare nel
+        sangue ogni sussulto di Eresia. Un passo falso nei corridoi della politica può
+        essere fatale quanto la lama di un nemico.
+      </p>
+
+      <figure class="inline">
+        <img src="/assets/xandria-stairs.jpg" alt="Scalinata Reale di Xandria">
+        <figcaption>◆ Scalinata Reale · Corte degli Integri</figcaption>
+      </figure>
+    </article>
+
+    <!-- V · PANTHEON -->
+    <article class="chapter" id="pantheon" data-screen-label="07 Pantheon">
+      <div class="chapter-num">◆ Capitolo V</div>
+      <h2>Il Pantheon</h2>
+      <p class="deck">
+        Luci protettrici e ombre in agguato. Un solo torto, e cambi padrone.
+      </p>
+
+      <p>
+        Il popolo di Lumina venera ciecamente i <em>Custodi della Grazia</em>, divinità
+        benevole pregate affinché mantengano la terra stabile. Tuttavia, chi esplora
+        dovrà guardarsi dalle <em>Ombre della Discordia</em>, divinità maligne temute
+        per le loro insidie.
+      </p>
+
+      <div class="deity-grid">
+
+        <div class="deity-col">
+          <h3>◆ Custodi della Grazia</h3>
+
+          <div class="deity">
+            <div class="name">Xandros · Dio della Giustizia</div>
+            <p>
+              Patrono della capitale e della legge, la sua mano guida i giudici e gli
+              inquisitori del reame.
+            </p>
+          </div>
+          <div class="deity">
+            <div class="name">Vhrant · Il Gigante Immobile</div>
+            <p>
+              Regge il mondo sulle sue spalle. A lui si prega affinché la terra sotto
+              i piedi non ceda mai.
+            </p>
+          </div>
+        </div>
+
+        <div class="deity-col shadow">
+          <h3>◆ Ombre della Discordia</h3>
+
+          <div class="deity">
+            <div class="name">Mnemora · La Ladra di Memorie</div>
+            <p>
+              Una divinità parassita che si nutre dei ricordi dei mortali per invidia.
+              Se ti perdi nelle nebbie del suo deserto, le <em>Dune Nebbiose</em>, il
+              tuo passato sarà il suo banchetto.
+            </p>
+          </div>
+          <div class="deity">
+            <div class="name">Aelonis · La Silenziosa</div>
+            <p>
+              Portatrice di sventura e di un gelo mortale, domina il Nord spietato, il
+              <em>Gelo Silente</em>, dove le tempeste colpiscono nell'assenza totale
+              di suono.
+            </p>
+          </div>
+          <div class="deity">
+            <div class="name">Khor-Ael · L'Apostata</div>
+            <p>
+              Un tempo guardiano, ha voltato le spalle alla Luce. Risiede agli
+              estremi confini del mondo, tentando deliberatamente di corrompere le
+              nostre terre. È il nemico giurato di ogni pellegrino.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- VI · MONDO -->
+    <article class="chapter" id="mondo" data-screen-label="08 Mondo">
+      <div class="chapter-num">◆ Capitolo VI</div>
+      <h2>Un Mondo da Esplorare</h2>
+      <p class="deck">
+        Dietro la Corona Sorda, un continente intero attende il tuo passo.
+      </p>
+
+      <p>
+        Lumina è un continente sconfinato, interamente recintato da una titanica
+        catena montuosa invalicabile, <strong>La Corona Sorda</strong>, che segna il
+        confine stesso dell'esistenza.
+      </p>
+
+      <p>
+        Che tu scelga di salpare sui galeoni nel placido mare interno de <em>Il Bacino
+        di Xandros</em>, di addentrarti nei misteri delle antiche rovine di
+        <em>Morvanya</em>, o di rischiare la vita a Sud-Est sfidando le aberrazioni
+        della <em>Palude della Carne</em>, dove l'immonda piaga di Zul distorce e fonde
+        la biologia stessa, il tuo destino ti attende.
+      </p>
+
+      <div class="descent">
+        <div class="descent-stage">
+          <div class="descent-img"></div>
+          <div class="descent-marker-top">
+            <div class="k">◆ La Luce</div>
+            <div class="v">Xandria, in superficie</div>
+          </div>
+          <div class="descent-line"></div>
+          <div class="descent-text">
+            <div class="descent-text-inner">
+              <div class="descent-marker-bottom">◆ L'Abisso</div>
+              <p>
+                Sei un <em>frammento del Vascello</em>. Sei un <em>filo della trama</em>.
+                Spetta a te decidere se servire ciecamente la Luce… o osare cercare
+                i segreti proibiti nascosti nelle sue ombre più profonde.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end">
+        <h3>Le porte del tempio si stanno aprendo</h3>
+        <p>Pronuncia il Giuramento del Residuo. Comincia il tuo nuovo cammino.</p>
+        <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
+        <a href="/" class="btn-secondary">Torna alla Home</a>
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer data-screen-label="09 Footer">
+  <a href="/" class="nav-brand">
+    <img src="/assets/logo.png" alt="" style="width:24px;height:24px">
+    <span class="wm">LUMINA</span>
+  </a>
+  <div class="copy">© Lumina-Mud-Team. Frammenti dell'ignoto</div>
+  <div class="links">
+    <a href="/#il-mondo">Il Mondo</a>
+    <a href="/reame.html">Il Reame</a>
+    <a href="#">Cronache</a>
+    <a href="#">Contatti</a>
+  </div>
+</footer>
+
+<script>
+  // Scrollspy: highlight the current chapter in the TOC
+  (function() {
+    const links = document.querySelectorAll('.toc-list a');
+    const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+    function update() {
+      const y = window.scrollY + 200;
+      let active = 0;
+      sections.forEach((s, i) => { if (s && s.offsetTop <= y) active = i; });
+      links.forEach((l, i) => l.classList.toggle('active', i === active));
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+</script>
+
+</body>
+</html>
