@@ -2,125 +2,146 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<title>Il Reame Eterno · Lumina</title>
+<title>Il Reame Sospeso · Lumina</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="theme-color" content="#05060b" />
+<link rel="preload" as="image" href="/assets/xandria-hero.jpg" fetchpriority="high" />
 <link rel="stylesheet" href="/src/styles/index.css" />
 <script type="module" src="/src/main.ts"></script>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; overflow-x: hidden; }
-  body { background: #05060b; min-height: 100vh; color: var(--lumina-fg); }
+  body.reame-page { background: #05060b; min-height: 100vh; color: var(--lumina-fg); }
 
-  /* ===== NAV ===== */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 22px 56px;
-    background: linear-gradient(180deg, rgba(5,6,11,0.85), rgba(5,6,11,0));
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  .reame-page .nav-links a.active {
+    color: var(--lumina-gold-hi);
   }
-  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .nav-brand img { width: 28px; height: 28px; filter: drop-shadow(0 0 10px rgba(212,168,75,0.4)); }
-  .nav-brand .wm {
-    font-family: var(--font-display); font-weight: 600;
-    letter-spacing: 0.32em; font-size: 17px; color: var(--lumina-fg-gold);
-  }
-  .nav-links { display: flex; gap: 40px; align-items: center; }
-  .nav-links a {
-    font-family: var(--font-display); font-size: 13px;
-    letter-spacing: 0.28em; text-transform: uppercase;
-    color: var(--lumina-fg-muted); text-decoration: none;
-  }
-  .nav-links a:hover, .nav-links a.active { color: var(--lumina-gold-hi); }
 
-  /* ===== HERO COMPATTO (solo immagine) ===== */
-  .hero {
+  /* Panoramic lore hero. The image breathes full-bleed; the bottom edge has a curved dark vignette. */
+  .reame-page .hero {
     position: relative;
-    height: 44vh; min-height: 320px; max-height: 440px;
+    height: 40vh; min-height: 320px; max-height: 480px;
     overflow: hidden;
     display: flex; align-items: flex-end; justify-content: center;
   }
-  .hero-bg {
-    position: absolute; inset: 0; z-index: 0;
-    background: url('/assets/xandria-hero.jpg') center 35% / cover no-repeat;
-    transform: scale(1.04);
-    animation: heroBreath 22s ease-in-out infinite alternate;
+  .reame-page .hero-bg {
+    position: absolute;
+    inset: -2%;
+    z-index: 0;
+    background-color: #05060b;
+    background-image: url('/assets/xandria-hero.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    animation: reameHeroBreath 22s ease-in-out infinite alternate;
   }
-  @keyframes heroBreath {
-    from { transform: scale(1.02); }
-    to   { transform: scale(1.07); }
+  @keyframes reameHeroBreath {
+    from { transform: scale(1); }
+    to   { transform: scale(1.035); }
   }
-  .hero-vignette {
+  /*
+   * Curved bottom vignette: two side ellipses anchored at the bottom corners pull the dark up
+   * on the left/right edges, while the middle stays clearer and dips lower — the visible boundary
+   * draws a smile/U curve at the bottom of the hero.
+   */
+  .reame-page .hero-vignette {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(5,6,11,0.55) 0%, rgba(5,6,11,0.2) 35%, rgba(5,6,11,0.7) 85%, rgba(5,6,11,1) 100%),
-      radial-gradient(ellipse 70% 90% at 50% 0%, rgba(255,228,158,0.18), transparent 70%);
+      radial-gradient(
+        ellipse 80% 90% at 0% 105%,
+        rgba(5, 6, 11, 1) 0%,
+        rgba(5, 6, 11, 0.85) 20%,
+        rgba(5, 6, 11, 0.45) 45%,
+        rgba(5, 6, 11, 0.12) 70%,
+        transparent 88%
+      ),
+      radial-gradient(
+        ellipse 80% 90% at 100% 105%,
+        rgba(5, 6, 11, 1) 0%,
+        rgba(5, 6, 11, 0.85) 20%,
+        rgba(5, 6, 11, 0.45) 45%,
+        rgba(5, 6, 11, 0.12) 70%,
+        transparent 88%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 78%,
+        rgba(5, 6, 11, 0.55) 96%,
+        rgba(5, 6, 11, 0.92) 100%
+      );
   }
-  .hero-tag {
+  .reame-page .hero-tag {
     position: relative; z-index: 2;
     width: 100%;
-    padding: 0 56px 36px;
+    padding: 0 56px 28px;
     max-width: 1280px; margin: 0 auto;
     text-align: center;
   }
-  .hero-eyebrow {
+  .reame-page .hero-eyebrow {
     display: inline-flex; align-items: center; gap: 14px;
-    font-family: var(--font-display); font-size: 11px;
-    letter-spacing: 0.45em; text-transform: uppercase;
+    font-family: var(--font-display); font-size: clamp(12px, 0.9vw, 14px);
+    letter-spacing: 0.4em; text-transform: uppercase;
     color: var(--lumina-gold);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    max-width: 100%;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.55);
   }
-  .hero-eyebrow::before, .hero-eyebrow::after {
-    content: ''; height: 1px; width: 56px;
+  .reame-page .hero-eyebrow span {
+    white-space: nowrap;
+  }
+  .reame-page .hero-eyebrow::before, .reame-page .hero-eyebrow::after {
+    content: ''; height: 1px; width: 64px;
     background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
   }
-  .hero-eyebrow::after { background: linear-gradient(270deg, transparent, var(--lumina-gold-dim)); }
-  .hero-title {
-    font-family: var(--font-display); font-weight: 700;
-    font-size: clamp(26px, 2.8vw, 38px);
+  .reame-page .hero-eyebrow::after { background: linear-gradient(270deg, transparent, var(--lumina-gold-dim)); }
+  .reame-page .hero-title {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 46px);
     letter-spacing: 0.10em;
     color: var(--lumina-fg-gold);
     margin: 0;
     background: linear-gradient(180deg, #fbe8b3 0%, #f5d27a 40%, #d4a84b 80%, #8a6520 100%);
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 60px rgba(245,210,122,0.3);
-    line-height: 1.15;
+    filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 28px rgba(0, 0, 0, 0.5));
+    line-height: 1.1;
   }
 
-  /* ===== LAYOUT CENTRATO ===== */
-  .doc {
+  /* Long-form reading column: narrower than the home sections for comfortable line length. */
+  .reame-page .doc {
     max-width: 880px;
     margin: 0 auto;
-    padding: 64px 32px 40px;
+    padding: 72px 56px 100px;
   }
 
-  /* TOC orizzontale in alto */
-  .toc {
+  .reame-page .toc {
     text-align: center;
     padding-bottom: 40px;
     margin-bottom: 56px;
     border-bottom: 1px solid var(--lumina-border-soft);
   }
-  .toc-eyebrow {
-    font-family: var(--font-display); font-size: 11px;
-    letter-spacing: 0.4em; text-transform: uppercase;
+  .reame-page .toc-eyebrow {
+    font-family: var(--font-display); font-size: 13px;
+    letter-spacing: 0.36em; text-transform: uppercase;
     color: var(--lumina-gold);
     margin-bottom: 22px;
+    text-align: center;
   }
-  .toc-list {
+  .reame-page .toc-list {
     list-style: none; padding: 0; margin: 0;
     display: flex; flex-wrap: wrap; justify-content: center;
-    gap: 8px 4px;
+    gap: 8px 6px;
   }
-  .toc-list li { margin: 0; padding: 0; }
-  .toc-list a {
-    display: inline-flex; align-items: baseline; gap: 6px;
-    padding: 4px 9px;
-    font-family: var(--font-display); font-size: 10px;
-    letter-spacing: 0.14em; text-transform: uppercase;
+  .reame-page .toc-list li { margin: 0; padding: 0; }
+  .reame-page .toc-list a {
+    display: inline-flex; align-items: baseline; gap: 8px;
+    padding: 4px 10px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     color: var(--lumina-fg-muted);
     text-decoration: none;
     border: none;
@@ -129,284 +150,449 @@
     white-space: nowrap;
     background: transparent;
   }
-  .toc-list a:hover {
+  .reame-page .toc-list a:hover {
     color: var(--lumina-fg-gold);
     border-color: transparent;
   }
-  .toc-list a.active {
+  .reame-page .toc-list a.active {
     color: var(--lumina-fg-gold);
     border-color: transparent;
     background: rgba(212,168,75,0.10);
   }
-  .toc-num {
-    font-family: var(--font-display); font-size: 8px;
-    letter-spacing: 0.32em;
+  .reame-page .toc-num {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.18em;
     color: var(--lumina-gold-dim);
   }
-  .toc-list a.active .toc-num { color: var(--lumina-gold); }
-  .toc-meta { display: none; }
+  .reame-page .toc-list a.active .toc-num { color: var(--lumina-gold); }
+  .reame-page .toc-meta { display: none; }
 
-  /* CONTENT */
-  .content { min-width: 0; }
-  .chapter {
-    padding: 56px 0 64px;
-    border-bottom: 1px solid var(--lumina-border-soft);
+  .reame-page .content { min-width: 0; }
+  .reame-page .chapter {
+    position: relative;
+    padding: 72px 0 80px;
   }
-  .chapter:first-child { padding-top: 0; }
-  .chapter:last-of-type { border-bottom: none; }
+  .reame-page .chapter:first-child { padding-top: 0; }
 
-  .chapter-num {
-    display: inline-block;
-    font-family: var(--font-display); font-size: 11px;
-    letter-spacing: 0.4em; text-transform: uppercase;
+  /* Ornamental divider: gradient line + central diamond */
+  .reame-page .chapter:not(:first-of-type)::before,
+  .reame-page .chapter:not(:first-of-type)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .reame-page .chapter:not(:first-of-type)::before {
+    top: 0;
+    width: min(640px, 92%);
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(212, 168, 75, 0.08) 12%,
+      rgba(212, 168, 75, 0.5) 50%,
+      rgba(212, 168, 75, 0.08) 88%,
+      transparent 100%
+    );
+  }
+  .reame-page .chapter:not(:first-of-type)::after {
+    content: '◆';
+    top: -11px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--lumina-gold);
+    background: #05060b;
+    padding: 0 14px;
+    text-shadow: 0 0 14px rgba(245, 210, 122, 0.55);
+  }
+
+  .reame-page .chapter-num {
+    display: block;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
     color: var(--lumina-gold);
     margin-bottom: 14px;
+    text-shadow: 0 0 18px rgba(245, 210, 122, 0.18);
   }
-  .chapter h2 {
-    font-family: var(--font-display); font-weight: 600;
-    font-size: clamp(28px, 2.6vw, 40px);
-    letter-spacing: 0.10em;
+  .reame-page .chapter h2 {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.1vw, 30px);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     color: var(--lumina-fg-gold);
-    margin: 0 0 14px;
-    line-height: 1.15;
+    text-align: center;
+    margin: 0 0 18px;
+    line-height: 1.25;
     text-wrap: balance;
+    background: linear-gradient(180deg, #fbe8b3 0%, #f5d27a 40%, #d4a84b 80%, #8a6520 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-  .chapter h3 {
-    font-family: var(--font-display); font-weight: 600;
-    font-size: 16px;
-    letter-spacing: 0.18em; text-transform: uppercase;
+  .reame-page .chapter .deck {
+    text-align: center;
+    margin: 0 auto 32px;
+    max-width: 56ch;
+  }
+
+  /* Pull quote: out-of-text citation, centered, italic, washed gray. */
+  .reame-page .pull-quote {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(20px, 1.9vw, 28px);
+    line-height: 1.55;
+    color: rgba(168, 168, 176, 0.62);
+    max-width: 56ch;
+    margin: 18px auto 40px;
+    padding: 8px 24px;
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+    text-shadow: none;
+    border: none;
+    quotes: none;
+  }
+  .reame-page .chapter h3 {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: none;
     color: var(--lumina-fg-gold);
     margin: 28px 0 12px;
   }
-  .chapter .deck {
+  .reame-page .chapter .deck {
     font-family: var(--font-serif); font-style: italic;
-    font-size: 19px; color: var(--lumina-fg-muted);
+    font-size: var(--font-size-base);
+    color: var(--lumina-fg-muted);
     margin: 0 0 28px;
-    line-height: 1.6;
+    line-height: 1.8;
     text-wrap: pretty;
   }
-  .chapter p {
-    font-family: var(--font-serif); font-size: 18px; line-height: 1.8;
+  .reame-page .chapter p {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-base);
+    line-height: 1.8;
     color: var(--lumina-fg);
     margin: 0 0 1em;
     text-wrap: pretty;
   }
-  .chapter p em { color: var(--lumina-fg-gold); font-style: italic; }
-  .chapter p strong { color: var(--lumina-fg-gold); font-weight: 600; }
+  .reame-page .chapter p em { color: var(--lumina-fg-gold); font-style: italic; }
+  .reame-page .chapter p strong { color: var(--lumina-fg-gold); font-weight: 600; }
 
-  /* Lead-card del primo capitolo: cosa è il gioco */
-  .lead-card {
+  /* Lead card (chapter I) */
+  .reame-page .lead-card {
+    position: relative;
     padding: 28px 32px;
     background: linear-gradient(180deg, rgba(17,20,39,0.7) 0%, rgba(10,12,23,0.85) 100%);
     border: 1px solid var(--lumina-border);
     border-left: 2px solid var(--lumina-gold);
     border-radius: 4px;
     margin-bottom: 28px;
+    transition: border-color 0.4s ease, transform 0.5s ease, box-shadow 0.5s ease;
   }
-  .lead-card p {
-    font-size: 19px; margin: 0;
+  .reame-page .lead-card:hover {
+    border-color: var(--lumina-gold-dim);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 168, 75, 0.06);
+  }
+  .reame-page .lead-card p {
+    font-size: var(--font-size-base); margin: 0;
     color: var(--lumina-fg);
     text-wrap: pretty;
+    line-height: 1.8;
   }
 
   /* Mini-fact-row (solo nel primo capitolo) */
-  .facts {
+  .reame-page .facts {
     display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 0;
     margin: 28px 0 8px;
     border-top: 1px solid var(--lumina-border-soft);
     border-bottom: 1px solid var(--lumina-border-soft);
   }
-  .fact {
+  .reame-page .fact {
     padding: 18px 16px;
     border-right: 1px solid var(--lumina-border-soft);
+    transition: background 0.4s ease;
   }
-  .fact:last-child { border-right: none; }
-  .fact .k {
-    font-family: var(--font-display); font-size: 10px;
-    letter-spacing: 0.32em; text-transform: uppercase;
+  .reame-page .fact:last-child { border-right: none; }
+  .reame-page .fact:hover {
+    background: linear-gradient(180deg, rgba(212, 168, 75, 0.06), transparent 90%);
+  }
+  .reame-page .fact .k {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--lumina-gold-dim); margin-bottom: 6px;
   }
-  .fact .v {
+  .reame-page .fact .v {
     font-family: var(--font-serif); font-style: italic;
-    font-size: 16px; color: var(--lumina-fg);
+    font-size: var(--font-size-base);
+    color: var(--lumina-fg);
+    line-height: 1.8;
   }
 
   /* Pantheon: due liste affiancate */
-  .deity-grid {
+  .reame-page .deity-grid {
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 36px;
     margin-top: 20px;
   }
-  .deity-col h3 {
+  .reame-page .deity-col h3 {
     margin-top: 0;
-    font-size: 14px;
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: 600;
     color: var(--lumina-fg-gold);
     padding-bottom: 12px;
     border-bottom: 1px solid var(--lumina-gold-dim);
     margin-bottom: 18px;
   }
-  .deity-col.shadow h3 {
+  .reame-page .deity-col.shadow h3 {
     color: #d9928a;
     border-bottom-color: rgba(170,80,70,0.5);
   }
-  .deity {
-    padding: 14px 0;
+  .reame-page .deity {
+    padding: 14px 8px;
     border-top: 1px dashed var(--lumina-border-soft);
+    transition: background 0.4s ease, padding-left 0.4s ease;
   }
-  .deity:first-of-type { border-top: none; padding-top: 0; }
-  .deity .name {
-    font-family: var(--font-display); font-size: 13px;
-    letter-spacing: 0.16em; text-transform: uppercase;
+  .reame-page .deity:first-of-type { border-top: none; padding-top: 0; }
+  .reame-page .deity:hover {
+    background: linear-gradient(90deg, rgba(212, 168, 75, 0.05), transparent 70%);
+    padding-left: 14px;
+  }
+  .reame-page .deity-col.shadow .deity:hover {
+    background: linear-gradient(90deg, rgba(170, 80, 70, 0.06), transparent 70%);
+  }
+  .reame-page .deity .name {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: none;
     color: var(--lumina-fg-gold);
     margin: 0 0 6px;
   }
-  .deity-col.shadow .deity .name { color: #e8b8af; }
-  .deity p {
-    font-family: var(--font-serif); font-size: 16px; line-height: 1.65;
+  .reame-page .deity-col.shadow .deity .name { color: #e8b8af; }
+  .reame-page .deity p {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-base);
+    line-height: 1.8;
     color: var(--lumina-fg-muted); margin: 0;
   }
 
   /* Pull-quote */
-  .pull {
+  .reame-page .pull {
     margin: 36px 0 8px;
     padding: 28px 36px;
     border-top: 1px solid var(--lumina-gold-dim);
     border-bottom: 1px solid var(--lumina-gold-dim);
   }
-  .pull p {
+  .reame-page .pull p {
     font-family: var(--font-serif); font-style: italic;
-    font-size: 21px;
+    font-size: var(--font-size-base);
     color: var(--lumina-fg);
-    line-height: 1.55;
+    line-height: 1.8;
     margin: 0;
     text-wrap: balance;
   }
-  .pull em { color: var(--lumina-fg-gold); }
+  .reame-page .pull em { color: var(--lumina-fg-gold); }
 
-  /* ===== DESCENT · momento verticale luce->oscurità ===== */
-  .descent {
+  /* Full-bleed descent band */
+  .reame-page .descent {
     position: relative;
     margin: 56px calc(50% - 50vw) 0;  /* full-bleed dal contenitore centrato */
     width: 100vw;
     overflow: hidden;
     background: #000;
   }
-  .descent-stage {
+  .reame-page .descent-stage {
     position: relative;
-    height: 92vh; min-height: 640px; max-height: 960px;
+    height: 80vh; min-height: 580px; max-height: 860px;
     overflow: hidden;
   }
-  .descent-img {
+  .reame-page .descent-img {
     position: absolute; inset: 0;
     background: url('/assets/abyss-descent.jpg') center top / cover no-repeat;
   }
-  .descent-img::after {
+  .reame-page .descent-img::after {
     content: ''; position: absolute; inset: 0;
     background:
-      linear-gradient(180deg,
-        rgba(5,6,11,0.0) 0%,
-        rgba(5,6,11,0.0) 35%,
-        rgba(5,6,11,0.4) 70%,
-        rgba(5,6,11,0.92) 92%,
-        rgba(5,6,11,1) 100%);
+      radial-gradient(
+        ellipse 55% 42% at center,
+        rgba(5, 6, 11, 0.6) 0%,
+        rgba(5, 6, 11, 0.32) 50%,
+        rgba(5, 6, 11, 0) 78%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(5, 6, 11, 1) 0%,
+        rgba(5, 6, 11, 0.7) 5%,
+        rgba(5, 6, 11, 0.25) 12%,
+        rgba(5, 6, 11, 0) 22%,
+        rgba(5, 6, 11, 0) 78%,
+        rgba(5, 6, 11, 0.25) 88%,
+        rgba(5, 6, 11, 0.7) 95%,
+        rgba(5, 6, 11, 1) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(5, 6, 11, 0.55) 0%,
+        rgba(5, 6, 11, 0) 22%,
+        rgba(5, 6, 11, 0) 78%,
+        rgba(5, 6, 11, 0.7) 100%
+      );
   }
-  .descent-marker-top {
-    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
-    z-index: 2; text-align: center;
-  }
-  .descent-marker-top .k {
-    font-family: var(--font-display); font-size: 10px;
-    letter-spacing: 0.45em; text-transform: uppercase;
-    color: var(--lumina-gold);
-    text-shadow: 0 0 20px rgba(245,210,122,0.6), 0 1px 6px rgba(0,0,0,0.8);
-  }
-  .descent-marker-top .v {
-    font-family: var(--font-serif); font-style: italic;
-    font-size: 14px; color: rgba(245,228,180,0.85);
-    margin-top: 4px;
-  }
-  .descent-line {
-    position: absolute; left: 50%; top: 60px; bottom: 220px;
-    width: 1px;
-    background: linear-gradient(180deg,
-      rgba(245,210,122,0.7) 0%,
-      rgba(245,210,122,0.2) 30%,
-      rgba(170,120,90,0.15) 60%,
-      transparent 100%);
-    z-index: 2;
-  }
-  .descent-text {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    padding: 60px 32px 56px;
+  .reame-page .descent-text {
+    position: absolute; left: 0; right: 0; top: 50%;
+    transform: translateY(-50%);
+    padding: 0 32px;
     z-index: 3;
     text-align: center;
   }
-  .descent-text-inner { max-width: 760px; margin: 0 auto; }
-  .descent-marker-bottom {
-    font-family: var(--font-display); font-size: 10px;
-    letter-spacing: 0.45em; text-transform: uppercase;
+  .reame-page .descent-text-inner { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .reame-page .descent-marker-bottom {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: #b86a5c;
-    margin-bottom: 14px;
+    margin-bottom: 22px;
   }
-  .descent-text p {
+  /* Dramatic in-world citation rising from the abyss. */
+  .reame-page .abyss-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.4;
+    color: rgba(245, 228, 180, 0.96);
+    max-width: 38ch;
+    margin: 0 auto 26px;
+    padding: 0;
+    text-wrap: nowrap;
+    letter-spacing: 0.01em;
+    text-shadow:
+      0 2px 18px rgba(0, 0, 0, 0.95),
+      0 0 28px rgba(245, 210, 122, 0.22);
+    border: none;
+    quotes: none;
+  }
+  @media (max-width: 700px) {
+    .reame-page .abyss-quote {
+      font-size: clamp(18px, 5vw, 24px);
+      max-width: 100%;
+      text-wrap: pretty;
+    }
+  }
+  .reame-page .descent-text p {
     font-family: var(--font-serif); font-style: italic;
-    font-size: clamp(20px, 1.9vw, 26px);
-    color: var(--lumina-fg);
-    line-height: 1.55;
+    font-size: var(--font-size-base);
+    color: rgba(232, 232, 236, 0.85);
+    line-height: 1.8;
     margin: 0;
     text-wrap: balance;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.9);
   }
-  .descent-text em { color: var(--lumina-fg-gold); }
+  .reame-page .descent-text em { color: var(--lumina-fg-gold); }
 
   @media (max-width: 980px) {
-    .descent-stage { height: 82vh; min-height: 520px; }
-    .descent-text { padding: 40px 20px 36px; }
-    .descent-line { bottom: 180px; }
+    .reame-page .descent-stage { height: 70vh; min-height: 480px; }
+    .reame-page .descent-text { padding: 0 20px; }
   }
 
   /* Image figure inline */
-  figure.inline {
+  .reame-page figure.inline {
     margin: 28px 0 32px;
     border: 1px solid var(--lumina-border);
     border-radius: 4px;
-    overflow: hidden;
     position: relative;
+    isolation: isolate;
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
   }
-  figure.inline img {
+  .reame-page figure.inline:hover {
+    border-color: var(--lumina-gold-dim);
+    box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(212, 168, 75, 0.1);
+  }
+  /* Image is wrapped by an inner mask area: the scaling stays inside this clip and never bleeds into the caption. */
+  .reame-page figure.inline .img-frame {
+    position: relative;
+    overflow: hidden;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+  .reame-page figure.inline .img-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 90% 70% at 50% 50%,
+      transparent 40%,
+      rgba(5, 6, 11, 0.55) 100%
+    );
+    opacity: 0.7;
+    transition: opacity 0.6s ease;
+  }
+  .reame-page figure.inline:hover .img-frame::after { opacity: 0.4; }
+  .reame-page figure.inline img {
     width: 100%; display: block;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    transform: scale(1.02);
+    transition: transform 6s ease;
   }
-  figure.inline figcaption {
-    padding: 12px 16px;
-    font-family: var(--font-display); font-size: 10px;
-    letter-spacing: 0.32em; text-transform: uppercase;
+  .reame-page figure.inline:hover img { transform: scale(1.06); }
+  .reame-page figure.inline figcaption {
+    position: relative;
+    z-index: 2;
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    letter-spacing: 0.06em;
+    text-transform: none;
     color: var(--lumina-gold-dim);
     background: #0a0c17;
     border-top: 1px solid var(--lumina-border);
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
   }
 
   /* End CTA inline */
-  .end {
+  .reame-page .end {
     padding: 56px 36px 8px;
     text-align: center;
   }
-  .end h3 {
-    font-family: var(--font-display); font-weight: 600;
-    font-size: clamp(22px, 2.2vw, 30px);
-    letter-spacing: 0.12em; text-transform: uppercase;
+  .reame-page .end h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    letter-spacing: 0.06em;
+    text-transform: none;
     color: var(--lumina-fg-gold);
     margin: 0 0 14px;
     text-wrap: balance;
+    line-height: 1.8;
   }
-  .end p {
+  .reame-page .end p {
     font-family: var(--font-serif); font-style: italic;
-    font-size: 18px; color: var(--lumina-fg-muted);
+    font-size: var(--font-size-base);
+    color: var(--lumina-fg-muted);
     margin: 0 0 28px;
+    line-height: 1.8;
   }
-  .btn-primary {
+  .reame-page .btn-primary {
     font-family: var(--font-display); font-size: 12px;
     letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600;
     color: #1a140a;
@@ -416,7 +602,7 @@
     box-shadow: 0 0 0 1px rgba(245,210,122,0.25) inset,
                 0 14px 28px -12px rgba(212,168,75,0.6);
   }
-  .btn-secondary {
+  .reame-page .btn-secondary {
     font-family: var(--font-display); font-size: 12px;
     letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500;
     color: var(--lumina-fg-gold); text-decoration: none; display: inline-block;
@@ -425,57 +611,153 @@
     border-radius: 3px; margin-left: 12px;
   }
 
-  /* Footer */
-  footer {
+  .reame-page .site-footer {
     margin-top: 80px;
-    padding: 40px 56px;
-    border-top: 1px solid var(--lumina-border-soft);
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 24px;
-    background: #05060b;
   }
-  footer .nav-brand .wm { font-size: 15px; letter-spacing: 0.28em; }
-  footer .copy {
-    font-family: var(--font-serif); font-style: italic; font-size: 16px;
-    color: var(--lumina-fg-muted);
-  }
-  footer .links { display: flex; gap: 32px; }
-  footer .links a {
-    font-family: var(--font-display); font-size: 12px;
-    letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--lumina-fg-muted); text-decoration: none;
-  }
-  footer .links a:hover { color: var(--lumina-gold-hi); }
 
-  @media (max-width: 980px) {
-    .nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    .hero-tag { padding: 0 24px 32px; }
-    .doc {
-      padding: 48px 24px 24px;
+  /*
+   * Full-bleed art echo behind a chapter: the same image used in the chapter figure is repeated
+   * larger, faded and softly masked, as the section background — like a quiet visual reverberation.
+   */
+  .reame-page .chapter--art {
+    isolation: isolate;
+  }
+  .reame-page .chapter-bg {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.18;
+    filter: saturate(0.85) contrast(0.95);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 12%,
+      rgba(0, 0, 0, 0.25) 22%,
+      rgba(0, 0, 0, 0.7) 34%,
+      rgba(0, 0, 0, 1) 44%,
+      rgba(0, 0, 0, 1) 56%,
+      rgba(0, 0, 0, 0.7) 66%,
+      rgba(0, 0, 0, 0.25) 78%,
+      transparent 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 12%,
+      rgba(0, 0, 0, 0.25) 22%,
+      rgba(0, 0, 0, 0.7) 34%,
+      rgba(0, 0, 0, 1) 44%,
+      rgba(0, 0, 0, 1) 56%,
+      rgba(0, 0, 0, 0.7) 66%,
+      rgba(0, 0, 0, 0.25) 78%,
+      transparent 88%,
+      transparent 100%
+    );
+  }
+  .reame-page .chapter--art-skyline .chapter-bg {
+    background-image: url('/assets/xandria-skyline.jpg');
+    background-position: center 42%;
+  }
+  .reame-page .chapter--art-cathedral .chapter-bg {
+    background-image: url('/assets/xandria-cathedral.jpg');
+    background-position: center 50%;
+  }
+  .reame-page .chapter--art-stairs .chapter-bg {
+    background-image: url('/assets/xandria-stairs.jpg');
+    background-position: center 30%;
+  }
+
+  /* Section divider used full-bleed inside chapters (e.g. before the descent) */
+  .reame-page .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 36px 0 24px;
+    color: var(--lumina-gold);
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    opacity: 0.85;
+  }
+  .reame-page .ornament::before,
+  .reame-page .ornament::after {
+    content: '';
+    height: 1px;
+    flex: 1 1 auto;
+    max-width: 240px;
+    background: linear-gradient(90deg, transparent 0%, var(--lumina-gold-dim) 50%, transparent 100%);
+  }
+
+  /* Hero title gentle gold sheen */
+  .reame-page .hero-title {
+    background-size: 200% 100%;
+    animation: reameTitleSheen 9s ease-in-out infinite alternate;
+  }
+  @keyframes reameTitleSheen {
+    from { background-position: 0% 50%; }
+    to   { background-position: 100% 50%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reame-page .hero-bg,
+    .reame-page .hero-title,
+    .reame-page figure.inline img {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
     }
-    .deity-grid { grid-template-columns: 1fr; gap: 18px; }
-    .facts { grid-template-columns: 1fr 1fr; }
-    .fact:nth-child(2) { border-right: none; }
-    footer { flex-direction: column; padding: 32px 24px; text-align: center; }
+  }
+
+  @media (max-width: 900px) {
+    .reame-page .doc {
+      padding: 64px 24px 80px;
+    }
+    .reame-page .hero { height: 40vh; min-height: 280px; max-height: 400px; }
+    .reame-page .hero-tag { padding: 0 24px 22px; }
+    .reame-page .deity-grid { grid-template-columns: 1fr; gap: 18px; }
+    .reame-page .facts { grid-template-columns: 1fr 1fr; }
+    .reame-page .fact:nth-child(2) { border-right: none; }
+  }
+
+  @media (max-width: 700px) {
+    .reame-page .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      gap: 10px;
+    }
+    .reame-page .hero-eyebrow::before,
+    .reame-page .hero-eyebrow::after {
+      width: 28px;
+    }
+    .reame-page .hero-eyebrow span {
+      white-space: normal;
+      text-align: center;
+    }
   }
 </style>
 </head>
-<body>
+<body class="reame-page">
 
-<!-- ===== NAV (no CTA) ===== -->
 <nav class="nav">
   <a href="/" class="nav-brand">
-    <img src="/assets/logo.png" alt="Lumina">
+    <img src="/assets/logo.png" alt="Lumina" width="28" height="28" />
     <span class="wm">LUMINA</span>
   </a>
   <div class="nav-links">
     <a href="/#il-mondo">Il Mondo</a>
-    <a href="/reame.html" class="active">Il Reame</a>
+    <a href="/#pilastri">Pilastri</a>
     <a href="/#classi">Classi</a>
     <a href="/#iniziare">Come Iniziare</a>
   </div>
-  <span></span>
 </nav>
 
 <!-- ===== HERO COMPATTO ===== -->
@@ -485,7 +767,7 @@
 
   <div class="hero-tag">
     <div class="hero-eyebrow"><span>L'Ambientazione</span></div>
-    <h1 class="hero-title">Il Reame Eterno</h1>
+    <h1 class="hero-title">Il Reame Sospeso</h1>
   </div>
 </section>
 
@@ -517,73 +799,101 @@
   <!-- CONTENT -->
   <main class="content">
 
-    <!-- I · IL REAME -->
     <article class="chapter" id="cosa" data-screen-label="03 Il Reame">
       <div class="chapter-num">◆ Capitolo I</div>
-      <h2>Lumina, il Reame Eterno</h2>
-      <p class="deck">
-        "Io sono un frammento del Vascello. Io sono un filo della trama."
-      </p>
+      <h2>Le sette lance e il dominio della prima luce</h2>
+      <blockquote class="pull-quote">
+        &ldquo;Io sono un frammento del Vascello. Io sono un filo della trama.&rdquo;
+      </blockquote>
 
       <div class="lead-card">
         <p>
-          Lumina è il <strong>Reame Eterno</strong>: una terra immensa e sacra, forgiata
-          dalla volontà di Auron come rifugio per i giusti. È interamente recintata dalla
-          titanica <em>Corona Sorda</em>, che segna il confine stesso dell'esistenza, e
-          dominata all'orizzonte dai colossali pilastri magici dei <em>Sette Eterni</em>.
+          Il territorio sconfinato in cui ti trovi prende il nome di <em>Lumina</em>.
+          Agli occhi di chi lo percorre, questo vasto continente appare come un mondo
+          in perenne equilibrio tra una sfolgorante perfezione e ombre letali, che la
+          religione dominante definisce un <strong>miracolo divino</strong>.
         </p>
       </div>
 
       <p>
-        Sotto la luce di <em>Syrax, la Madre del Giorno</em>, prosperano templi, capitali
-        e ordini cavallereschi. Ma nelle pieghe più profonde del Reame cospirano fazioni
-        nobiliari, eresie segrete e divinità in agguato, mentre ai suoi margini le
-        Ombre della Discordia tentano di corrompere le nostre terre.
+        Al centro esatto di Lumina, nella regione nota come <em>La Cuna di Valthos</em>,
+        sorge la capitale <em>Xandria</em>: una sterminata metropoli incapsulata in
+        milioni di tonnellate di purissimo marmo bianco, cuore politico e religioso del
+        mondo.
+      </p>
+
+      <p>
+        Allontanandosi dai suoi sfarzosi confini, i viandanti devono affrontare biomi
+        estremi e spietati: i deserti ruba-memoria delle <em>Dune Nebbiose</em> a ovest,
+        i mostruosi grovigli organici della <em>Palude della Carne</em> a sud-est, le
+        gelide e mute distese del <em>Gelo Silente</em> a nord.
+      </p>
+
+      <h3>◆ Le Sette Lance e l'Ordine del Mondo</h3>
+
+      <p>
+        A dettare le regole fisiche, magiche e sociali di questo vasto continente non è
+        la natura, ma sono <em>Le Sette Lance</em>: colossali pilastri magici conficcati
+        nel suolo, le cui sagome svettano imponenti, visibili fin dagli orizzonti più
+        lontani.
+      </p>
+
+      <p>
+        A Lumina, la gravità che tiene salda la roccia, l'aria che riempie i cieli e
+        persino la coesione stessa della carne dipendono interamente dal potere
+        inflessibile irradiato da queste <strong>titaniche reliquie</strong>.
       </p>
 
       <div class="facts">
-        <div class="fact"><div class="k">◆ Reame</div><div class="v">Lumina, Eterno</div></div>
+        <div class="fact"><div class="k">◆ Cuore</div><div class="v">La Cuna di Valthos</div></div>
         <div class="fact"><div class="k">◆ Capitale</div><div class="v">Xandria</div></div>
         <div class="fact"><div class="k">◆ Confine</div><div class="v">La Corona Sorda</div></div>
         <div class="fact"><div class="k">◆ Pilastri</div><div class="v">I Sette Eterni</div></div>
       </div>
     </article>
 
-    <!-- II · ASCENSIONE D'ORO -->
-    <article class="chapter" id="ascensione" data-screen-label="04 Ascensione">
+    <article class="chapter chapter--art chapter--art-skyline" id="ascensione" data-screen-label="04 Ascensione">
+      <div class="chapter-bg" aria-hidden="true"></div>
       <div class="chapter-num">◆ Capitolo II</div>
       <h2>L'Ascensione d'Oro</h2>
-      <p class="deck">
-        Come un'umanità nel fango fu sollevata sopra l'Abisso.
-      </p>
+      <blockquote class="pull-quote">
+        &ldquo;Come l'umanità fu strappata dal fango e guidata verso la Luce.&rdquo;
+      </blockquote>
 
       <p>
         In un'epoca remota, l'umanità giaceva nel fango di un mondo antico, soffocata
-        dal peccato e dalla corruzione. Vedendo la nostra miseria, <strong>Auron, il
-        Padre Fondatore</strong>, scelse di elevarci. Egli trasse i giusti fuori dal
-        caos, forgiando per noi <em>Lumina, il Reame Eterno</em>: una terra immensa
-        e sacra, benedetta dalla sua volontà.
+        dal peccato e dalla corruzione.
       </p>
 
       <p>
-        Per vegliare sulla nostra esistenza e infondere la vita in questo mondo
-        perfetto, Auron invocò i <strong>Sette Eterni</strong>, divinità celestiali
-        incarnate in colossali pilastri magici che dominano i nostri orizzonti.
+        I testi sacri narrano che, vedendo tale miseria, <strong>Auron, il Padre
+        Fondatore</strong>, scelse di elevare i giusti. Egli spazzò via il caos,
+        forgiando per noi <em>Lumina</em>: una terra immensa e sacra, benedetta dalla
+        sua volontà.
+      </p>
+
+      <p>
+        Per vegliare sulla nostra esistenza e infondere la vita in questo nuovo mondo,
+        il <em>Dogma</em> insegna che Auron invocò i <strong>Sette Eterni</strong>:
+        entità celestiali incarnate in colossali pilastri magici che ancora oggi
+        dominano i nostri orizzonti.
       </p>
 
       <figure class="inline">
-        <img src="/assets/xandria-skyline.jpg" alt="Il Reame Eterno di Lumina, dominato dai pilastri dei Sette Eterni">
-        <figcaption>◆ Il Reame Eterno, sotto i pilastri dei Sette Eterni</figcaption>
+        <div class="img-frame">
+          <img class="fade-in" src="/assets/xandria-skyline.jpg" loading="lazy" decoding="async" alt="Il Reame Sospeso di Lumina, dominato dai pilastri dei Sette Eterni">
+        </div>
+        <figcaption>◆ Il Reame Sospeso, sotto i pilastri dei Sette Eterni</figcaption>
       </figure>
     </article>
 
-    <!-- III · RISVEGLIO -->
-    <article class="chapter" id="risveglio" data-screen-label="05 Risveglio">
+    <article class="chapter chapter--art chapter--art-cathedral" id="risveglio" data-screen-label="05 Risveglio">
+      <div class="chapter-bg" aria-hidden="true"></div>
       <div class="chapter-num">◆ Capitolo III</div>
       <h2>Il Tuo Risveglio</h2>
-      <p class="deck">
-        Aprirai gli occhi senza memoria. Non è una maledizione: è un dono.
-      </p>
+      <blockquote class="pull-quote">
+        &ldquo;Aprirai gli occhi senza memoria. Non è una maledizione: è un dono.&rdquo;
+      </blockquote>
 
       <p>
         La tua avventura inizia nell'oscurità silenziosa dei <em>Templi della Prima
@@ -602,18 +912,20 @@
       </p>
 
       <figure class="inline">
-        <img src="/assets/xandria-cathedral.jpg" alt="Tempio della Prima Luce">
+        <div class="img-frame">
+          <img class="fade-in" src="/assets/xandria-cathedral.jpg" loading="lazy" decoding="async" alt="Tempio della Prima Luce">
+        </div>
         <figcaption>◆ Tempio della Prima Luce · Sala del Risveglio</figcaption>
       </figure>
     </article>
 
-    <!-- IV · XANDRIA -->
-    <article class="chapter" id="xandria" data-screen-label="06 Xandria">
+    <article class="chapter chapter--art chapter--art-stairs" id="xandria" data-screen-label="06 Xandria">
+      <div class="chapter-bg" aria-hidden="true"></div>
       <div class="chapter-num">◆ Capitolo IV</div>
       <h2>Xandria, la Capitale</h2>
-      <p class="deck">
-        Marmo bianco e oro. Sotto la luce, le ombre più letali del Reame.
-      </p>
+      <blockquote class="pull-quote">
+        &ldquo;Marmo bianco e oro. Sotto la luce, le ombre più letali del Reame.&rdquo;
+      </blockquote>
 
       <p>
         Il tuo primo respiro da individuo libero avverrà a <strong>Xandria</strong>, la
@@ -639,18 +951,19 @@
       </p>
 
       <figure class="inline">
-        <img src="/assets/xandria-stairs.jpg" alt="Scalinata Reale di Xandria">
-        <figcaption>◆ Scalinata Reale · Corte degli Integri</figcaption>
+        <div class="img-frame">
+          <img class="fade-in" src="/assets/xandria-stairs.jpg" loading="lazy" decoding="async" alt="La Regina Krys-Thea II discende la Scalinata Reale di Xandria">
+        </div>
+        <figcaption>◆ La Regina Krys-Thea II · Sovrana del Reame Sospeso</figcaption>
       </figure>
     </article>
 
-    <!-- V · PANTHEON -->
     <article class="chapter" id="pantheon" data-screen-label="07 Pantheon">
       <div class="chapter-num">◆ Capitolo V</div>
       <h2>Il Pantheon</h2>
-      <p class="deck">
-        Luci protettrici e ombre in agguato. Un solo torto, e cambi padrone.
-      </p>
+      <blockquote class="pull-quote">
+        &ldquo;Luci protettrici e ombre in agguato. Un solo torto, e cambi padrone.&rdquo;
+      </blockquote>
 
       <p>
         Il popolo di Lumina venera ciecamente i <em>Custodi della Grazia</em>, divinità
@@ -716,39 +1029,34 @@
     <article class="chapter" id="mondo" data-screen-label="08 Mondo">
       <div class="chapter-num">◆ Capitolo VI</div>
       <h2>Un Mondo da Esplorare</h2>
-      <p class="deck">
-        Dietro la Corona Sorda, un continente intero attende il tuo passo.
-      </p>
+      <blockquote class="pull-quote">
+        &ldquo;All'ombra della Corona Sorda, un continente estremo attende il tuo passo.&rdquo;
+      </blockquote>
 
       <p>
-        Lumina è un continente sconfinato, interamente recintato da una titanica
-        catena montuosa invalicabile, <strong>La Corona Sorda</strong>, che segna il
-        confine stesso dell'esistenza.
+        Lumina è un continente sconfinato e selvaggio, dominato da antiche vette e
+        cieli incombenti. Che tu scelga di salpare sui galeoni nel placido mare
+        interno de <em>Il Bacino di Xandros</em>, di addentrarti nei misteri delle
+        antiche rovine di <em>Morvanya</em>, o di rischiare la vita a Sud-Est
+        sfidando le aberrazioni della <em>Palude della Carne</em> &mdash; dove
+        l'immonda piaga di Zul distorce e fonde la biologia stessa &mdash; il tuo
+        destino ti attende.
       </p>
 
-      <p>
-        Che tu scelga di salpare sui galeoni nel placido mare interno de <em>Il Bacino
-        di Xandros</em>, di addentrarti nei misteri delle antiche rovine di
-        <em>Morvanya</em>, o di rischiare la vita a Sud-Est sfidando le aberrazioni
-        della <em>Palude della Carne</em>, dove l'immonda piaga di Zul distorce e fonde
-        la biologia stessa, il tuo destino ti attende.
-      </p>
+      <div class="ornament">Discendi</div>
 
       <div class="descent">
         <div class="descent-stage">
           <div class="descent-img"></div>
-          <div class="descent-marker-top">
-            <div class="k">◆ La Luce</div>
-            <div class="v">Xandria, in superficie</div>
-          </div>
-          <div class="descent-line"></div>
           <div class="descent-text">
             <div class="descent-text-inner">
               <div class="descent-marker-bottom">◆ L'Abisso</div>
+              <blockquote class="abyss-quote">
+                &ldquo;Sei un frammento del Vascello.<br>Sei un filo della trama.&rdquo;
+              </blockquote>
               <p>
-                Sei un <em>frammento del Vascello</em>. Sei un <em>filo della trama</em>.
-                Spetta a te decidere se servire ciecamente la Luce… o osare cercare
-                i segreti proibiti nascosti nelle sue ombre più profonde.
+                Spetta a te decidere se servire ciecamente la Luce&hellip; o osare
+                cercare i segreti proibiti nascosti nelle sue ombre più profonde.
               </p>
             </div>
           </div>
@@ -766,23 +1074,38 @@
   </main>
 </div>
 
-<!-- ===== FOOTER ===== -->
-<footer data-screen-label="09 Footer">
+<footer class="site-footer" data-screen-label="09 Footer">
   <a href="/" class="nav-brand">
-    <img src="/assets/logo.png" alt="" style="width:24px;height:24px">
+    <img src="/assets/logo.png" alt="" width="24" height="24" />
     <span class="wm">LUMINA</span>
   </a>
-  <div class="copy">© Lumina-Mud-Team. Frammenti dell'ignoto</div>
+  <div class="copy">
+    <a
+      href="https://discord.gg/RwcgKR8p"
+      target="_blank"
+      rel="noopener"
+      class="discord-icon"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M20.317 4.369A19.79 19.79 0 0 0 16.558 3a14.6 14.6 0 0 0-.642 1.317 18.27 18.27 0 0 0-5.487 0A12.69 12.69 0 0 0 9.785 3 19.736 19.736 0 0 0 6.027 4.371C2.5 9.582 1.553 14.66 2.026 19.668a19.95 19.95 0 0 0 6.06 3.06c.482-.66.91-1.36 1.275-2.094a12.94 12.94 0 0 1-2.01-.96c.169-.124.334-.252.493-.384 3.866 1.787 8.043 1.787 11.86 0 .16.132.325.26.493.384a12.83 12.83 0 0 1-2.014.962 14.36 14.36 0 0 0 1.275 2.092 19.946 19.946 0 0 0 6.062-3.061c.553-5.802-.949-10.836-3.961-15.298ZM8.02 16.59c-1.183 0-2.157-1.085-2.157-2.418 0-1.333.957-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.333-.957 2.418-2.157 2.418Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.418 0-1.333.957-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.333-.948 2.418-2.157 2.418Z"
+        />
+      </svg>
+      <span>Discord</span>
+    </a>
+    <span>© 2026 @LuminaMud</span>
+  </div>
   <div class="links">
     <a href="/#il-mondo">Il Mondo</a>
     <a href="/reame.html">Il Reame</a>
-    <a href="#">Cronache</a>
-    <a href="#">Contatti</a>
+    <a href="/#pilastri">Pilastri</a>
+    <a href="/#classi">Classi</a>
+    <a href="/#iniziare">Iniziare</a>
   </div>
 </footer>
 
 <script>
-  // Scrollspy: highlight the current chapter in the TOC
   (function() {
     const links = document.querySelectorAll('.toc-list a');
     const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));

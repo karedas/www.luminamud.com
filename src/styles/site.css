@@ -235,14 +235,26 @@
   font-weight: 700;
   font-size: clamp(38px, 5.2vw, 68px);
   letter-spacing: 0.18em;
+  line-height: 1;
   color: var(--lumina-fg-gold);
   margin: 0;
-  background: linear-gradient(180deg, #f5d27a 0%, #d4a84b 60%, #9a7624 100%);
+  background: linear-gradient(180deg, #fbe8b3 0%, #f5d27a 40%, #d4a84b 80%, #8a6520 100%);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 60px rgba(212, 168, 75, 0.25);
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 28px rgba(212, 168, 75, 0.18));
   padding-left: 0.28em;
+  animation: heroWordmarkSheen 9s ease-in-out infinite alternate;
+}
+
+@keyframes heroWordmarkSheen {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wordmark { animation: none; }
 }
 
 .hero-tagline {
@@ -252,7 +264,7 @@
   font-size: clamp(20px, 1.9vw, 26px);
   color: var(--lumina-fg-muted);
   letter-spacing: 0.06em;
-  margin: -4px 0 28px;
+  margin: 6px 0 28px;
 }
 
 .rune-divider {
@@ -406,7 +418,7 @@
 
 .section-title {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(22px, 2.4vw, 32px);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -414,6 +426,10 @@
   margin: 0 0 22px;
   text-wrap: balance;
   line-height: 1.2;
+  background: linear-gradient(180deg, #fbe8b3 0%, #f5d27a 40%, #d4a84b 80%, #8a6520 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .about {
@@ -442,7 +458,7 @@
   align-items: center;
   gap: 16px;
   margin-top: 18px;
-  padding: 22px 0 4px;
+  padding: 22px 0;
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 500;
@@ -450,10 +466,17 @@
   text-transform: uppercase;
   color: var(--lumina-fg-gold);
   text-decoration: none;
+  line-height: 1;
   border-top: 1px solid var(--lumina-border-soft);
   transition:
     color 0.4s ease,
     border-color 0.4s ease;
+}
+
+.lore-link > span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 .lore-link .lore-dot {
@@ -851,7 +874,7 @@
 
 .final-cta h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(22px, 2.8vw, 36px);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -860,6 +883,10 @@
   text-wrap: balance;
   position: relative;
   z-index: 2;
+  background: linear-gradient(180deg, #fbe8b3 0%, #f5d27a 40%, #d4a84b 80%, #8a6520 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .final-cta .tagline {
