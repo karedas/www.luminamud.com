@@ -151,6 +151,34 @@ function wireSiteMobileMenu(): void {
 const AMBIENTAZIONE_NAV_SELECTOR =
   '.nav a[href="/reame.html"], .site-mobile-menu__panel a[href="/reame.html"], .site-footer .links a[href="/reame.html"]';
 
+const NAV_AT_TOP_SCROLL_PX = 8;
+
+function wireNavBackdropByScroll(): void {
+  const navs = document.querySelectorAll<HTMLElement>('.nav');
+  if (navs.length === 0) return;
+
+  let ticking = false;
+
+  function sync(): void {
+    ticking = false;
+    const atTop = window.scrollY <= NAV_AT_TOP_SCROLL_PX;
+    for (const nav of navs) {
+      nav.classList.toggle('nav--at-top', atTop);
+    }
+  }
+
+  function onScroll(): void {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(sync);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('pageshow', sync);
+  sync();
+}
+
 function wireNavAmbientazioneCurrent(): void {
   const path = window.location.pathname.replace(/\/$/, '') || '/';
   const onReame = path.endsWith('reame.html') || path.endsWith('/reame');
@@ -180,6 +208,7 @@ function wireImageFadeIn(): void {
 
 function init(): void {
   wireGateButtons();
+  wireNavBackdropByScroll();
   wireNavAmbientazioneCurrent();
   wireSiteMobileMenu();
 
