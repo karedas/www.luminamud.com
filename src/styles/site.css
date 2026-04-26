@@ -249,12 +249,18 @@
 }
 
 @keyframes heroWordmarkSheen {
-  from { background-position: 0% 50%; }
-  to   { background-position: 100% 50%; }
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-wordmark { animation: none; }
+  .hero-wordmark {
+    animation: none;
+  }
 }
 
 .hero-tagline {
