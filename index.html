@@ -53,7 +53,7 @@
   </head>
   <body>
     <nav class="nav">
-      <a href="#" class="nav-brand">
+      <a href="/" class="nav-brand">
         <img src="/assets/logo.png" alt="Lumina" width="28" height="28" />
         <span class="wm">LUMINA</span>
       </a>
@@ -62,6 +62,34 @@
         <a href="#pilastri">Pilastri</a>
         <a href="#classi">Classi</a>
         <a href="#iniziare">Come Iniziare</a>
+      </div>
+      <div class="site-mobile-menu" data-site-mobile-menu>
+        <button
+          type="button"
+          class="site-mobile-menu__trigger"
+          aria-expanded="false"
+          aria-controls="site-mobile-menu-panel"
+          aria-label="Apri il menu di navigazione"
+        >
+          <span class="site-mobile-menu__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <div class="site-mobile-menu__backdrop" data-site-mobile-menu-backdrop aria-hidden="true"></div>
+        <div
+          id="site-mobile-menu-panel"
+          class="site-mobile-menu__panel"
+          role="navigation"
+          aria-label="Sezioni del sito"
+        >
+          <a href="#il-mondo">Il Mondo</a>
+          <a href="/reame.html">Il Reame</a>
+          <a href="#pilastri">Pilastri</a>
+          <a href="#classi">Classi</a>
+          <a href="#iniziare">Iniziare</a>
+        </div>
       </div>
     </nav>
 
@@ -256,7 +284,7 @@
     </section>
 
     <footer class="site-footer">
-      <a href="#" class="nav-brand">
+      <a href="/" class="nav-brand">
         <img src="/assets/logo.png" alt="" width="24" height="24" />
         <span class="wm">LUMINA</span>
       </a>
@@ -277,33 +305,12 @@
         </a>
         <span>© 2026 @LuminaMud</span>
       </div>
-      <div class="footer-nav" data-footer-nav>
-        <button
-          type="button"
-          class="footer-menu-trigger"
-          id="footer-menu-trigger"
-          aria-expanded="false"
-          aria-controls="footer-site-links"
-        >
-          <span class="footer-menu-trigger__icon" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-          <span class="footer-menu-trigger__text">Sezioni</span>
-        </button>
-        <div class="footer-menu-backdrop" data-footer-nav-backdrop aria-hidden="true"></div>
-        <nav
-          id="footer-site-links"
-          class="links"
-          aria-label="Sezioni del sito"
-        >
-          <a href="#il-mondo">Il Mondo</a>
-          <a href="/reame.html">Il Reame</a>
-          <a href="#pilastri">Pilastri</a>
-          <a href="#classi">Classi</a>
-          <a href="#iniziare">Iniziare</a>
-        </nav>
+      <div class="links">
+        <a href="#il-mondo">Il Mondo</a>
+        <a href="/reame.html">Il Reame</a>
+        <a href="#pilastri">Pilastri</a>
+        <a href="#classi">Classi</a>
+        <a href="#iniziare">Iniziare</a>
       </div>
     </footer>
   </body>

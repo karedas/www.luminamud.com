@@ -11,6 +11,14 @@ body {
   overflow-x: hidden;
 }
 
+@supports (overflow-x: clip) {
+  html,
+  body {
+    /* clip avoids breaking position:sticky on descendants (hidden does on many engines) */
+    overflow-x: clip;
+  }
+}
+
 body {
   background: var(--lumina-ink);
   color: var(--lumina-fg);

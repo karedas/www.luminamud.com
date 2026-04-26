@@ -33,86 +33,119 @@ function spawnEmbers(container: HTMLElement): void {
  * Adds `is-loaded` to `img.fade-in` once the underlying image is ready,
  * preventing the visible "pop" when a not-yet-decoded image is revealed.
  */
-const FOOTER_NAV_MQ = '(max-width: 900px)';
+const SITE_MOBILE_MENU_MQ = '(max-width: 900px)';
 
-function wireFooterMobileMenu(): void {
-  const footerNav = document.querySelector<HTMLElement>('[data-footer-nav]');
-  const trigger = footerNav?.querySelector<HTMLButtonElement>('.footer-menu-trigger');
-  const backdrop = footerNav?.querySelector<HTMLElement>('[data-footer-nav-backdrop]');
-  const panel = footerNav?.querySelector<HTMLElement>('#footer-site-links');
+function wireSiteMobileMenu(): void {
+  const menus = document.querySelectorAll<HTMLElement>('[data-site-mobile-menu]');
+  if (menus.length === 0) return;
 
-  if (!footerNav || !trigger || !backdrop || !panel) return;
+  const mq = window.matchMedia(SITE_MOBILE_MENU_MQ);
 
-  const root = footerNav;
-  const menuButton = trigger;
-  const scrim = backdrop;
-  const sheet = panel;
-
-  const mq = window.matchMedia(FOOTER_NAV_MQ);
-
-  function setOpen(open: boolean): void {
-    if (!mq.matches) {
+  function closeAll(): void {
+    for (const root of menus) {
+      const menuButton = root.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger');
+      const sheet = root.querySelector<HTMLElement>('.site-mobile-menu__panel');
+      if (!menuButton || !sheet) continue;
       root.classList.remove('is-open');
       menuButton.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      sheet.removeAttribute('inert');
+      sheet.setAttribute('inert', '');
+    }
+    document.body.style.overflow = '';
+  }
+
+  function syncAllForViewport(): void {
+    if (!mq.matches) {
+      closeAll();
+      for (const root of menus) {
+        const sheet = root.querySelector<HTMLElement>('.site-mobile-menu__panel');
+        sheet?.removeAttribute('inert');
+      }
       return;
     }
+    for (const root of menus) {
+      const sheet = root.querySelector<HTMLElement>('.site-mobile-menu__panel');
+      const menuButton = root.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger');
+      if (!sheet || !menuButton) continue;
+      if (!root.classList.contains('is-open')) {
+        sheet.setAttribute('inert', '');
+      }
+    }
+  }
 
-    root.classList.toggle('is-open', open);
-    menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+  for (const root of menus) {
+    const menuButton = root.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger');
+    const scrim = root.querySelector<HTMLElement>('[data-site-mobile-menu-backdrop]');
+    const sheet = root.querySelector<HTMLElement>('.site-mobile-menu__panel');
 
-    if (open) {
+    if (!menuButton || !scrim || !sheet) continue;
+
+    const btn = menuButton;
+    const panel = sheet;
+
+    function setOpen(open: boolean): void {
+      if (!mq.matches) {
+        closeAll();
+        return;
+      }
+
+      if (!open) {
+        root.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        panel.setAttribute('inert', '');
+        const anyOpen = Array.from(menus).some((m) => m.classList.contains('is-open'));
+        if (!anyOpen) {
+          document.body.style.overflow = '';
+        }
+        btn.focus();
+        return;
+      }
+
+      for (const other of menus) {
+        if (other === root) continue;
+        const ob = other.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger');
+        const op = other.querySelector<HTMLElement>('.site-mobile-menu__panel');
+        other.classList.remove('is-open');
+        ob?.setAttribute('aria-expanded', 'false');
+        op?.setAttribute('inert', '');
+      }
+
+      root.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
-      sheet.removeAttribute('inert');
+      panel.removeAttribute('inert');
       window.requestAnimationFrame(() => {
-        sheet.querySelector<HTMLAnchorElement>('a')?.focus();
+        panel.querySelector<HTMLAnchorElement>('a')?.focus();
       });
-    } else {
-      document.body.style.overflow = '';
-      sheet.setAttribute('inert', '');
-      menuButton.focus();
     }
-  }
 
-  function syncForViewport(): void {
-    if (!mq.matches) {
-      root.classList.remove('is-open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      sheet.removeAttribute('inert');
-      return;
-    }
-    if (!root.classList.contains('is-open')) {
-      sheet.setAttribute('inert', '');
-    }
-  }
+    btn.addEventListener('click', () => {
+      if (!mq.matches) return;
+      setOpen(!root.classList.contains('is-open'));
+    });
 
-  menuButton.addEventListener('click', () => {
-    if (!mq.matches) return;
-    setOpen(!root.classList.contains('is-open'));
-  });
-
-  scrim.addEventListener('click', () => {
-    setOpen(false);
-  });
-
-  sheet.addEventListener('click', (event) => {
-    const anchor = (event.target as HTMLElement).closest('a');
-    if (anchor && mq.matches) {
+    scrim.addEventListener('click', () => {
       setOpen(false);
-    }
-  });
+    });
+
+    panel.addEventListener('click', (event) => {
+      const anchor = (event.target as HTMLElement).closest('a');
+      if (anchor && mq.matches) {
+        setOpen(false);
+      }
+    });
+  }
 
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    if (!mq.matches || !root.classList.contains('is-open')) return;
+    if (event.key !== 'Escape' || !mq.matches) return;
+    const openRoot = Array.from(menus).find((m) => m.classList.contains('is-open'));
+    if (!openRoot) return;
     event.preventDefault();
-    setOpen(false);
+    closeAll();
+    openRoot.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger')?.focus();
   });
 
-  mq.addEventListener('change', syncForViewport);
-  syncForViewport();
+  mq.addEventListener('change', syncAllForViewport);
+  syncAllForViewport();
 }
 
 function wireImageFadeIn(): void {
@@ -132,7 +165,7 @@ function wireImageFadeIn(): void {
 
 function init(): void {
   wireGateButtons();
-  wireFooterMobileMenu();
+  wireSiteMobileMenu();
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

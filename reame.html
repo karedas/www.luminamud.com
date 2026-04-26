@@ -32,13 +32,49 @@
     <img src="/assets/logo.png" alt="Lumina" width="28" height="28" />
     <span class="wm">LUMINA</span>
   </a>
-  <div class="nav-reame-inner">
+  <div class="nav-reame-inner nav-reame-inner--desktop-bar">
     <span class="nav-reame-ctx">L'ambientazione</span>
     <span class="nav-reame-sep" aria-hidden="true">|</span>
     <a href="/" class="nav-reame-home">
       <span class="nav-reame-home__arrow" aria-hidden="true">&lt;</span>
       <span>torna alla home</span>
     </a>
+  </div>
+  <div class="site-mobile-menu" data-site-mobile-menu>
+    <button
+      type="button"
+      class="site-mobile-menu__trigger"
+      aria-expanded="false"
+      aria-controls="site-mobile-menu-panel"
+      aria-label="Apri il menu di navigazione"
+    >
+      <span class="site-mobile-menu__bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <div class="site-mobile-menu__backdrop" data-site-mobile-menu-backdrop aria-hidden="true"></div>
+    <div
+      id="site-mobile-menu-panel"
+      class="site-mobile-menu__panel site-mobile-menu__panel--reame"
+      role="navigation"
+      aria-label="Menu"
+    >
+      <div class="site-mobile-menu__reame-head">
+        <span class="site-mobile-menu__reame-ctx">L'ambientazione</span>
+        <a href="/" class="site-mobile-menu__reame-home">
+          <span class="site-mobile-menu__reame-home-arrow" aria-hidden="true">&lt;</span>
+          Torna alla home
+        </a>
+      </div>
+      <div class="site-mobile-menu__reame-divider" aria-hidden="true"></div>
+      <a href="/#il-mondo">Il Mondo</a>
+      <a href="/reame.html">Il Reame</a>
+      <a href="/#pilastri">Pilastri</a>
+      <a href="/#classi">Classi</a>
+      <a href="/#iniziare">Iniziare</a>
+    </div>
   </div>
 </nav>
 
@@ -338,8 +374,10 @@
       <div class="end">
         <h3>Le porte del tempio si stanno aprendo</h3>
         <p>Pronuncia il Giuramento del Residuo. Comincia il tuo nuovo cammino.</p>
-        <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
-        <a href="/" class="btn-secondary">Torna alla Home</a>
+        <div class="end-actions">
+          <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
+          <a href="/" class="btn-secondary">Torna alla Home</a>
+        </div>
       </div>
     </article>
 
@@ -368,29 +406,12 @@
     </a>
     <span>© 2026 @LuminaMud</span>
   </div>
-  <div class="footer-nav" data-footer-nav>
-    <button
-      type="button"
-      class="footer-menu-trigger"
-      id="footer-menu-trigger"
-      aria-expanded="false"
-      aria-controls="footer-site-links"
-    >
-      <span class="footer-menu-trigger__icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-      <span class="footer-menu-trigger__text">Sezioni</span>
-    </button>
-    <div class="footer-menu-backdrop" data-footer-nav-backdrop aria-hidden="true"></div>
-    <nav id="footer-site-links" class="links" aria-label="Sezioni del sito">
-      <a href="/#il-mondo">Il Mondo</a>
-      <a href="/reame.html">Il Reame</a>
-      <a href="/#pilastri">Pilastri</a>
-      <a href="/#classi">Classi</a>
-      <a href="/#iniziare">Iniziare</a>
-    </nav>
+  <div class="links">
+    <a href="/#il-mondo">Il Mondo</a>
+    <a href="/reame.html">Il Reame</a>
+    <a href="/#pilastri">Pilastri</a>
+    <a href="/#classi">Classi</a>
+    <a href="/#iniziare">Iniziare</a>
   </div>
 </footer>
 

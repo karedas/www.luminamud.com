@@ -15,6 +15,13 @@ body {
   padding: 0;
   overflow-x: hidden;
 }
+
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
 body.reame-page {
   background: #05060b;
   min-height: 100vh;
@@ -66,6 +73,67 @@ body.reame-page {
   letter-spacing: 0;
   line-height: 1;
   margin-right: 2px;
+}
+
+.reame-page .site-mobile-menu__reame-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 0 8px;
+}
+
+.reame-page .site-mobile-menu__reame-ctx {
+  display: block;
+  padding: 8px 28px 0;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-hi);
+}
+
+.reame-page .site-mobile-menu__reame-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: var(--lumina-fg-muted);
+  border: none;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.reame-page .site-mobile-menu__reame-home:hover {
+  background: rgba(212, 168, 75, 0.08);
+  color: var(--lumina-gold-hi);
+}
+
+.reame-page .site-mobile-menu__reame-home-arrow {
+  font-size: 1.05em;
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.reame-page .site-mobile-menu__reame-divider {
+  height: 1px;
+  margin: 4px 20px 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 168, 75, 0.3),
+    transparent
+  );
 }
 
 /* Panoramic lore hero. The image breathes full-bleed; the bottom edge has a curved dark vignette. */
@@ -700,6 +768,15 @@ body.reame-page {
   margin: 0 0 28px;
   line-height: 1.8;
 }
+
+.reame-page .end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 14px;
+}
+
 .reame-page .btn-primary {
   font-family: var(--font-display);
   font-size: 12px;
@@ -735,7 +812,6 @@ body.reame-page {
   padding: 13px 28px;
   border: 1px solid var(--lumina-gold-dim);
   border-radius: 3px;
-  margin-left: 12px;
 }
 
 .reame-page .site-footer {
@@ -848,7 +924,36 @@ body.reame-page {
 @media (max-width: 900px) {
   .reame-page .nav.nav-reame {
     padding: 18px 24px;
+    gap: 10px;
   }
+
+  .reame-page .nav-reame-inner--desktop-bar {
+    display: none !important;
+  }
+
+  .reame-page .end-actions {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 16px;
+  }
+
+  .reame-page .end .btn-primary,
+  .reame-page .end .btn-secondary {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .reame-page .end {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
   .reame-page .doc {
     padding: 64px 24px 80px;
   }
