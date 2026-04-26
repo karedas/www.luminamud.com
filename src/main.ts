@@ -148,6 +148,21 @@ function wireSiteMobileMenu(): void {
   syncAllForViewport();
 }
 
+const AMBIENTAZIONE_NAV_SELECTOR =
+  '.nav a[href="/reame.html"], .site-mobile-menu__panel a[href="/reame.html"], .site-footer .links a[href="/reame.html"]';
+
+function wireNavAmbientazioneCurrent(): void {
+  const path = window.location.pathname.replace(/\/$/, '') || '/';
+  const onReame = path.endsWith('reame.html') || path.endsWith('/reame');
+  for (const anchor of document.querySelectorAll<HTMLAnchorElement>(AMBIENTAZIONE_NAV_SELECTOR)) {
+    if (onReame) {
+      anchor.setAttribute('aria-current', 'page');
+    } else {
+      anchor.removeAttribute('aria-current');
+    }
+  }
+}
+
 function wireImageFadeIn(): void {
   const images = document.querySelectorAll<HTMLImageElement>('img.fade-in');
   for (const img of images) {
@@ -165,6 +180,7 @@ function wireImageFadeIn(): void {
 
 function init(): void {
   wireGateButtons();
+  wireNavAmbientazioneCurrent();
   wireSiteMobileMenu();
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

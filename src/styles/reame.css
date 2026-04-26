@@ -28,114 +28,6 @@ body.reame-page {
   color: var(--lumina-fg);
 }
 
-/* Lore page: logo + wordmark left (shared .nav-brand), context + back link right. */
-.reame-page .nav.nav-reame {
-  display: flex;
-  justify-content: space-between;
-}
-
-.reame-page .nav-reame-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--font-display);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  line-height: 1;
-}
-
-.reame-page .nav-reame-ctx {
-  color: var(--lumina-gold-hi);
-}
-
-.reame-page .nav-reame-sep {
-  color: rgba(168, 168, 176, 0.45);
-  font-weight: 300;
-  letter-spacing: 0;
-}
-
-.reame-page .nav-reame-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-transform: lowercase;
-  color: var(--lumina-fg-muted);
-  text-decoration: none;
-  border: none;
-}
-
-.reame-page .nav-reame-home:hover {
-  color: var(--lumina-gold-hi);
-}
-
-.reame-page .nav-reame-home__arrow {
-  font-size: 1.1em;
-  letter-spacing: 0;
-  line-height: 1;
-  margin-right: 2px;
-}
-
-.reame-page .site-mobile-menu__reame-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 4px 0 8px;
-}
-
-.reame-page .site-mobile-menu__reame-ctx {
-  display: block;
-  padding: 8px 28px 0;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--lumina-gold-hi);
-}
-
-.reame-page .site-mobile-menu__reame-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px 28px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: lowercase;
-  color: var(--lumina-fg-muted);
-  border: none;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-
-.reame-page .site-mobile-menu__reame-home:hover {
-  background: rgba(212, 168, 75, 0.08);
-  color: var(--lumina-gold-hi);
-}
-
-.reame-page .site-mobile-menu__reame-home-arrow {
-  font-size: 1.05em;
-  letter-spacing: 0;
-  line-height: 1;
-  opacity: 0.85;
-}
-
-.reame-page .site-mobile-menu__reame-divider {
-  height: 1px;
-  margin: 4px 20px 10px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(212, 168, 75, 0.3),
-    transparent
-  );
-}
-
 /* Panoramic lore hero. The image breathes full-bleed; the bottom edge has a curved dark vignette. */
 .reame-page .hero {
   position: relative;
@@ -922,15 +814,6 @@ body.reame-page {
 }
 
 @media (max-width: 900px) {
-  .reame-page .nav.nav-reame {
-    padding: 18px 24px;
-    gap: 10px;
-  }
-
-  .reame-page .nav-reame-inner--desktop-bar {
-    display: none !important;
-  }
-
   .reame-page .end-actions {
     flex-direction: column;
     align-items: center;
