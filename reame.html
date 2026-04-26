@@ -376,14 +376,16 @@
 </footer>
 
 <script>
-  (function() {
+  (() => {
     const links = document.querySelectorAll('.toc-list a');
     const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
     function update() {
       const y = window.scrollY + 200;
       let active = 0;
       sections.forEach((s, i) => { if (s && s.offsetTop <= y) active = i; });
-      links.forEach((l, i) => l.classList.toggle('active', i === active));
+      links.forEach((l, i) => {
+        l.classList.toggle('active', i === active);
+      });
     }
     window.addEventListener('scroll', update, { passive: true });
     update();

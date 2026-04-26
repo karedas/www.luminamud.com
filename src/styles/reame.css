@@ -428,20 +428,10 @@ body.reame-page {
 .reame-page .deity {
   padding: 14px 8px;
   border-top: 1px dashed var(--lumina-border-soft);
-  transition:
-    background 0.4s ease,
-    padding-left 0.4s ease;
 }
 .reame-page .deity:first-of-type {
   border-top: none;
   padding-top: 0;
-}
-.reame-page .deity:hover {
-  background: linear-gradient(90deg, rgba(212, 168, 75, 0.05), transparent 70%);
-  padding-left: 14px;
-}
-.reame-page .deity-col.shadow .deity:hover {
-  background: linear-gradient(90deg, rgba(170, 80, 70, 0.06), transparent 70%);
 }
 .reame-page .deity .name {
   font-family: var(--font-body);
@@ -573,7 +563,7 @@ body.reame-page {
   text-wrap: balance;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
-.reame-page .descent-text em {
+.reame-page .descent-text p em {
   color: var(--lumina-fg-gold);
 }
 
