@@ -29,25 +29,23 @@ function spawnEmbers(container: HTMLElement): void {
   }
 }
 
-function wireHeroParallax(painting: HTMLElement): void {
-  let ticking = false;
-  const update = (): void => {
-    const y = window.scrollY;
-    if (y < window.innerHeight) {
-      painting.style.transform = `translate3d(0, ${(y * 0.2).toString()}px, 0)`;
+/**
+ * Adds `is-loaded` to `img.fade-in` once the underlying image is ready,
+ * preventing the visible "pop" when a not-yet-decoded image is revealed.
+ */
+function wireImageFadeIn(): void {
+  const images = document.querySelectorAll<HTMLImageElement>('img.fade-in');
+  for (const img of images) {
+    if (img.complete && img.naturalWidth > 0) {
+      img.classList.add('is-loaded');
+      continue;
     }
-    ticking = false;
-  };
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
+    const markLoaded = (): void => {
+      img.classList.add('is-loaded');
+    };
+    img.addEventListener('load', markLoaded, { once: true });
+    img.addEventListener('error', markLoaded, { once: true });
+  }
 }
 
 function init(): void {
@@ -60,10 +58,7 @@ function init(): void {
     spawnEmbers(embersContainer);
   }
 
-  const painting = document.querySelector<HTMLElement>('.hero-painting');
-  if (painting && !prefersReducedMotion) {
-    wireHeroParallax(painting);
-  }
+  wireImageFadeIn();
 }
 
 if (document.readyState === 'loading') {

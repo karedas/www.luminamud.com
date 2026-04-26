@@ -401,7 +401,7 @@
 .eyebrow-block::before {
   content: '◆';
   color: var(--lumina-gold);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .section-title {
@@ -435,6 +435,59 @@
 .about-text p em {
   color: var(--lumina-fg-gold);
   font-style: italic;
+}
+
+.lore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 22px 0 4px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lumina-fg-gold);
+  text-decoration: none;
+  border-top: 1px solid var(--lumina-border-soft);
+  transition:
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.lore-link .lore-dot {
+  color: var(--lumina-gold);
+  font-size: 12px;
+  text-shadow: 0 0 14px rgba(245, 210, 122, 0.55);
+  transition:
+    text-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+
+.lore-link .lore-arrow {
+  margin-left: 6px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--lumina-gold-dim);
+  transition:
+    transform 0.4s ease,
+    color 0.4s ease;
+}
+
+.lore-link:hover {
+  color: var(--lumina-gold-hi);
+  border-color: var(--lumina-gold-dim);
+}
+
+.lore-link:hover .lore-dot {
+  text-shadow: 0 0 22px rgba(245, 210, 122, 0.85);
+  transform: scale(1.1);
+}
+
+.lore-link:hover .lore-arrow {
+  color: var(--lumina-gold);
+  transform: translateX(6px);
 }
 
 .about-image {
@@ -553,7 +606,7 @@
 .pillar-num {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.4em;
   color: var(--lumina-gold-dim);
   margin-bottom: 16px;
@@ -1025,6 +1078,16 @@
   }
 }
 
+/* ===== IMAGE FADE-IN ON LOAD ===== */
+img.fade-in {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+img.fade-in.is-loaded {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1035,5 +1098,8 @@
   }
   .ember {
     display: none;
+  }
+  img.fade-in {
+    opacity: 1 !important;
   }
 }
