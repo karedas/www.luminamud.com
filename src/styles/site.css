@@ -296,7 +296,7 @@
   position: absolute;
   inset: 0;
   background: url('/assets/art-altar-crystal-02.webp') center center / cover no-repeat;
-  filter: saturate(0.95) contrast(1.05) brightness(0.75);
+  filter: saturate(1) contrast(1.05) brightness(0.92);
   z-index: 2;
   will-change: transform;
   transform: translate3d(0, 0, 0);
@@ -310,15 +310,15 @@
     radial-gradient(
       ellipse 55% 45% at 50% 45%,
       transparent 0%,
-      rgba(5, 6, 11, 0.45) 55%,
-      rgba(5, 6, 11, 0.95) 95%
+      rgba(5, 6, 11, 0.25) 60%,
+      rgba(5, 6, 11, 0.8) 95%
     ),
     linear-gradient(
       180deg,
-      rgba(5, 6, 11, 0.2) 0%,
-      rgba(5, 6, 11, 0.3) 40%,
-      rgba(5, 6, 11, 0.75) 80%,
-      rgba(5, 6, 11, 0.98) 100%
+      rgba(5, 6, 11, 0.08) 0%,
+      rgba(5, 6, 11, 0.15) 40%,
+      rgba(5, 6, 11, 0.55) 80%,
+      rgba(5, 6, 11, 0.92) 100%
     );
 }
 
@@ -1492,23 +1492,23 @@
     margin-left: 0;
   }
   .hero-painting {
-    opacity: 0.8;
-    filter: saturate(1) contrast(1.05) brightness(0.9);
+    opacity: 0.95;
+    filter: saturate(1) contrast(1.05) brightness(1);
   }
   .hero-painting::after {
     background:
       radial-gradient(
         ellipse 60% 50% at 50% 45%,
         transparent 0%,
-        rgba(5, 6, 11, 0.2) 60%,
-        rgba(5, 6, 11, 0.7) 100%
+        rgba(5, 6, 11, 0.1) 60%,
+        rgba(5, 6, 11, 0.55) 100%
       ),
       linear-gradient(
         180deg,
-        rgba(5, 6, 11, 0.1) 0%,
-        rgba(5, 6, 11, 0.2) 50%,
-        rgba(5, 6, 11, 0.6) 85%,
-        rgba(5, 6, 11, 0.9) 100%
+        rgba(5, 6, 11, 0.05) 0%,
+        rgba(5, 6, 11, 0.1) 50%,
+        rgba(5, 6, 11, 0.45) 85%,
+        rgba(5, 6, 11, 0.85) 100%
       );
   }
   .section,
