@@ -216,7 +216,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: clamp(20px, 4vh, 48px);
+  padding-top: clamp(80px, 18vh, 200px);
+  padding-bottom: clamp(80px, 10vh, 120px);
   box-sizing: border-box;
 }
 
@@ -442,9 +443,12 @@
   font-style: italic;
   font-weight: 400;
   font-size: clamp(20px, 1.9vw, 26px);
-  color: var(--lumina-fg-muted);
+  color: var(--lumina-fg-gold);
   letter-spacing: 0.06em;
   margin: 6px 0 28px;
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(212, 168, 75, 0.22);
 }
 
 .rune-divider {
@@ -531,28 +535,40 @@
   text-transform: uppercase;
   font-weight: 500;
   color: var(--lumina-fg-gold);
-  background: transparent;
+  background: rgba(8, 9, 16, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   padding: 13px 28px;
   border: 1px solid var(--lumina-gold-dim);
   border-radius: 3px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
   text-decoration: none;
+  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);
 }
 
 .btn-secondary:hover {
   color: var(--lumina-gold-hi);
   border-color: var(--lumina-gold);
-  background: rgba(212, 168, 75, 0.05);
+  background: rgba(212, 168, 75, 0.12);
+  box-shadow:
+    0 6px 20px -10px rgba(0, 0, 0, 0.6),
+    0 0 24px -8px rgba(212, 168, 75, 0.35);
 }
 
 .scroll-hint {
-  margin-top: clamp(56px, 12vh, 120px);
-  margin-bottom: clamp(16px, 4vh, 36px);
-  min-height: clamp(44px, 7vh, 72px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 4vh, 48px);
+  transform: translateX(-50%);
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
   font-family: var(--font-display);
   font-size: 12px;
   letter-spacing: 0.4em;
@@ -592,9 +608,9 @@
   }
 
   .scroll-hint {
-    margin-top: clamp(32px, 8vh, 56px);
-    margin-bottom: clamp(10px, 2.5vh, 20px);
-    min-height: clamp(36px, 6vh, 52px);
+    bottom: clamp(12px, 2.5vh, 24px);
+    font-size: 11px;
+    letter-spacing: 0.32em;
   }
 }
 
