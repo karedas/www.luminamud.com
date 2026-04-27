@@ -439,7 +439,7 @@ body.reame-page {
 
 .reame-page .chapter h3 {
   font-family: var(--font-body);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: none;
@@ -448,7 +448,7 @@ body.reame-page {
 }
 .reame-page .chapter p {
   font-family: var(--font-serif);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   line-height: 1.8;
   color: var(--lumina-fg);
   margin: 0 0 1em;
@@ -485,7 +485,7 @@ body.reame-page {
     0 0 0 1px rgba(212, 168, 75, 0.06);
 }
 .reame-page .lead-card p {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   margin: 0;
   color: var(--lumina-fg);
   text-wrap: pretty;
@@ -524,7 +524,7 @@ body.reame-page {
 .reame-page .fact .v {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   color: var(--lumina-fg);
   line-height: 1.8;
 }
@@ -539,7 +539,7 @@ body.reame-page {
 .reame-page .deity-col h3 {
   margin-top: 0;
   font-family: var(--font-body);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   font-weight: 600;
   color: var(--lumina-fg-gold);
   padding-bottom: 12px;
@@ -560,7 +560,7 @@ body.reame-page {
 }
 .reame-page .deity .name {
   font-family: var(--font-body);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: none;
@@ -572,7 +572,7 @@ body.reame-page {
 }
 .reame-page .deity p {
   font-family: var(--font-serif);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   line-height: 1.8;
   color: var(--lumina-fg-muted);
   margin: 0;
@@ -652,7 +652,7 @@ body.reame-page {
 }
 .reame-page .descent-marker-bottom {
   font-family: var(--font-body);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -681,7 +681,7 @@ body.reame-page {
 .reame-page .descent-text p {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   color: rgba(232, 232, 236, 0.85);
   line-height: 1.8;
   margin: 0;
@@ -748,7 +748,7 @@ body.reame-page {
   z-index: 2;
   padding: 14px 18px;
   font-family: var(--font-body);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   letter-spacing: 0.06em;
   text-transform: none;
   color: var(--lumina-gold-dim);
@@ -766,7 +766,7 @@ body.reame-page {
 .reame-page .end h3 {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   letter-spacing: 0.06em;
   text-transform: none;
   color: var(--lumina-fg-gold);
@@ -777,7 +777,7 @@ body.reame-page {
 .reame-page .end p {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-prose);
   color: var(--lumina-fg-muted);
   margin: 0 0 28px;
   line-height: 1.8;

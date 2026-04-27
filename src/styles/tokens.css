@@ -31,6 +31,8 @@
   --font-mono: ui-monospace, 'JetBrains Mono', Consolas, monospace;
 
   --font-size-base: 19px;
+  /** Primary serif blocks (home sections + reame long-form) */
+  --font-size-prose: 21px;
 
   --radius-sm: 2px;
   --radius: 4px;
