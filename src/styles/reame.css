@@ -214,9 +214,14 @@ body.reame-page {
   }
 }
 
-/* Long-form reading column: narrower than the home sections for comfortable line length. */
+/*
+ * Doc container shares the home sections' outer width (1280px) for visual alignment;
+ * --reame-prose keeps long-form text inside a narrower readable band, while figures,
+ * facts and deity-grid are free to span the full doc width.
+ */
 .reame-page .doc {
-  max-width: 880px;
+  --reame-prose: 880px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 72px 56px 100px;
 }
@@ -334,6 +339,8 @@ body.reame-page {
 
 .reame-page .chapter-num {
   display: block;
+  max-width: var(--reame-prose);
+  margin-inline: auto;
   text-align: center;
   font-family: var(--font-body);
   font-size: clamp(14px, 1.05vw, 16px);
@@ -346,6 +353,7 @@ body.reame-page {
   text-shadow: 0 0 18px rgba(245, 210, 122, 0.18);
 }
 .reame-page .chapter h2 {
+  max-width: var(--reame-prose);
   font-family: var(--font-display);
   font-size: clamp(20px, 2.1vw, 30px);
   font-weight: 400;
@@ -353,7 +361,7 @@ body.reame-page {
   text-transform: uppercase;
   color: var(--lumina-fg-gold);
   text-align: center;
-  margin: 0 0 18px;
+  margin: 0 auto 18px;
   line-height: 1.25;
   text-wrap: balance;
   background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
@@ -387,14 +395,21 @@ body.reame-page {
   letter-spacing: 0.06em;
   text-transform: none;
   color: var(--lumina-fg-gold);
-  margin: 28px 0 12px;
+  margin: 28px auto 12px;
 }
+
+/* Direct h3 only: Pantheon uses nested h3 under .deity-col and must stay full grid width. */
+.reame-page .chapter > h3 {
+  max-width: var(--reame-prose);
+}
+
 .reame-page .chapter p {
+  max-width: var(--reame-prose);
   font-family: var(--font-serif);
   font-size: var(--font-size-prose);
   line-height: 1.8;
   color: var(--lumina-fg);
-  margin: 0 0 1em;
+  margin: 0 auto 1em;
   text-wrap: pretty;
 }
 .reame-page .chapter p em {
@@ -409,12 +424,13 @@ body.reame-page {
 /* Lead card (chapter I) */
 .reame-page .lead-card {
   position: relative;
+  max-width: var(--reame-prose);
   padding: 28px 32px;
   background: linear-gradient(180deg, rgba(17, 20, 39, 0.7) 0%, rgba(10, 12, 23, 0.85) 100%);
   border: 1px solid var(--lumina-border);
   border-left: 2px solid var(--lumina-gold);
   border-radius: 4px;
-  margin-bottom: 28px;
+  margin: 0 auto 28px;
   transition:
     border-color 0.4s ease,
     transform 0.5s ease,
@@ -703,6 +719,8 @@ body.reame-page {
 
 /* End CTA inline */
 .reame-page .end {
+  max-width: var(--reame-prose);
+  margin-inline: auto;
   padding: 56px 36px 8px;
   text-align: center;
 }
@@ -838,11 +856,12 @@ body.reame-page {
 
 /* Section divider used full-bleed inside chapters (e.g. before the descent) */
 .reame-page .ornament {
+  max-width: var(--reame-prose);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin: 36px 0 24px;
+  margin: 36px auto 24px;
   color: var(--lumina-gold);
   font-family: var(--font-display);
   font-size: 12px;
