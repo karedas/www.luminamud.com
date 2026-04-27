@@ -294,9 +294,15 @@
 }
 
 .hero-painting {
+  --hero-painting-offset-x: -3px;
+  --hero-painting-offset-y: 0px;
   position: absolute;
   inset: 0;
-  background: url('/assets/art-altar-crystal-02.webp') center center / cover no-repeat;
+  background:
+    url('/assets/art-altar-crystal-02.webp')
+    calc(50% + var(--hero-painting-offset-x)) calc(50% + var(--hero-painting-offset-y))
+    / cover
+    no-repeat;
   filter: saturate(1) contrast(1.05) brightness(0.92);
   z-index: 2;
   will-change: transform;
