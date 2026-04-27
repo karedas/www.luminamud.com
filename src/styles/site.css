@@ -11,13 +11,25 @@
   padding: 18px 56px;
   font-size: inherit;
   background: linear-gradient(180deg, rgba(5, 6, 11, 0.85), rgba(5, 6, 11, 0));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
-.nav.nav--at-top {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+/*
+ * Blur lives on ::after so toggling scroll state does not flip backdrop-filter on
+ * the flex container itself (avoids compositor / subpixel jumps on fixed nav).
+ */
+.nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+}
+
+.nav:not(.nav--at-top)::after {
+  opacity: 1;
 }
 
 .nav-brand {
@@ -1178,6 +1190,10 @@
     padding: 18px 24px;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+
+  .nav::after {
+    display: none;
   }
 
   .site-mobile-menu__backdrop {
