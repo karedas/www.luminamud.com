@@ -15,6 +15,12 @@
   --lumina-gold-dim: #6e5318;
   --lumina-gold-glow: rgba(212, 168, 75, 0.35);
 
+  /* Shadow / heretic palette (used by reame Pantheon and Abyss). */
+  --lumina-shadow: #d9928a;
+  --lumina-shadow-hi: #e8b8af;
+  --lumina-shadow-lo: #b86a5c;
+  --lumina-shadow-glow: rgba(170, 80, 70, 0.5);
+
   --lumina-fg: #e8e3d4;
   --lumina-fg-muted: #b6ae98;
   --lumina-fg-dim: #7a735e;

@@ -6,28 +6,6 @@
  * full-bleed descent band, and the chapter ornaments.
  */
 
-* {
-  box-sizing: border-box;
-}
-html,
-body {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-}
-
-@supports (overflow-x: clip) {
-  html,
-  body {
-    overflow-x: clip;
-  }
-}
-body.reame-page {
-  background: #05060b;
-  min-height: 100vh;
-  color: var(--lumina-fg);
-}
-
 @media (max-width: 900px) {
   .reame-page .site-mobile-menu__lore-head {
     display: flex;
@@ -166,7 +144,7 @@ body.reame-page {
   gap: 14px;
   font-family: var(--font-display);
   font-size: clamp(12px, 0.9vw, 14px);
-  letter-spacing: 0.4em;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
   color: var(--lumina-gold);
   margin-bottom: 12px;
@@ -342,10 +320,10 @@ body.reame-page {
   max-width: var(--reame-prose);
   margin-inline: auto;
   text-align: center;
-  font-family: var(--font-body);
-  font-size: clamp(14px, 1.05vw, 16px);
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
   color: var(--lumina-gold);
   margin-bottom: 16px;
@@ -357,7 +335,7 @@ body.reame-page {
   font-family: var(--font-display);
   font-size: clamp(20px, 2.1vw, 30px);
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--lumina-fg-gold);
   text-align: center;
@@ -506,8 +484,8 @@ body.reame-page {
   margin-bottom: 18px;
 }
 .reame-page .deity-col.shadow h3 {
-  color: #d9928a;
-  border-bottom-color: rgba(170, 80, 70, 0.5);
+  color: var(--lumina-shadow);
+  border-bottom-color: var(--lumina-shadow-glow);
 }
 .reame-page .deity {
   padding: 14px 8px;
@@ -527,7 +505,7 @@ body.reame-page {
   margin: 0 0 6px;
 }
 .reame-page .deity-col.shadow .deity .name {
-  color: #e8b8af;
+  color: var(--lumina-shadow-hi);
 }
 .reame-page .deity p {
   font-family: var(--font-serif);
@@ -615,7 +593,7 @@ body.reame-page {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #b86a5c;
+  color: var(--lumina-shadow-lo);
   margin-bottom: 22px;
 }
 
@@ -750,43 +728,6 @@ body.reame-page {
   justify-content: center;
   align-items: stretch;
   gap: 14px;
-}
-
-.reame-page .btn-primary {
-  font-family: var(--font-display);
-  font-size: 12px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  font-weight: 800;
-  color: #1a140a;
-  background: linear-gradient(
-    180deg,
-    var(--lumina-gold-hi) 0%,
-    var(--lumina-gold) 55%,
-    var(--lumina-gold-lo) 100%
-  );
-  padding: 14px 32px;
-  border: 1px solid var(--lumina-gold-lo);
-  border-radius: 3px;
-  text-decoration: none;
-  display: inline-block;
-  box-shadow:
-    0 0 0 1px rgba(245, 210, 122, 0.25) inset,
-    0 14px 28px -12px rgba(212, 168, 75, 0.6);
-}
-.reame-page .btn-secondary {
-  font-family: var(--font-display);
-  font-size: 12px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--lumina-fg-gold);
-  text-decoration: none;
-  display: inline-block;
-  background: transparent;
-  padding: 13px 28px;
-  border: 1px solid var(--lumina-gold-dim);
-  border-radius: 3px;
 }
 
 .reame-page .site-footer {

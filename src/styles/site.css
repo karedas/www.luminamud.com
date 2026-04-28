@@ -955,10 +955,10 @@
 
 .class-desc {
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: var(--font-size-prose);
   font-style: italic;
   color: var(--lumina-fg-muted);
-  line-height: 1.6;
+  line-height: 1.8;
 }
 
 /* ===== START ===== */
