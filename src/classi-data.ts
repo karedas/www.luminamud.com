@@ -41,7 +41,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
     hero: {
       eyebrow: 'Compendio · Forza e Disciplina',
       titolo: 'Il Combattente',
-      deck: 'Là dove gli altri esitano, lui avanza. La battaglia è il suo mestiere; il modo in cui la combatte, la sua scelta.',
+      deck: 'Là dove gli altri esitano, lui avanza. La battaglia è il suo mestiere ma è il modo in cui la combatte ad essere la sua scelta.',
     },
     heroImg: '/assets/classi/hero-combattente.webp',
     introImg: '/assets/classi/combattente-hero.webp',
