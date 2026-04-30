@@ -63,7 +63,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         tag: 'Cavaliere della Prima Luce',
         img: '/assets/classi/combattente-cavaliere.webp',
         titolo: 'Cavaliere',
-        sub: 'Difensore del Vascello',
+        sub: 'Difensore deI giusti',
         paragrafi: [
           "Addestrati nei magnifici cortili di marmo bianco di Xandria, questi fieri guerrieri sono l'incarnazione marziale della fede e dell'onore. Indossano pesanti armature scintillanti e combattono con lo stile nobile e inossidabile benedetto da Xandros, il Dio della Giustizia. Profondamente convinti che Lumina sia il sacro Vascello della Grazia forgiato per elevare i giusti, affrontano il campo di battaglia per proteggere i deboli e respingere i nemici della luce.",
           'Specialisti del combattimento corazzato, maestri indiscussi delle parate con lo scudo e di letali colpi di spada, sono veri baluardi di giustizia capaci di ispirare i propri alleati. La scelta ideale per chi desidera incarnare il cavaliere eroico e puro.',
