@@ -1,0 +1,80 @@
+---
+import type { CurrentPage } from './nav.astro';
+
+interface Props {
+  current: CurrentPage;
+  screenLabel?: string;
+}
+
+const { current, screenLabel } = Astro.props;
+
+interface FooterEntry {
+  kind: 'home' | 'link' | 'disabled';
+  href?: string;
+  label: string;
+  page?: CurrentPage;
+}
+
+const ENTRIES: FooterEntry[] = [
+  { kind: 'home', label: 'Inizio', page: 'home' },
+  { kind: 'link', href: '/reame.html', label: 'ambientazione', page: 'reame' },
+  { kind: 'link', href: '/classi.html', label: 'classi', page: 'classi' },
+  { kind: 'disabled', label: 'Come giocare' },
+  { kind: 'disabled', label: 'Forum' },
+];
+---
+
+<footer class="site-footer" {...(screenLabel ? { 'data-screen-label': screenLabel } : {})}>
+  <a href="/" class="nav-brand">
+    <img src="/assets/logo-gold.svg" alt="" width="24" height="24" />
+    <span class="wm">LUMINA</span>
+  </a>
+  <div class="copy">
+    <a
+      href="https://discord.gg/RwcgKR8p"
+      target="_blank"
+      rel="noopener"
+      class="discord-icon"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M20.317 4.369A19.79 19.79 0 0 0 16.558 3a14.6 14.6 0 0 0-.642 1.317 18.27 18.27 0 0 0-5.487 0A12.69 12.69 0 0 0 9.785 3 19.736 19.736 0 0 0 6.027 4.371C2.5 9.582 1.553 14.66 2.026 19.668a19.95 19.95 0 0 0 6.06 3.06c.482-.66.91-1.36 1.275-2.094a12.94 12.94 0 0 1-2.01-.96c.169-.124.334-.252.493-.384 3.866 1.787 8.043 1.787 11.86 0 .16.132.325.26.493.384a12.83 12.83 0 0 1-2.014.962 14.36 14.36 0 0 0 1.275 2.092 19.946 19.946 0 0 0 6.062-3.061c.553-5.802-.949-10.836-3.961-15.298ZM8.02 16.59c-1.183 0-2.157-1.085-2.157-2.418 0-1.333.957-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.333-.957 2.418-2.157 2.418Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.418 0-1.333.957-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.333-.948 2.418-2.157 2.418Z"
+        />
+      </svg>
+      <span>Discord</span>
+    </a>
+    <span>© 2026 @LuminaMud</span>
+  </div>
+  <div class="links">
+    {ENTRIES.map((entry, i) => (
+      <>
+        {i > 0 && <span class="nav-menu-divider" aria-hidden="true">◆</span>}
+        {entry.kind === 'home' && (
+          current === 'home' ? (
+            <span class="nav-home-entry nav-link--current" aria-current="page">
+              <span class="nav-home-entry__mark" aria-hidden="true">◇</span>
+              <span class="nav-home-entry__label">{entry.label}</span>
+            </span>
+          ) : (
+            <a href="/" class="nav-home-entry">
+              <span class="nav-home-entry__mark" aria-hidden="true">◇</span>
+              <span class="nav-home-entry__label">{entry.label}</span>
+            </a>
+          )
+        )}
+        {entry.kind === 'link' && entry.href && (
+          <a
+            href={entry.href}
+            {...(current === entry.page ? { 'aria-current': 'page' } : {})}
+          >
+            {entry.label}
+          </a>
+        )}
+        {entry.kind === 'disabled' && (
+          <span class="nav-link--disabled" aria-disabled="true">{entry.label}</span>
+        )}
+      </>
+    ))}
+  </div>
+</footer>

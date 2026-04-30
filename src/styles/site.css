@@ -1486,19 +1486,11 @@
   .site-mobile-menu__panel a[aria-current='page'] {
     color: var(--lumina-gold-hi);
     background: rgba(212, 168, 75, 0.1);
-    box-shadow:
-      0 0 0 1px rgba(245, 210, 122, 0.22) inset,
-      0 0 36px -8px rgba(245, 210, 122, 0.32),
-      0 0 56px -12px rgba(212, 168, 75, 0.16);
   }
 
   .site-mobile-menu__panel .nav-link--current {
     color: var(--lumina-gold-hi);
     background: rgba(212, 168, 75, 0.1);
-    box-shadow:
-      0 0 0 1px rgba(245, 210, 122, 0.22) inset,
-      0 0 36px -8px rgba(245, 210, 122, 0.32),
-      0 0 56px -12px rgba(212, 168, 75, 0.16);
     cursor: default;
     user-select: none;
   }

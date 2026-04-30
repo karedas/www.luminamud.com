@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+
+const title =
+  'Lumina · MUD italiano di ruolo · Forgia la tua leggenda nel reame sospeso';
+const description =
+  'Lumina è il MUD italiano di ruolo testuale: un mondo fantasy che respira, dove la parola forgia la realtà. Varca la soglia del reame sospeso e scrivi la tua leggenda.';
+const ogDescription =
+  "Niente poligoni, solo parole. Lumina è il MUD italiano di ruolo testuale: forgia la tua leggenda nel reame sospeso.";
+---
+
+<BaseLayout
+  current="home"
+  title={title}
+  description={description}
+  ogDescription={ogDescription}
+  twitterDescription={ogDescription}
+  ogImage="https://www.luminamud.com/assets/art-altar-crystal-02.webp"
+  ogImageAlt="Lumina MUD — un cristallo di luce sull'altare del regno"
+  ogUrl="https://www.luminamud.com/"
+>
+  <section class="hero">
+    <div class="hero-sky"></div>
+    <div class="nebula"></div>
+    <div class="stars"></div>
+    <div class="stars-2"></div>
+    <div class="stars-3"></div>
+    <div class="hero-painting"></div>
+    <div class="embers" id="embers"></div>
+
+    <div class="hero-content">
+      <img
+        src="/assets/logo-gold.svg"
+        class="hero-crystal"
+        alt=""
+        width="72"
+        height="72"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <h1 class="hero-wordmark">LUMINA</h1>
+      <div class="hero-tagline">Il reame sospeso</div>
+
+      <div class="rune-divider">◆</div>
+
+      <p class="hero-desc">
+        Un gioco di ruolo testuale in un mondo fantasy vivo e dettagliato. Forgia la tua storia in
+        terre che respirano, tra chi scrive cronache attorno al fuoco e chi custodisce segreti
+        dimenticati dal tempo.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
+        <a href="#il-mondo" class="btn-secondary">Scopri il Mondo</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">Varca la soglia, il regno ti attende</div>
+  </section>
+
+  <section class="section" id="il-mondo">
+    <div class="about">
+      <div class="about-image">
+        <img
+          class="fade-in"
+          src="/assets/art-torchbearer.webp"
+          alt="Un viandante con torcia esplora antiche rovine sotterranee"
+          width="800"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="about-text">
+        <div class="eyebrow-block">Il Mondo</div>
+        <h2 class="section-title">
+          Terre che si scrivono con le tue gesta
+        </h2>
+        <p>
+          Lumina è un <em>MUD</em>. Un mondo fatto di parole. Nessun poligono, nessuna animazione:
+          soltanto la descrizione di ciò che ti circonda, la voce di chi ti sta accanto, e la tua
+          scelta di cosa dire, fare, diventare.
+        </p>
+        <p>
+          Dove gli altri giochi mostrano, Lumina racconta. Dove gli altri cronometrano, Lumina
+          attende. Il regno è grande quanto la tua immaginazione è disposta a seguirlo. Ogni
+          <em>squarcio del reame sospeso</em> che strapperai al silenzio diventerà parte della sua
+          storia.
+        </p>
+        <a href="/reame.html" class="lore-link">
+          <span class="lore-dot" aria-hidden="true">◆</span>
+          <span>Il Reame Sospeso · guida all'ambientazione</span>
+          <span class="lore-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars-section" id="pilastri">
+    <div class="pillars-wrap">
+      <div class="pillars-head">
+        <div class="eyebrow-block">Ciò che ci distingue</div>
+        <h2 class="section-title">Tre pilastri, un regno</h2>
+        <p>
+          Quello che troverai a Lumina, e che altrove non si dà più.
+        </p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num">I</div>
+          <div class="pillar-glyph">❦</div>
+          <h3>Interpretazione</h3>
+          <p>
+            Il roleplay è il cuore di Lumina. Il tuo personaggio ha una cultura, una classe, un
+            corpo e una voce. Ogni riga che scrivi ne forgia la leggenda.
+          </p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">II</div>
+          <div class="pillar-glyph">✦</div>
+          <h3>Mondo Vivo</h3>
+          <p>
+            Fiumi, strade, mura, ponti: le terre di Lumina sono tessute con mappe reali. Ciò che
+            fai modifica il tessuto del regno, e resta.
+          </p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">III</div>
+          <div class="pillar-glyph">◆</div>
+          <h3>Comunità</h3>
+          <p>
+            Un gioco testuale vive di chi lo scrive con te. A Lumina trovi viandanti, compagni
+            d'arme e custodi di storie. Non avatar, ma persone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="classes-section" id="classi">
+    <div class="eyebrow-block">Le Quattro Vie</div>
+    <h2 class="section-title">Scegli chi sarai</h2>
+    <p>
+      Ogni viandante entra nel regno per una porta. Qual è la tua?
+    </p>
+
+    <div class="classes">
+      <div class="class-card">
+        <div class="class-glyph">⚔</div>
+        <div class="class-name">Combattente</div>
+        <div class="class-desc">Acciaio, sangue, onore. Vive dove gli altri fuggono.</div>
+      </div>
+      <div class="class-card">
+        <div class="class-glyph">✦</div>
+        <div class="class-name">Esploratore</div>
+        <div class="class-desc">Conosce sentieri che nessuno ha camminato prima.</div>
+      </div>
+      <div class="class-card">
+        <div class="class-glyph">❦</div>
+        <div class="class-name">Studioso</div>
+        <div class="class-desc">Cerca nei libri ciò che il mondo ha dimenticato.</div>
+      </div>
+      <div class="class-card">
+        <div class="class-glyph">◆</div>
+        <div class="class-name">Lavoratore</div>
+        <div class="class-desc">Le sue mani costruiscono ciò che gli altri abitano.</div>
+      </div>
+    </div>
+    <a href="/classi.html" class="lore-link classes-lore-link">
+      <span class="lore-dot" aria-hidden="true">◆</span>
+      <span>Le Quattro Vie · compendio delle classi</span>
+      <span class="lore-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section class="start-section" id="iniziare">
+    <div class="start-wrap">
+      <div class="eyebrow-block">Come Iniziare</div>
+      <h2 class="section-title">
+        Tre soglie ti separano dal regno
+      </h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">I</div>
+          <h3>Crea un Accesso</h3>
+          <p>Una email, una parola d'ordine. Niente moduli. Niente abbonamenti.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">II</div>
+          <h3>Forgia un Personaggio</h3>
+          <p>Scegli nome, aspetto, classe e cultura. Gli altri ti vedranno così.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">III</div>
+          <h3>Varca la Soglia</h3>
+          <p>Il regno è aperto. Le tue gesta iniziano dal respiro successivo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <img
+      src="/assets/logo-gold.svg"
+      class="final-cta-crystal"
+      alt=""
+      width="80"
+      height="80"
+    />
+    <h2>Il regno ti attende</h2>
+    <div class="tagline">
+      Una soglia, una parola, una nuova vita.
+    </div>
+    <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
+  </section>
+</BaseLayout>
+
+<script>
+  const EMBER_COUNT = 18;
+
+  function spawnEmbers(container: HTMLElement): void {
+    for (let i = 0; i < EMBER_COUNT; i++) {
+      const ember = document.createElement('div');
+      ember.className = 'ember';
+      ember.style.left = `${(Math.random() * 100).toString()}%`;
+      ember.style.animationDuration = `${(10 + Math.random() * 14).toString()}s`;
+      ember.style.animationDelay = `${(Math.random() * 12).toString()}s`;
+      const size = 1 + Math.random() * 2;
+      ember.style.width = `${size.toString()}px`;
+      ember.style.height = `${size.toString()}px`;
+      container.appendChild(ember);
+    }
+  }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const embersContainer = document.getElementById('embers');
+  if (embersContainer && !prefersReducedMotion) {
+    spawnEmbers(embersContainer);
+  }
+</script>

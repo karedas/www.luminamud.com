@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import '../styles/classi.css';
+
+const title =
+  'Le Classi · Lumina · Le quattro vie del reame · Combattente, Esploratore, Studioso, Lavoratore';
+const description =
+  "Il compendio delle classi di Lumina: Combattente, Esploratore, Studioso e Lavoratore. Scopri le quattro vie del reame e le culture d'origine che ne forgiano la voce.";
+const ogTitle = 'Le Classi · Lumina · Le quattro vie del reame';
+const ogDescription =
+  "Quattro sentieri si aprono dinanzi al viandante. Ognuno reclama un cuore diverso, una mano diversa, un destino diverso.";
+---
+
+<BaseLayout
+  current="classi"
+  bodyClass="classi-page"
+  footerScreenLabel="06 Footer"
+  title={title}
+  description={description}
+  ogType="article"
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  twitterTitle={ogTitle}
+  twitterDescription={ogDescription}
+  ogImage="https://www.luminamud.com/assets/art-torchbearer.webp"
+  ogImageAlt="Lumina · un viandante con torcia esplora antiche rovine sotterranee"
+  ogUrl="https://www.luminamud.com/classi.html"
+  preloadImages={[{ href: '/assets/art-torchbearer.webp', fetchpriority: 'high' }]}
+>
+  <section class="hero" data-screen-label="01 Hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-veil"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span id="heroEyebrow">Compendio · Le Quattro Vie</span></div>
+      <h1 class="hero-title" id="heroTitle">Il Combattente</h1>
+      <p class="hero-deck" id="heroDeck">
+        Quattro sentieri si aprono dinanzi al viandante. Ognuno reclama un cuore diverso,
+        una mano diversa, un destino diverso.
+      </p>
+    </div>
+  </section>
+
+  <div class="classi-tabs-wrap" data-screen-label="02 Tabs">
+    <button
+      type="button"
+      class="classi-tabs-arrow classi-tabs-arrow--prev"
+      id="classi-tabs-prev"
+      aria-label="Classe precedente"
+      aria-controls="classi-tabs"
+    >
+      <span aria-hidden="true">‹</span>
+    </button>
+    <div class="classi-tabs" id="classi-tabs" role="tablist" aria-label="Le quattro classi"></div>
+    <button
+      type="button"
+      class="classi-tabs-arrow classi-tabs-arrow--next"
+      id="classi-tabs-next"
+      aria-label="Classe successiva"
+      aria-controls="classi-tabs"
+    >
+      <span aria-hidden="true">›</span>
+    </button>
+  </div>
+
+  <section class="classi-intro" id="classi-intro" data-screen-label="03 Intro classe"></section>
+
+  <div class="classi-section-divider" aria-hidden="true">
+    <div class="rune-divider">◆</div>
+  </div>
+
+  <section class="classi-culture" data-screen-label="04 Culture">
+    <header class="classi-culture-head">
+      <div class="eyebrow-block">Cultura di Origine</div>
+      <h2 class="section-title" id="classi-culture-title">Da quale terra provieni?</h2>
+      <p id="classi-culture-sub">
+        Le culture danno radice alla classe. Scegli la tua origine per leggerne la voce.
+      </p>
+    </header>
+
+    <div class="classi-selector-wrap">
+      <span class="classi-selector-label">Seleziona la tua origine</span>
+      <button
+        type="button"
+        class="classi-selector"
+        id="classi-selector"
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        aria-controls="classi-selector-menu"
+      >
+        <span class="classi-selector-current" id="classi-selector-current">…</span>
+        <span class="classi-selector-current-sub" id="classi-selector-current-sub"></span>
+      </button>
+      <div
+        class="classi-selector-menu"
+        id="classi-selector-menu"
+        role="listbox"
+        aria-label="Culture di origine"
+      ></div>
+    </div>
+
+    <div class="classi-culture-grid">
+      <div class="classi-culture-text" id="classi-culture-text"></div>
+      <div class="classi-culture-art">
+        <div class="classi-culture-art-img" id="classi-culture-art-img"></div>
+        <div class="classi-corner classi-corner--tl"></div>
+        <div class="classi-corner classi-corner--tr"></div>
+        <div class="classi-corner classi-corner--bl"></div>
+        <div class="classi-corner classi-corner--br"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="classi-end" data-screen-label="05 End CTA">
+    <h2>Una soglia, una via, un destino</h2>
+    <p>
+      Quattro vie ti sono state mostrate. Sceglierai al risveglio, sull'altare dei
+      Templi della Prima Luce.
+    </p>
+    <div class="classi-end-actions">
+      <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
+      <a href="/reame.html" class="btn-secondary">Torna all'ambientazione</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../classi.ts';
+</script>

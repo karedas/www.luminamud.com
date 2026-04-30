@@ -9,9 +9,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --write .",
@@ -19,9 +20,10 @@
     "check:ci": "biome ci ."
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.9",
     "@biomejs/biome": "^2.2.3",
     "@types/node": "^22.10.5",
-    "typescript": "^5.7.3",
-    "vite": "^6.0.7"
+    "astro": "^6.2.1",
+    "typescript": "^5.7.3"
   }
 }

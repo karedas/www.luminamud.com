@@ -1,0 +1,259 @@
+---
+export type CurrentPage = 'home' | 'reame' | 'classi';
+
+interface Props {
+  current: CurrentPage;
+}
+
+const { current } = Astro.props;
+
+interface NavEntry {
+  kind: 'home' | 'link' | 'disabled';
+  href?: string;
+  label: string;
+  page?: CurrentPage;
+}
+
+const ENTRIES: NavEntry[] = [
+  { kind: 'home', label: 'Inizio', page: 'home' },
+  { kind: 'link', href: '/reame.html', label: 'ambientazione', page: 'reame' },
+  { kind: 'link', href: '/classi.html', label: 'classi', page: 'classi' },
+  { kind: 'disabled', label: 'Come giocare' },
+  { kind: 'disabled', label: 'Forum' },
+];
+---
+
+<nav class="nav">
+  <a href="/" class="nav-brand">
+    <img src="/assets/logo-gold.svg" alt="Lumina" width="28" height="28" />
+    <span class="wm">LUMINA</span>
+  </a>
+  <div class="nav-links">
+    {ENTRIES.map((entry, i) => (
+      <>
+        {i > 0 && <span class="nav-menu-divider" aria-hidden="true">◆</span>}
+        {entry.kind === 'home' && (
+          current === 'home' ? (
+            <span class="nav-home-entry nav-link--current" aria-current="page">
+              <span class="nav-home-entry__mark" aria-hidden="true">◇</span>
+              <span class="nav-home-entry__label">{entry.label}</span>
+            </span>
+          ) : (
+            <a href="/" class="nav-home-entry">
+              <span class="nav-home-entry__mark" aria-hidden="true">◇</span>
+              <span class="nav-home-entry__label">{entry.label}</span>
+            </a>
+          )
+        )}
+        {entry.kind === 'link' && entry.href && (
+          <a
+            href={entry.href}
+            {...(current === entry.page ? { 'aria-current': 'page' } : {})}
+          >
+            {entry.label}
+          </a>
+        )}
+        {entry.kind === 'disabled' && (
+          <span class="nav-link--disabled" aria-disabled="true">{entry.label}</span>
+        )}
+      </>
+    ))}
+  </div>
+  <div class="site-mobile-menu" data-site-mobile-menu>
+    <button
+      type="button"
+      class="site-mobile-menu__trigger"
+      aria-expanded="false"
+      aria-controls="site-mobile-menu-panel"
+      aria-label="Apri il menu di navigazione"
+    >
+      <span class="site-mobile-menu__bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <div class="site-mobile-menu__backdrop" data-site-mobile-menu-backdrop aria-hidden="true"></div>
+    <div
+      id="site-mobile-menu-panel"
+      class="site-mobile-menu__panel"
+      role="navigation"
+      aria-label="Sezioni del sito"
+    >
+      {ENTRIES.map((entry, i) => (
+        <>
+          {i > 0 && <span class="nav-menu-divider" aria-hidden="true">◆</span>}
+          {entry.kind === 'home' && (
+            current === 'home' ? (
+              <span class="nav-home-entry nav-link--current" aria-current="page">
+                <span class="nav-home-entry__label">{entry.label}</span>
+              </span>
+            ) : (
+              <a href="/" class="nav-home-entry">
+                <span class="nav-home-entry__label">{entry.label}</span>
+              </a>
+            )
+          )}
+          {entry.kind === 'link' && entry.href && (
+            <a
+              href={entry.href}
+              {...(current === entry.page ? { 'aria-current': 'page' } : {})}
+            >
+              {entry.label}
+            </a>
+          )}
+          {entry.kind === 'disabled' && (
+            <span class="nav-link--disabled" aria-disabled="true">{entry.label}</span>
+          )}
+        </>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<script>
+  const NAV_AT_TOP_SCROLL_PX = 8;
+  const SITE_MOBILE_MENU_MQ = '(max-width: 900px)';
+
+  function wireNavBackdropByScroll(): void {
+    const navs = document.querySelectorAll<HTMLElement>('.nav');
+    if (navs.length === 0) return;
+
+    let ticking = false;
+
+    function sync(): void {
+      ticking = false;
+      const atTop = window.scrollY <= NAV_AT_TOP_SCROLL_PX;
+      for (const nav of navs) {
+        nav.classList.toggle('nav--at-top', atTop);
+      }
+    }
+
+    function onScroll(): void {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(sync);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pageshow', sync);
+    sync();
+  }
+
+  function wireSiteMobileMenu(): void {
+    const menus = document.querySelectorAll<HTMLElement>('[data-site-mobile-menu]');
+    if (menus.length === 0) return;
+
+    const mq = window.matchMedia(SITE_MOBILE_MENU_MQ);
+
+    function closeAll(): void {
+      for (const root of menus) {
+        const menuButton = root.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger');
+        const sheet = root.querySelector<HTMLElement>('.site-mobile-menu__panel');
+        if (!menuButton || !sheet) continue;
+        root.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        sheet.setAttribute('inert', '');
+      }
+      document.body.style.overflow = '';
+    }
+
+    function syncAllForViewport(): void {
+      if (!mq.matches) {
+        closeAll();
+        for (const root of menus) {
+          const sheet = root.querySelector<HTMLElement>('.site-mobile-menu__panel');
+          sheet?.removeAttribute('inert');
+        }
+        return;
+      }
+      for (const root of menus) {
+        const sheet = root.querySelector<HTMLElement>('.site-mobile-menu__panel');
+        const menuButton = root.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger');
+        if (!sheet || !menuButton) continue;
+        if (!root.classList.contains('is-open')) {
+          sheet.setAttribute('inert', '');
+        }
+      }
+    }
+
+    for (const root of menus) {
+      const menuButton = root.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger');
+      const scrim = root.querySelector<HTMLElement>('[data-site-mobile-menu-backdrop]');
+      const sheet = root.querySelector<HTMLElement>('.site-mobile-menu__panel');
+
+      if (!menuButton || !scrim || !sheet) continue;
+
+      const btn = menuButton;
+      const panel = sheet;
+
+      function setOpen(open: boolean): void {
+        if (!mq.matches) {
+          closeAll();
+          return;
+        }
+
+        if (!open) {
+          root.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+          panel.setAttribute('inert', '');
+          const anyOpen = Array.from(menus).some((m) => m.classList.contains('is-open'));
+          if (!anyOpen) {
+            document.body.style.overflow = '';
+          }
+          btn.focus();
+          return;
+        }
+
+        for (const other of menus) {
+          if (other === root) continue;
+          const ob = other.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger');
+          const op = other.querySelector<HTMLElement>('.site-mobile-menu__panel');
+          other.classList.remove('is-open');
+          ob?.setAttribute('aria-expanded', 'false');
+          op?.setAttribute('inert', '');
+        }
+
+        root.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        panel.removeAttribute('inert');
+        window.requestAnimationFrame(() => {
+          panel.querySelector<HTMLAnchorElement>('a')?.focus();
+        });
+      }
+
+      btn.addEventListener('click', () => {
+        if (!mq.matches) return;
+        setOpen(!root.classList.contains('is-open'));
+      });
+
+      scrim.addEventListener('click', () => {
+        setOpen(false);
+      });
+
+      panel.addEventListener('click', (event) => {
+        const anchor = (event.target as HTMLElement).closest('a');
+        if (anchor && mq.matches) {
+          setOpen(false);
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !mq.matches) return;
+      const openRoot = Array.from(menus).find((m) => m.classList.contains('is-open'));
+      if (!openRoot) return;
+      event.preventDefault();
+      closeAll();
+      openRoot.querySelector<HTMLButtonElement>('.site-mobile-menu__trigger')?.focus();
+    });
+
+    mq.addEventListener('change', syncAllForViewport);
+    syncAllForViewport();
+  }
+
+  wireNavBackdropByScroll();
+  wireSiteMobileMenu();
+</script>
