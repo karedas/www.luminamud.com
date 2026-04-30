@@ -1440,15 +1440,15 @@
   .site-mobile-menu__panel .nav-link--current,
   .site-mobile-menu__panel .nav-home-entry {
     font-family: var(--font-body);
-    font-size: 1em;
-    font-weight: 400;
-    letter-spacing: 0.04em;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     line-height: 1.35;
     text-transform: capitalize;
     color: var(--lumina-fg-muted);
     border: none;
-    padding: 12px 22px;
-    min-height: 46px;
+    padding: 18px 28px;
+    min-height: 60px;
     display: flex;
     align-items: center;
     box-sizing: border-box;
@@ -1456,6 +1456,31 @@
       background 0.2s ease,
       color 0.2s ease,
       box-shadow 0.25s ease;
+  }
+
+  .site-mobile-menu__panel > a,
+  .site-mobile-menu__panel > .nav-link--disabled,
+  .site-mobile-menu__panel > .nav-link--current,
+  .site-mobile-menu__panel > .nav-home-entry {
+    border-bottom: 1px solid rgba(212, 168, 75, 0.08);
+  }
+
+  .site-mobile-menu__panel > a:last-child,
+  .site-mobile-menu__panel > .nav-link--disabled:last-child,
+  .site-mobile-menu__panel > .nav-link--current:last-child,
+  .site-mobile-menu__panel > .nav-home-entry:last-child {
+    border-bottom: none;
+  }
+
+  /* Hide the bare ◆ separators between voices in the vertical list. */
+  .site-mobile-menu__panel > .nav-menu-divider {
+    display: none;
+  }
+
+  /* Tone down the home ◇ glyph so "Inizio" reads as a regular list item. */
+  .site-mobile-menu__panel .nav-home-entry .nav-home-entry__mark {
+    font-size: 0.9em;
+    color: var(--lumina-gold-dim);
   }
 
   .site-mobile-menu__panel a[aria-current='page'] {
@@ -1486,14 +1511,6 @@
     color: var(--lumina-gold-hi);
   }
 
-  .site-mobile-menu__panel .site-mobile-menu__lore-head span.nav-home-entry__mark {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 500;
-    line-height: 1;
-    color: rgba(182, 174, 152, 0.9);
-  }
-
   .site-mobile-menu__panel .nav-link--disabled {
     opacity: 0.42;
     cursor: not-allowed;
@@ -1516,7 +1533,7 @@
     outline-offset: -2px;
   }
 
-  .site-mobile-menu__panel .nav-menu-divider {
+  .site-mobile-menu__lore-head .nav-menu-divider {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1578,12 +1595,30 @@
   }
   .site-footer {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      'brand'
+      'copy'
+      'links';
     padding: 32px 20px;
+    row-gap: 18px;
   }
 
   .site-footer > .nav-brand,
+  .site-footer > .copy,
   .site-footer > .links {
     justify-self: center;
+  }
+
+  .site-footer > .copy {
+    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 6px;
+  }
+
+  .site-footer .copy > span {
+    padding-left: 0;
+    border-left: none;
   }
 
   .site-footer .links {

@@ -55,7 +55,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
       ],
     },
     cultureLabel: 'Cultura del Combattente',
-    cultureSub: 'Da quale terra è venuta la tua lama?',
+    cultureSub: 'Da quale terra sono venute le tue gesta?',
     culture: [
       {
         id: 'cavaliere',

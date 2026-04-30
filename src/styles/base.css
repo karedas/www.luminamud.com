@@ -116,3 +116,31 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* Themed scrollbar — applied globally so every scroll surface (page, dropdowns, tab scrollers) matches the gold-on-ink palette. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lumina-gold-dim) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lumina-gold-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lumina-gold);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

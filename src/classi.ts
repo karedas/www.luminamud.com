@@ -9,6 +9,8 @@ interface ClassiDom {
   heroTitle: HTMLElement;
   heroDeck: HTMLElement;
   tabs: HTMLElement;
+  tabsPrev: HTMLButtonElement | null;
+  tabsNext: HTMLButtonElement | null;
   intro: HTMLElement;
   cultureHeaderTitle: HTMLElement;
   cultureHeaderSub: HTMLElement;
@@ -27,6 +29,10 @@ function getDom(): ClassiDom | null {
   const heroTitle = document.getElementById('heroTitle');
   const heroDeck = document.getElementById('heroDeck');
   const tabs = document.getElementById('classi-tabs');
+  const tabsPrevEl = document.getElementById('classi-tabs-prev');
+  const tabsNextEl = document.getElementById('classi-tabs-next');
+  const tabsPrev = tabsPrevEl instanceof HTMLButtonElement ? tabsPrevEl : null;
+  const tabsNext = tabsNextEl instanceof HTMLButtonElement ? tabsNextEl : null;
   const intro = document.getElementById('classi-intro');
   const cultureHeaderTitle = document.getElementById('classi-culture-title');
   const cultureHeaderSub = document.getElementById('classi-culture-sub');
@@ -64,6 +70,8 @@ function getDom(): ClassiDom | null {
     heroTitle,
     heroDeck,
     tabs,
+    tabsPrev,
+    tabsNext,
     intro,
     cultureHeaderTitle,
     cultureHeaderSub,
@@ -111,6 +119,41 @@ function buildTabs(dom: ClassiDom, onSelect: (id: string) => void): void {
     }
     dom.tabs.appendChild(btn);
   }
+}
+
+function updateTabsArrowState(dom: ClassiDom): void {
+  if (!dom.tabsPrev || !dom.tabsNext) return;
+  const max = dom.tabs.scrollWidth - dom.tabs.clientWidth;
+  const x = dom.tabs.scrollLeft;
+  const atStart = x <= 1;
+  const atEnd = x >= max - 1;
+  dom.tabsPrev.setAttribute('aria-disabled', atStart ? 'true' : 'false');
+  dom.tabsNext.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+}
+
+function wireTabsArrows(dom: ClassiDom): void {
+  const step = (direction: 1 | -1): void => {
+    const tabEl = dom.tabs.querySelector<HTMLElement>('.classi-tab');
+    const stepWidth = tabEl ? tabEl.getBoundingClientRect().width : dom.tabs.clientWidth;
+    dom.tabs.scrollBy({ left: direction * stepWidth, behavior: 'smooth' });
+  };
+  dom.tabsPrev?.addEventListener('click', () => {
+    step(-1);
+  });
+  dom.tabsNext?.addEventListener('click', () => {
+    step(1);
+  });
+  dom.tabs.addEventListener(
+    'scroll',
+    () => {
+      updateTabsArrowState(dom);
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', () => {
+    updateTabsArrowState(dom);
+  });
+  updateTabsArrowState(dom);
 }
 
 function setActiveTab(dom: ClassiDom, classId: string): void {
@@ -198,15 +241,19 @@ function renderCulture(dom: ClassiDom, cls: ClassEntry, cu: CultureEntry): void 
     .join('');
 
   dom.cultureText.innerHTML = `
-    <div class="classi-culture__eyebrow">${escapeHtml(cls.nome)} · ${escapeHtml(cu.tag)}</div>
-    <h3 class="classi-culture__title">${escapeHtml(cu.titolo)}</h3>
-    <div class="classi-culture__sub">${escapeHtml(cu.sub)}</div>
-    <hr class="rune" />
-    ${paragraphs}
-    <div class="classi-traits">${traits}</div>
-    <div class="classi-equip">
-      <div class="classi-equip__label">Equipaggiamento d'origine</div>
-      <div class="classi-equip__text">${escapeHtml(cu.equip)}</div>
+    <div class="classi-culture__head">
+      <div class="classi-culture__eyebrow">${escapeHtml(cls.nome)} · ${escapeHtml(cu.tag)}</div>
+      <h3 class="classi-culture__title">${escapeHtml(cu.titolo)}</h3>
+      <div class="classi-culture__sub">${escapeHtml(cu.sub)}</div>
+    </div>
+    <div class="classi-culture__body">
+      <hr class="rune" />
+      ${paragraphs}
+      <div class="classi-traits">${traits}</div>
+      <div class="classi-equip">
+        <div class="classi-equip__label">Equipaggiamento d'origine</div>
+        <div class="classi-equip__text">${escapeHtml(cu.equip)}</div>
+      </div>
     </div>
   `;
 
@@ -326,6 +373,7 @@ function bootstrap(dom: ClassiDom, classes: readonly ClassEntry[]): void {
   setActiveTab(dom, activeClassId);
   applyClass(initial);
   syncHash(activeClassId);
+  wireTabsArrows(dom);
 
   window.addEventListener('hashchange', () => {
     const target = readClassFromHash();

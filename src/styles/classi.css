@@ -46,7 +46,7 @@
   margin: 0 auto;
   padding: 0 56px 36px;
   padding-bottom: 56px;
-  text-align: left;
+  text-align: center;
 }
 
 .classi-page .hero-eyebrow {
@@ -78,7 +78,7 @@
 }
 
 .classi-page .hero-eyebrow::before {
-  display: none;
+  background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
 }
 
 .classi-page .hero-eyebrow::after {
@@ -109,7 +109,7 @@
   line-height: 1.6;
   color: var(--lumina-fg-muted);
   max-width: 640px;
-  margin: 0;
+  margin: 0 auto;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
   transition: opacity 0.4s;
 }
@@ -122,6 +122,8 @@
   position: sticky;
   top: 0;
   z-index: 30;
+  display: flex;
+  align-items: stretch;
   padding: 0 56px;
   background: linear-gradient(
     180deg,
@@ -135,10 +137,17 @@
 }
 
 .classi-page .classi-tabs {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
   display: flex;
   justify-content: center;
+}
+
+.classi-page .classi-tabs-arrow {
+  display: none;
 }
 
 .classi-page .classi-tab {
@@ -148,7 +157,7 @@
   border: none;
   padding: 22px 18px 20px;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.32em;
   text-transform: uppercase;
@@ -163,7 +172,7 @@
 }
 
 .classi-page .classi-tab__glyph {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1;
   color: var(--lumina-gold-dim);
   transition:
@@ -175,7 +184,7 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 18px;
+  font-size: 19px;
   letter-spacing: 0.02em;
   text-transform: none;
   color: var(--lumina-fg-dim);
@@ -567,26 +576,10 @@
   z-index: 20;
   max-height: 360px;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--lumina-gold-dim) transparent;
-}
-
-.classi-page .classi-selector-menu::-webkit-scrollbar {
-  width: 6px;
 }
 
 .classi-page .classi-selector-menu::-webkit-scrollbar-track {
-  background: transparent;
   margin: 8px 0;
-}
-
-.classi-page .classi-selector-menu::-webkit-scrollbar-thumb {
-  background: var(--lumina-gold-dim);
-  border-radius: 3px;
-}
-
-.classi-page .classi-selector-menu::-webkit-scrollbar-thumb:hover {
-  background: var(--lumina-gold);
 }
 
 .classi-page .classi-selector-menu.is-open {
@@ -890,28 +883,81 @@
   }
 
   .classi-page .classi-tabs-wrap {
-    padding: 0 12px;
+    padding: 0;
   }
 
   .classi-page .classi-tabs {
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     justify-content: flex-start;
-    gap: 8px;
+    gap: 0;
+    /* Scrollbar hidden so the gold horizontal bar from the global theme
+       doesn't appear under the tabs — navigation is via swipe / arrows. */
+    scrollbar-width: none;
+  }
+  .classi-page .classi-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .classi-page .classi-tab {
-    flex: 0 0 auto;
-    min-width: 160px;
-    padding: 16px 12px 14px;
-    letter-spacing: 0.22em;
-    font-size: 11px;
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 22px 18px 22px;
+    letter-spacing: 0.32em;
+    font-size: 14px;
     scroll-snap-align: center;
   }
 
   .classi-page .classi-tab__glyph {
-    font-size: 16px;
+    font-size: 22px;
+  }
+
+  .classi-page .classi-tab__sub {
+    font-size: 19px;
+  }
+
+  .classi-page .classi-tab.is-disabled .classi-tab__sub {
+    font-size: 13px;
+    letter-spacing: 0.28em;
+  }
+
+  .classi-page .classi-tabs-arrow {
+    flex: 0 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--lumina-gold-dim);
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    transition:
+      color 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .classi-page .classi-tabs-arrow:hover,
+  .classi-page .classi-tabs-arrow:focus-visible {
+    color: var(--lumina-gold-hi);
+  }
+
+  .classi-page .classi-tabs-arrow:focus-visible {
+    outline: 2px solid rgba(245, 210, 122, 0.4);
+    outline-offset: -4px;
+    border-radius: 4px;
+  }
+
+  .classi-page .classi-tabs-arrow[aria-disabled='true'] {
+    opacity: 0.25;
+    cursor: default;
+    pointer-events: none;
   }
 
   .classi-page .classi-intro,
@@ -938,12 +984,27 @@
     padding: 48px 24px 80px;
   }
 
+  /* On mobile: text wrapper dissolves so head, art and body become direct grid
+     children, then `order` puts the image between the title block and the body. */
+  .classi-page .classi-culture-text {
+    display: contents;
+  }
+
+  .classi-page .classi-culture__head {
+    order: 1;
+  }
+
   .classi-page .classi-culture-art {
     position: relative;
     top: 0;
     max-width: 480px;
     margin: 0 auto;
     width: 100%;
+    order: 2;
+  }
+
+  .classi-page .classi-culture__body {
+    order: 3;
   }
 
   .classi-page .classi-end {

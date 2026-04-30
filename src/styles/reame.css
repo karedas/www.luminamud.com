@@ -6,69 +6,6 @@
  * full-bleed descent band, and the chapter ornaments.
  */
 
-@media (max-width: 900px) {
-  .reame-page .site-mobile-menu__lore-head {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-    padding: 12px 22px;
-    min-height: 46px;
-    box-sizing: border-box;
-    border-bottom: 1px solid rgba(212, 168, 75, 0.14);
-  }
-
-  .reame-page .site-mobile-menu__lore-head .nav-home-entry {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-    min-height: 44px;
-    margin: -4px 0;
-    padding: 0 4px 0 0;
-    font-family: var(--font-body);
-    font-size: 1em;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
-    text-transform: capitalize;
-    color: var(--lumina-fg-muted);
-    text-decoration: none;
-    border: none;
-    transition:
-      color 0.2s ease,
-      box-shadow 0.25s ease,
-      text-shadow 0.25s ease;
-  }
-
-  .reame-page .site-mobile-menu__lore-head .nav-home-entry:hover,
-  .reame-page .site-mobile-menu__lore-head .nav-home-entry:focus-visible {
-    color: var(--lumina-gold-hi);
-    text-shadow:
-      0 0 12px rgba(245, 210, 122, 0.5),
-      0 0 28px rgba(212, 168, 75, 0.3);
-  }
-
-  .reame-page .site-mobile-menu__lore-head .nav-home-entry:hover .nav-home-entry__mark,
-  .reame-page .site-mobile-menu__lore-head .nav-home-entry:focus-visible .nav-home-entry__mark {
-    color: var(--lumina-gold-hi);
-  }
-
-  .reame-page .site-mobile-menu__lore-head .nav-menu-divider {
-    padding: 0 1px;
-    align-self: center;
-  }
-
-  .reame-page .site-mobile-menu__lore-head > a[href='/reame.html'] {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 0;
-    min-height: unset;
-    border: none;
-  }
-}
-
 /* Panoramic lore hero. The image breathes full-bleed; the bottom edge has a curved dark vignette. */
 .reame-page .hero {
   position: relative;
