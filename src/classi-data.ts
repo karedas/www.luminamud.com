@@ -117,7 +117,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'mercenario',
         nome: 'Mercenario',
         tag: 'Spada Libera di Xandria',
-        img: '/assets/classi/combattente-mercenario.png',
+        img: '/assets/classi/combattente-mercenario.webp',
         titolo: 'Mercenario',
         sub: 'Mercenario del Marmo · Lama a Contratto',
         paragrafi: [
