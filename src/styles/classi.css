@@ -46,7 +46,7 @@
   margin: 0 auto;
   padding: 0 56px 36px;
   padding-bottom: 56px;
-  text-align: center;
+  text-align: left;
 }
 
 .classi-page .hero-eyebrow {
@@ -78,7 +78,7 @@
 }
 
 .classi-page .hero-eyebrow::before {
-  background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+  display: none;
 }
 
 .classi-page .hero-eyebrow::after {
@@ -109,7 +109,7 @@
   line-height: 1.6;
   color: var(--lumina-fg-muted);
   max-width: 640px;
-  margin: 0 auto;
+  margin: 0;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
   transition: opacity 0.4s;
 }
@@ -880,6 +880,16 @@
 @media (max-width: 900px) {
   .classi-page .hero-content {
     padding: 0 24px 40px;
+    text-align: center;
+  }
+
+  .classi-page .hero-eyebrow::before {
+    display: block;
+    background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+  }
+
+  .classi-page .hero-deck {
+    margin: 0 auto;
   }
 
   .classi-page .classi-tabs-wrap {

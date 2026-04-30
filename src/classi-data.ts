@@ -47,11 +47,11 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
     introImg: '/assets/classi/combattente-hero.webp',
     intro: {
       eyebrow: 'La Prima Via',
-      titolo: 'Forgiati nel ferro, temprati dal sangue',
-      epithet: "Chi forgia il proprio nome nell'acciaio",
+      titolo: 'Forgiati nella prova, temprati dal sangue',
+      epithet: 'Chi forgia il proprio nome con il proprio braccio',
       paragrafi: [
-        'Nelle terre di Lumina ogni casata ha avuto bisogno di lame, e ogni villaggio ha conosciuto una voce che dicesse: "io resterò sull\'uscio, voi passerete". Il combattente è erede di quella voce.',
-        'È una vocazione che si manifesta presto, di solito al primo lutto, o al primo torto subito da chi non poteva difendersi. Le strade che portano a brandire un\u2019arma sono tante quante le ferite di queste terre: c\u2019è chi giura fedeltà a un casato e indossa un blasone, chi vende il proprio braccio e custodisce un codice tutto suo, chi si addestra fra le rovine e impara a battersi al buio.',
+        'Nelle terre di Lumina ogni casata ha avuto bisogno di chi sapesse battersi, e ogni villaggio ha conosciuto una voce che dicesse: "io resterò sull\'uscio, voi passerete". Il combattente è erede di quella voce.',
+        'È una vocazione che si manifesta presto, di solito al primo lutto, o al primo torto subito da chi non poteva difendersi. Le strade che portano allo scontro sono tante quante le ferite di queste terre: c\u2019è chi giura fedeltà a un casato e indossa un blasone, chi vende il proprio braccio e custodisce un codice tutto suo, chi piega il proprio corpo a una disciplina e ne fa l\u2019unica arma di cui ha bisogno, chi si addestra fra le rovine e impara a battersi al buio.',
       ],
     },
     cultureLabel: 'Cultura del Combattente',
