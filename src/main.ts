@@ -148,10 +148,18 @@ function wireSiteMobileMenu(): void {
   syncAllForViewport();
 }
 
-const AMBIENTAZIONE_NAV_SELECTOR =
-  '.nav a[href="/reame.html"], .site-mobile-menu__panel a[href="/reame.html"], .site-footer .links a[href="/reame.html"]';
-
 const NAV_AT_TOP_SCROLL_PX = 8;
+
+const NAV_PAGE_LINKS: ReadonlyArray<{ href: string; isCurrent: (path: string) => boolean }> = [
+  {
+    href: '/reame.html',
+    isCurrent: (path) => path.endsWith('reame.html') || path.endsWith('/reame'),
+  },
+  {
+    href: '/classi.html',
+    isCurrent: (path) => path.endsWith('classi.html') || path.endsWith('/classi'),
+  },
+];
 
 function wireNavBackdropByScroll(): void {
   const navs = document.querySelectorAll<HTMLElement>('.nav');
@@ -179,14 +187,17 @@ function wireNavBackdropByScroll(): void {
   sync();
 }
 
-function wireNavAmbientazioneCurrent(): void {
+function wireNavCurrent(): void {
   const path = window.location.pathname.replace(/\/$/, '') || '/';
-  const onReame = path.endsWith('reame.html') || path.endsWith('/reame');
-  for (const anchor of document.querySelectorAll<HTMLAnchorElement>(AMBIENTAZIONE_NAV_SELECTOR)) {
-    if (onReame) {
-      anchor.setAttribute('aria-current', 'page');
-    } else {
-      anchor.removeAttribute('aria-current');
+  for (const entry of NAV_PAGE_LINKS) {
+    const selector = `.nav a[href="${entry.href}"], .site-mobile-menu__panel a[href="${entry.href}"], .site-footer .links a[href="${entry.href}"]`;
+    const isCurrent = entry.isCurrent(path);
+    for (const anchor of document.querySelectorAll<HTMLAnchorElement>(selector)) {
+      if (isCurrent) {
+        anchor.setAttribute('aria-current', 'page');
+      } else {
+        anchor.removeAttribute('aria-current');
+      }
     }
   }
 }
@@ -209,7 +220,7 @@ function wireImageFadeIn(): void {
 function init(): void {
   wireGateButtons();
   wireNavBackdropByScroll();
-  wireNavAmbientazioneCurrent();
+  wireNavCurrent();
   wireSiteMobileMenu();
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

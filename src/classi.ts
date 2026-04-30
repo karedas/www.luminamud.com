@@ -1,0 +1,369 @@
+import { type ClassEntry, type CultureEntry, LUMINA_CLASSI } from './classi-data.ts';
+
+const FADE_OUT_CLASS_MS = 240;
+const FADE_OUT_CULTURE_MS = 200;
+
+interface ClassiDom {
+  heroBg: HTMLElement;
+  heroEyebrow: HTMLElement;
+  heroTitle: HTMLElement;
+  heroDeck: HTMLElement;
+  tabs: HTMLElement;
+  intro: HTMLElement;
+  cultureHeaderTitle: HTMLElement;
+  cultureHeaderSub: HTMLElement;
+  selector: HTMLButtonElement;
+  selectorCurrent: HTMLElement;
+  selectorCurrentSub: HTMLElement;
+  selectorMenu: HTMLElement;
+  cultureText: HTMLElement;
+  cultureArt: HTMLElement;
+  cultureArtImg: HTMLElement;
+}
+
+function getDom(): ClassiDom | null {
+  const heroBg = document.getElementById('heroBg');
+  const heroEyebrow = document.getElementById('heroEyebrow');
+  const heroTitle = document.getElementById('heroTitle');
+  const heroDeck = document.getElementById('heroDeck');
+  const tabs = document.getElementById('classi-tabs');
+  const intro = document.getElementById('classi-intro');
+  const cultureHeaderTitle = document.getElementById('classi-culture-title');
+  const cultureHeaderSub = document.getElementById('classi-culture-sub');
+  const selector = document.getElementById('classi-selector');
+  const selectorCurrent = document.getElementById('classi-selector-current');
+  const selectorCurrentSub = document.getElementById('classi-selector-current-sub');
+  const selectorMenu = document.getElementById('classi-selector-menu');
+  const cultureText = document.getElementById('classi-culture-text');
+  const cultureArt = document.querySelector<HTMLElement>('.classi-culture-art');
+  const cultureArtImg = document.getElementById('classi-culture-art-img');
+
+  if (
+    !heroBg ||
+    !heroEyebrow ||
+    !heroTitle ||
+    !heroDeck ||
+    !tabs ||
+    !intro ||
+    !cultureHeaderTitle ||
+    !cultureHeaderSub ||
+    !(selector instanceof HTMLButtonElement) ||
+    !selectorCurrent ||
+    !selectorCurrentSub ||
+    !selectorMenu ||
+    !cultureText ||
+    !cultureArt ||
+    !cultureArtImg
+  ) {
+    return null;
+  }
+
+  return {
+    heroBg,
+    heroEyebrow,
+    heroTitle,
+    heroDeck,
+    tabs,
+    intro,
+    cultureHeaderTitle,
+    cultureHeaderSub,
+    selector,
+    selectorCurrent,
+    selectorCurrentSub,
+    selectorMenu,
+    cultureText,
+    cultureArt,
+    cultureArtImg,
+  };
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function buildTabs(dom: ClassiDom, onSelect: (id: string) => void): void {
+  for (const cls of LUMINA_CLASSI) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'classi-tab';
+    btn.setAttribute('role', 'tab');
+    btn.dataset.id = cls.id;
+    const subLabel = cls.disabled ? 'In arrivo' : cls.sub;
+    btn.innerHTML = [
+      `<span class="classi-tab__glyph" aria-hidden="true">${escapeHtml(cls.glyph)}</span>`,
+      `<span class="classi-tab__name">${escapeHtml(cls.nome)}</span>`,
+      `<span class="classi-tab__sub">${escapeHtml(subLabel)}</span>`,
+    ].join('');
+    if (cls.disabled) {
+      btn.classList.add('is-disabled');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.disabled = true;
+      btn.tabIndex = -1;
+    } else {
+      btn.addEventListener('click', () => {
+        onSelect(cls.id);
+      });
+    }
+    dom.tabs.appendChild(btn);
+  }
+}
+
+function setActiveTab(dom: ClassiDom, classId: string): void {
+  for (const tab of dom.tabs.querySelectorAll<HTMLButtonElement>('.classi-tab')) {
+    const isActive = tab.dataset.id === classId;
+    tab.classList.toggle('is-active', isActive);
+    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  }
+}
+
+function renderIntro(dom: ClassiDom, cls: ClassEntry): void {
+  const intro = cls.intro;
+  const paragraphs = intro.paragrafi.map((p) => `<p>${p}</p>`).join('');
+
+  const artInner = cls.introImg
+    ? `<div class="classi-intro__img" style="background-image:url('${cls.introImg}')"></div>`
+    : `<div class="classi-art-placeholder"><div class="classi-art-placeholder__glyph" aria-hidden="true">${escapeHtml(cls.glyph)}</div><div class="classi-art-placeholder__label">${escapeHtml(cls.nome)}</div></div>`;
+
+  dom.intro.innerHTML = `
+    <div class="classi-intro__art">
+      ${artInner}
+      <div class="classi-corner classi-corner--tl"></div>
+      <div class="classi-corner classi-corner--tr"></div>
+      <div class="classi-corner classi-corner--bl"></div>
+      <div class="classi-corner classi-corner--br"></div>
+    </div>
+    <div class="classi-intro__text">
+      <div class="eyebrow-block">${escapeHtml(intro.eyebrow)}</div>
+      <h2 class="section-title">${escapeHtml(intro.titolo)}</h2>
+      <div class="classi-intro__epithet">${escapeHtml(intro.epithet)}</div>
+      <hr class="rune" />
+      ${paragraphs}
+    </div>
+  `;
+}
+
+function renderHero(dom: ClassiDom, cls: ClassEntry): void {
+  dom.heroEyebrow.textContent = cls.hero.eyebrow;
+  dom.heroTitle.textContent = cls.hero.titolo;
+  dom.heroDeck.textContent = cls.hero.deck;
+  if (cls.heroImg) {
+    dom.heroBg.style.backgroundImage = `url('${cls.heroImg}')`;
+    dom.heroBg.style.opacity = '0.85';
+  } else {
+    dom.heroBg.style.backgroundImage =
+      'radial-gradient(ellipse at 30% 50%, rgba(60,40,90,0.4), transparent 70%), linear-gradient(180deg, #1a1c2e 0%, #0a0c17 100%)';
+    dom.heroBg.style.opacity = '1';
+  }
+}
+
+function renderSelectorMenu(
+  dom: ClassiDom,
+  cls: ClassEntry,
+  activeCultureId: string,
+  onSelect: (id: string) => void
+): void {
+  dom.selectorMenu.innerHTML = '';
+  for (const cu of cls.culture) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'classi-selector__option';
+    btn.setAttribute('role', 'option');
+    btn.dataset.id = cu.id;
+    btn.innerHTML = `<span class="classi-selector__opt-name">${escapeHtml(cu.nome)}</span><span class="classi-selector__opt-tag">${escapeHtml(cu.tag)}</span>`;
+    btn.addEventListener('click', () => {
+      onSelect(cu.id);
+    });
+    dom.selectorMenu.appendChild(btn);
+  }
+  highlightSelectedOption(dom, activeCultureId);
+}
+
+function highlightSelectedOption(dom: ClassiDom, cultureId: string): void {
+  for (const opt of dom.selectorMenu.querySelectorAll<HTMLElement>('.classi-selector__option')) {
+    const isSelected = opt.dataset.id === cultureId;
+    opt.classList.toggle('is-selected', isSelected);
+    opt.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+  }
+}
+
+function renderCulture(dom: ClassiDom, cls: ClassEntry, cu: CultureEntry): void {
+  const paragraphs = cu.paragrafi.map((p) => `<p>${p}</p>`).join('');
+  const traits = cu.tratti
+    .map((t) => `<span class="classi-trait">${escapeHtml(t)}</span>`)
+    .join('');
+
+  dom.cultureText.innerHTML = `
+    <div class="classi-culture__eyebrow">${escapeHtml(cls.nome)} · ${escapeHtml(cu.tag)}</div>
+    <h3 class="classi-culture__title">${escapeHtml(cu.titolo)}</h3>
+    <div class="classi-culture__sub">${escapeHtml(cu.sub)}</div>
+    <hr class="rune" />
+    ${paragraphs}
+    <div class="classi-traits">${traits}</div>
+    <div class="classi-equip">
+      <div class="classi-equip__label">Equipaggiamento d'origine</div>
+      <div class="classi-equip__text">${escapeHtml(cu.equip)}</div>
+    </div>
+  `;
+
+  if (cu.img) {
+    dom.cultureArtImg.style.backgroundImage = `url('${cu.img}')`;
+    dom.cultureArtImg.innerHTML = '';
+  } else {
+    dom.cultureArtImg.style.backgroundImage = '';
+    dom.cultureArtImg.innerHTML = `<div class="classi-art-placeholder"><div class="classi-art-placeholder__glyph" aria-hidden="true">${escapeHtml(cls.glyph)}</div><div class="classi-art-placeholder__label">${escapeHtml(cu.nome)}</div></div>`;
+  }
+
+  dom.selectorCurrent.textContent = cu.nome;
+  dom.selectorCurrentSub.textContent = cu.tag;
+}
+
+function withFade(elements: readonly HTMLElement[], delayMs: number, mutate: () => void): void {
+  for (const el of elements) {
+    el.classList.add('is-fading');
+  }
+  window.setTimeout(() => {
+    mutate();
+    window.requestAnimationFrame(() => {
+      for (const el of elements) {
+        el.classList.remove('is-fading');
+      }
+    });
+  }, delayMs);
+}
+
+function classById(id: string): ClassEntry | undefined {
+  return LUMINA_CLASSI.find((c) => c.id === id);
+}
+
+function readClassFromHash(): ClassEntry | null {
+  const raw = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+  if (!raw) return null;
+  const cls = classById(raw);
+  if (!cls || cls.disabled) return null;
+  return cls;
+}
+
+function syncHash(classId: string): void {
+  const next = `#${classId}`;
+  if (window.location.hash === next) return;
+  history.replaceState(null, '', `${window.location.pathname}${window.location.search}${next}`);
+}
+
+function bootstrap(dom: ClassiDom, classes: readonly ClassEntry[]): void {
+  const fallback = classes.find((c) => !c.disabled);
+  if (!fallback) return;
+  const initial = readClassFromHash() ?? fallback;
+  const firstCulture = initial.culture[0];
+  if (!firstCulture) return;
+
+  let activeClassId = initial.id;
+  let activeCultureId = firstCulture.id;
+
+  const openMenu = (): void => {
+    dom.selector.setAttribute('aria-expanded', 'true');
+    dom.selectorMenu.classList.add('is-open');
+  };
+
+  const closeMenu = (): void => {
+    dom.selector.setAttribute('aria-expanded', 'false');
+    dom.selectorMenu.classList.remove('is-open');
+  };
+
+  const toggleMenu = (): void => {
+    if (dom.selector.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  };
+
+  const selectCulture = (id: string): void => {
+    if (id === activeCultureId) return;
+    const cls = classById(activeClassId);
+    if (!cls) return;
+    const cu = cls.culture.find((c) => c.id === id);
+    if (!cu) return;
+    activeCultureId = id;
+    withFade([dom.cultureText, dom.cultureArt], FADE_OUT_CULTURE_MS, () => {
+      renderCulture(dom, cls, cu);
+      highlightSelectedOption(dom, id);
+    });
+  };
+
+  const applyClass = (cls: ClassEntry): void => {
+    const initialCulture = cls.culture[0];
+    if (!initialCulture) return;
+    activeCultureId = initialCulture.id;
+    dom.cultureHeaderTitle.textContent = cls.cultureLabel;
+    dom.cultureHeaderSub.textContent = cls.cultureSub;
+    renderHero(dom, cls);
+    renderIntro(dom, cls);
+    renderSelectorMenu(dom, cls, activeCultureId, (cultureId) => {
+      selectCulture(cultureId);
+      closeMenu();
+    });
+    renderCulture(dom, cls, initialCulture);
+  };
+
+  const selectClass = (id: string): void => {
+    if (id === activeClassId) return;
+    const cls = classById(id);
+    if (!cls || cls.disabled) return;
+    activeClassId = id;
+    setActiveTab(dom, id);
+    syncHash(id);
+    withFade([dom.intro, dom.cultureText, dom.cultureArt], FADE_OUT_CLASS_MS, () => {
+      applyClass(cls);
+    });
+  };
+
+  buildTabs(dom, selectClass);
+  setActiveTab(dom, activeClassId);
+  applyClass(initial);
+  syncHash(activeClassId);
+
+  window.addEventListener('hashchange', () => {
+    const target = readClassFromHash();
+    if (!target) {
+      syncHash(activeClassId);
+      return;
+    }
+    selectClass(target.id);
+  });
+
+  dom.selector.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleMenu();
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (!dom.selectorMenu.contains(target) && target !== dom.selector) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && dom.selector.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      dom.selector.focus();
+    }
+  });
+}
+
+function init(): void {
+  const dom = getDom();
+  if (!dom) return;
+  bootstrap(dom, LUMINA_CLASSI);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init, { once: true });
+} else {
+  init();
+}

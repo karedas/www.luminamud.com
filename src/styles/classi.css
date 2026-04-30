@@ -1,0 +1,988 @@
+/*
+ * Page-specific styles for classi.html (Lumina · Le Classi del Reame).
+ * Shared design tokens, base elements, nav, footer and buttons come from
+ * index.css (tokens.css + base.css + site.css). This file adds only what is
+ * unique to the classes compendium: the panoramic hero, the sticky class
+ * tabs, the per-class intro spread, and the culture selector + grid.
+ */
+
+.classi-page .hero {
+  position: relative;
+  height: 60vh;
+  min-height: 440px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.classi-page .hero-bg {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  transition: opacity 0.7s ease;
+}
+
+.classi-page .hero-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 6, 11, 0.55) 0%,
+      rgba(5, 6, 11, 0.15) 25%,
+      rgba(5, 6, 11, 0.6) 70%,
+      var(--lumina-ink) 100%
+    ),
+    radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, rgba(5, 6, 11, 0.4) 100%);
+}
+
+.classi-page .hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 56px 36px;
+  padding-bottom: 56px;
+  text-align: left;
+}
+
+.classi-page .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1vw, 15px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lumina-gold);
+  margin-bottom: 14px;
+  text-shadow:
+    0 1px 8px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+.classi-page .hero-eyebrow span {
+  white-space: nowrap;
+}
+
+.classi-page .hero-eyebrow::before,
+.classi-page .hero-eyebrow::after {
+  content: '';
+  height: 1px;
+  width: 64px;
+  background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.classi-page .hero-eyebrow::before {
+  display: none;
+}
+
+.classi-page .hero-eyebrow::after {
+  background: linear-gradient(270deg, transparent, var(--lumina-gold-dim));
+}
+
+.classi-page .hero-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 56px);
+  letter-spacing: 0.1em;
+  color: var(--lumina-fg-gold);
+  margin: 0 0 18px;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 28px rgba(0, 0, 0, 0.5));
+  line-height: 1.1;
+  transition: opacity 0.4s;
+}
+
+.classi-page .hero-deck {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 1.85vw, 26px);
+  line-height: 1.6;
+  color: var(--lumina-fg-muted);
+  max-width: 640px;
+  margin: 0;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+  transition: opacity 0.4s;
+}
+
+/*
+ * Sticky tabs. Sit at top: 0 and slide under the fixed nav on scroll —
+ * the nav's own backdrop-filter (blur 8px) covers the upper edge cleanly.
+ */
+.classi-page .classi-tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 0 56px;
+  background: linear-gradient(
+    180deg,
+    var(--lumina-ink) 0%,
+    rgba(5, 6, 11, 0.95) 80%,
+    rgba(5, 6, 11, 0.7)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--lumina-border-soft);
+}
+
+.classi-page .classi-tabs {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.classi-page .classi-tab {
+  flex: 1 1 0;
+  max-width: 280px;
+  background: none;
+  border: none;
+  padding: 22px 18px 20px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--lumina-fg-dim);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.25s ease;
+}
+
+.classi-page .classi-tab__glyph {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--lumina-gold-dim);
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+.classi-page .classi-tab__sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--lumina-fg-dim);
+  transition: color 0.25s ease;
+}
+
+.classi-page .classi-tab:hover {
+  color: var(--lumina-fg-muted);
+}
+
+.classi-page .classi-tab:hover .classi-tab__glyph {
+  color: var(--lumina-gold);
+}
+
+.classi-page .classi-tab:hover .classi-tab__sub {
+  color: var(--lumina-fg-muted);
+}
+
+.classi-page .classi-tab.is-active {
+  color: var(--lumina-fg-gold);
+}
+
+.classi-page .classi-tab.is-active .classi-tab__glyph {
+  color: var(--lumina-gold-hi);
+  text-shadow: 0 0 12px var(--lumina-gold-glow);
+}
+
+.classi-page .classi-tab.is-active .classi-tab__sub {
+  color: var(--lumina-fg-muted);
+}
+
+.classi-page .classi-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--lumina-gold) 30%,
+    var(--lumina-gold-hi) 50%,
+    var(--lumina-gold) 70%,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(212, 168, 75, 0.5);
+}
+
+.classi-page .classi-tab:focus-visible {
+  outline: 2px solid rgba(245, 210, 122, 0.45);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+.classi-page .classi-tab.is-disabled,
+.classi-page .classi-tab.is-disabled:hover {
+  cursor: not-allowed;
+  color: var(--lumina-fg-dim);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.classi-page .classi-tab.is-disabled .classi-tab__glyph,
+.classi-page .classi-tab.is-disabled:hover .classi-tab__glyph {
+  color: var(--lumina-gold-dim);
+  text-shadow: none;
+}
+
+.classi-page .classi-tab.is-disabled .classi-tab__sub {
+  font-style: normal;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--lumina-fg-dim);
+}
+
+.classi-page .classi-intro {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 96px 56px 56px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: center;
+  transition: opacity 0.32s ease;
+}
+
+.classi-page .classi-intro.is-fading {
+  opacity: 0;
+}
+
+.classi-page .classi-intro__art {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--lumina-border);
+  box-shadow: var(--shadow-panel);
+  isolation: isolate;
+}
+
+.classi-page .classi-intro__img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition:
+    opacity 0.6s ease,
+    transform 8s ease;
+}
+
+.classi-page .classi-intro__art:hover .classi-intro__img {
+  transform: scale(1.04);
+}
+
+.classi-page .classi-intro__art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 168, 75, 0.18),
+    inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+.classi-page .classi-intro__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 50%, rgba(5, 6, 11, 0.4) 100%);
+}
+
+.classi-page .classi-corner {
+  position: absolute;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--lumina-gold);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.classi-page .classi-corner--tl {
+  top: 14px;
+  left: 14px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.classi-page .classi-corner--tr {
+  top: 14px;
+  right: 14px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.classi-page .classi-corner--bl {
+  bottom: 14px;
+  left: 14px;
+  border-right: none;
+  border-top: none;
+}
+
+.classi-page .classi-corner--br {
+  bottom: 14px;
+  right: 14px;
+  border-left: none;
+  border-top: none;
+}
+
+.classi-page .classi-art-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(212, 168, 75, 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #1a1c2e 0%, #0a0c17 100%);
+}
+
+.classi-page .classi-art-placeholder__glyph {
+  font-size: 76px;
+  color: var(--lumina-gold-dim);
+  text-shadow: 0 0 30px var(--lumina-gold-glow);
+  line-height: 1;
+}
+
+.classi-page .classi-art-placeholder__label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--lumina-fg-dim);
+}
+
+.classi-page .classi-intro__text {
+  padding-top: 8px;
+}
+
+.classi-page .classi-intro__text .eyebrow-block {
+  margin-bottom: 18px;
+}
+
+.classi-page .classi-intro__text .section-title {
+  font-size: clamp(28px, 3vw, 40px);
+  margin: 0 0 12px;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.classi-page .classi-intro__epithet {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 1.5vw, 22px);
+  color: var(--lumina-fg-muted);
+  margin: 0 0 22px;
+  letter-spacing: 0.02em;
+}
+
+.classi-page .classi-intro__text hr.rune {
+  width: 80px;
+  margin: 0 0 22px;
+}
+
+.classi-page .classi-intro__text p {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-prose);
+  line-height: 1.8;
+  color: var(--lumina-fg);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+/* Section divider — re-uses the rune-divider visuals from site.css */
+.classi-page .classi-section-divider {
+  max-width: 1280px;
+  margin: 8px auto 0;
+  padding: 0 56px;
+  text-align: center;
+}
+
+.classi-page .classi-section-divider .rune-divider {
+  margin: 12px 0;
+  color: var(--lumina-gold);
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  text-shadow: 0 0 12px var(--lumina-gold-glow);
+}
+
+.classi-page .classi-culture {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 56px 100px;
+}
+
+.classi-page .classi-culture-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.classi-page .classi-culture-head .eyebrow-block {
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.classi-page .classi-culture-head h2.section-title {
+  margin: 0 0 14px;
+}
+
+.classi-page .classi-culture-head p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--font-size-prose);
+  color: var(--lumina-fg-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.classi-page .classi-selector-wrap {
+  max-width: 580px;
+  margin: 0 auto 60px;
+  position: relative;
+}
+
+.classi-page .classi-selector-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lumina-gold);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.classi-page .classi-selector {
+  width: 100%;
+  background: var(--lumina-panel);
+  border: 1px solid var(--lumina-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 56px 18px 24px;
+  color: var(--lumina-fg);
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  font-family: inherit;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow:
+    var(--shadow-inset),
+    0 8px 24px -12px rgba(0, 0, 0, 0.7);
+}
+
+.classi-page .classi-selector:hover,
+.classi-page .classi-selector[aria-expanded='true'] {
+  border-color: var(--lumina-gold-dim);
+  box-shadow:
+    var(--shadow-inset),
+    0 0 0 1px rgba(212, 168, 75, 0.12),
+    0 8px 28px -10px rgba(212, 168, 75, 0.18);
+}
+
+.classi-page .classi-selector:focus-visible {
+  outline: 2px solid rgba(245, 210, 122, 0.45);
+  outline-offset: 4px;
+}
+
+.classi-page .classi-selector-current {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lumina-fg-gold);
+}
+
+.classi-page .classi-selector-current-sub {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--lumina-fg-muted);
+  margin-top: 4px;
+}
+
+.classi-page .classi-selector::after {
+  content: '◆';
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 9px;
+  color: var(--lumina-gold);
+  transition: transform 0.25s ease;
+}
+
+.classi-page .classi-selector[aria-expanded='true']::after {
+  transform: translateY(-50%) rotate(180deg);
+  color: var(--lumina-gold-hi);
+}
+
+.classi-page .classi-selector-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--lumina-panel);
+  border: 1px solid var(--lumina-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s ease,
+    visibility 0.2s ease;
+  z-index: 20;
+  max-height: 360px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lumina-gold-dim) transparent;
+}
+
+.classi-page .classi-selector-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.classi-page .classi-selector-menu::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px 0;
+}
+
+.classi-page .classi-selector-menu::-webkit-scrollbar-thumb {
+  background: var(--lumina-gold-dim);
+  border-radius: 3px;
+}
+
+.classi-page .classi-selector-menu::-webkit-scrollbar-thumb:hover {
+  background: var(--lumina-gold);
+}
+
+.classi-page .classi-selector-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.classi-page .classi-selector__option {
+  display: block;
+  width: 100%;
+  padding: 16px 24px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid var(--lumina-border-soft);
+  font-family: inherit;
+  transition: background-color 0.2s ease;
+  color: var(--lumina-fg);
+}
+
+.classi-page .classi-selector__option:last-child {
+  border-bottom: none;
+}
+
+.classi-page .classi-selector__option:hover {
+  background: var(--lumina-panel-2);
+}
+
+.classi-page .classi-selector__opt-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lumina-fg-gold);
+}
+
+.classi-page .classi-selector__opt-tag {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--lumina-fg-muted);
+  margin-top: 4px;
+}
+
+.classi-page .classi-selector__option.is-selected {
+  background: linear-gradient(90deg, rgba(212, 168, 75, 0.06), transparent);
+}
+
+.classi-page .classi-selector__option.is-selected .classi-selector__opt-name {
+  color: var(--lumina-gold-hi);
+}
+
+.classi-page .classi-selector__option:focus-visible {
+  outline: 2px solid rgba(245, 210, 122, 0.45);
+  outline-offset: -2px;
+}
+
+.classi-page .classi-culture-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.classi-page .classi-culture-text {
+  padding-top: 8px;
+  transition: opacity 0.32s ease;
+}
+
+.classi-page .classi-culture-text.is-fading {
+  opacity: 0;
+}
+
+.classi-page .classi-culture__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lumina-gold);
+  margin-bottom: 14px;
+}
+
+.classi-page .classi-culture__eyebrow::before {
+  content: '◆';
+  color: var(--lumina-gold);
+  font-size: 12px;
+}
+
+.classi-page .classi-culture__title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.1vw, 42px);
+  letter-spacing: 0.14em;
+  color: var(--lumina-fg-gold);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  font-weight: 600;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.classi-page .classi-culture__sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 1.75vw, 24px);
+  color: var(--lumina-fg-muted);
+  margin: 0 0 22px;
+  letter-spacing: 0.02em;
+}
+
+.classi-page .classi-culture-text hr.rune {
+  width: 64px;
+  margin: 0 0 22px;
+}
+
+.classi-page .classi-culture-text p {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-prose);
+  line-height: 1.8;
+  color: var(--lumina-fg);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+.classi-page .classi-culture-text p em {
+  color: var(--lumina-fg-gold);
+  font-style: italic;
+}
+
+.classi-page .classi-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.classi-page .classi-trait {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lumina-fg-gold);
+  padding: 7px 14px;
+  background: rgba(212, 168, 75, 0.06);
+  border: 1px solid var(--lumina-gold-dim);
+  border-radius: 2px;
+}
+
+.classi-page .classi-equip {
+  margin-top: 26px;
+  padding: 16px 18px;
+  border: 1px solid var(--lumina-border);
+  border-left: 2px solid var(--lumina-gold);
+  background: rgba(17, 20, 39, 0.4);
+  border-radius: var(--radius);
+}
+
+.classi-page .classi-equip__label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lumina-gold);
+  margin-bottom: 6px;
+}
+
+.classi-page .classi-equip__text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--lumina-fg);
+}
+
+.classi-page .classi-culture-art {
+  position: sticky;
+  top: 100px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--lumina-border);
+  box-shadow: var(--shadow-panel);
+  transition:
+    opacity 0.32s ease,
+    border-color 0.4s ease;
+  isolation: isolate;
+}
+
+.classi-page .classi-culture-art.is-fading {
+  opacity: 0;
+}
+
+.classi-page .classi-culture-art-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition:
+    opacity 0.5s ease,
+    transform 8s ease;
+}
+
+.classi-page .classi-culture-art:hover .classi-culture-art-img {
+  transform: scale(1.04);
+}
+
+.classi-page .classi-culture-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 168, 75, 0.18),
+    inset 0 0 60px rgba(0, 0, 0, 0.45);
+}
+
+.classi-page .classi-culture-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 50%, rgba(5, 6, 11, 0.4) 100%);
+}
+
+.classi-page .classi-end {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 36px 96px;
+  text-align: center;
+}
+
+.classi-page .classi-end h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 32px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lumina-fg-gold);
+  margin: 0 0 14px;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.classi-page .classi-end p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--font-size-prose);
+  color: var(--lumina-fg-muted);
+  margin: 0 0 28px;
+  line-height: 1.7;
+}
+
+.classi-page .classi-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.classi-page .site-footer {
+  margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classi-page .hero-bg,
+  .classi-page .hero-title,
+  .classi-page .classi-intro__img,
+  .classi-page .classi-culture-art-img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .classi-page .classi-tab__sub {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .classi-page .hero-content {
+    padding: 0 24px 40px;
+  }
+
+  .classi-page .classi-tabs-wrap {
+    padding: 0 12px;
+  }
+
+  .classi-page .classi-tabs {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .classi-page .classi-tab {
+    flex: 0 0 auto;
+    min-width: 160px;
+    padding: 16px 12px 14px;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    scroll-snap-align: center;
+  }
+
+  .classi-page .classi-tab__glyph {
+    font-size: 16px;
+  }
+
+  .classi-page .classi-intro,
+  .classi-page .classi-culture-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .classi-page .classi-intro {
+    padding: 64px 24px 44px;
+  }
+
+  .classi-page .classi-intro__text .section-title {
+    text-align: left;
+  }
+
+  .classi-page .classi-intro__art {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .classi-page .classi-culture {
+    padding: 48px 24px 80px;
+  }
+
+  .classi-page .classi-culture-art {
+    position: relative;
+    top: 0;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .classi-page .classi-end {
+    padding: 12px 20px 72px;
+  }
+
+  .classi-page .classi-end-actions {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 16px;
+  }
+
+  .classi-page .classi-end .btn-primary,
+  .classi-page .classi-end .btn-secondary {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 700px) {
+  .classi-page .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    gap: 10px;
+  }
+
+  .classi-page .hero-eyebrow::before,
+  .classi-page .hero-eyebrow::after {
+    width: 28px;
+  }
+
+  .classi-page .hero-eyebrow span {
+    white-space: normal;
+    text-align: center;
+  }
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#05060b" />
+
+    <title>Le Classi · Lumina · Le quattro vie del reame · Combattente, Esploratore, Studioso, Lavoratore</title>
+    <meta
+      name="description"
+      content="Il compendio delle classi di Lumina: Combattente, Esploratore, Studioso e Lavoratore. Scopri le quattro vie del reame e le culture d'origine che ne forgiano la voce."
+    />
+
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Le Classi · Lumina · Le quattro vie del reame"
+    />
+    <meta
+      property="og:description"
+      content="Quattro sentieri si aprono dinanzi al viandante. Ognuno reclama un cuore diverso, una mano diversa, un destino diverso."
+    />
+    <meta property="og:url" content="https://www.luminamud.com/classi.html" />
+    <meta
+      property="og:image"
+      content="https://www.luminamud.com/assets/art-torchbearer.webp"
+    />
+    <meta property="og:image:type" content="image/webp" />
+    <meta
+      property="og:image:alt"
+      content="Lumina · un viandante con torcia esplora antiche rovine sotterranee"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Le Classi · Lumina · Le quattro vie del reame"
+    />
+    <meta
+      name="twitter:description"
+      content="Quattro sentieri si aprono dinanzi al viandante. Ognuno reclama un cuore diverso, una mano diversa, un destino diverso."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.luminamud.com/assets/art-torchbearer.webp"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/assets/art-torchbearer.webp" fetchpriority="high" type="image/webp" />
+
+    <link rel="stylesheet" href="/src/styles/index.css" />
+    <link rel="stylesheet" href="/src/styles/classi.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/classi.ts"></script>
+  </head>
+  <body class="classi-page">
+    <nav class="nav">
+      <a href="/" class="nav-brand">
+        <img src="/assets/logo-gold.svg" alt="Lumina" width="28" height="28" />
+        <span class="wm">LUMINA</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-home-entry">
+          <span class="nav-home-entry__mark" aria-hidden="true">◇</span>
+          <span class="nav-home-entry__label">Inizio</span>
+        </a>
+        <span class="nav-menu-divider" aria-hidden="true">◆</span>
+        <a href="/reame.html">ambientazione</a>
+        <span class="nav-menu-divider" aria-hidden="true">◆</span>
+        <a href="/classi.html" aria-current="page">classi</a>
+        <span class="nav-menu-divider" aria-hidden="true">◆</span>
+        <span class="nav-link--disabled" aria-disabled="true">Come giocare</span>
+        <span class="nav-menu-divider" aria-hidden="true">◆</span>
+        <span class="nav-link--disabled" aria-disabled="true">Forum</span>
+      </div>
+      <div class="site-mobile-menu" data-site-mobile-menu>
+        <button
+          type="button"
+          class="site-mobile-menu__trigger"
+          aria-expanded="false"
+          aria-controls="site-mobile-menu-panel"
+          aria-label="Apri il menu di navigazione"
+        >
+          <span class="site-mobile-menu__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <div class="site-mobile-menu__backdrop" data-site-mobile-menu-backdrop aria-hidden="true"></div>
+        <div
+          id="site-mobile-menu-panel"
+          class="site-mobile-menu__panel"
+          role="navigation"
+          aria-label="Sezioni del sito"
+        >
+          <a href="/" class="nav-home-entry">
+            <span class="nav-home-entry__mark" aria-hidden="true">◇</span>
+            <span class="nav-home-entry__label">Inizio</span>
+          </a>
+          <span class="nav-menu-divider" aria-hidden="true">◆</span>
+          <a href="/reame.html">ambientazione</a>
+          <span class="nav-menu-divider" aria-hidden="true">◆</span>
+          <a href="/classi.html" aria-current="page">classi</a>
+          <span class="nav-menu-divider" aria-hidden="true">◆</span>
+          <span class="nav-link--disabled" aria-disabled="true">Come giocare</span>
+          <span class="nav-menu-divider" aria-hidden="true">◆</span>
+          <span class="nav-link--disabled" aria-disabled="true">Forum</span>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero" data-screen-label="01 Hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-veil"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow"><span id="heroEyebrow">Compendio · Le Quattro Vie</span></div>
+        <h1 class="hero-title" id="heroTitle">Il Combattente</h1>
+        <p class="hero-deck" id="heroDeck">
+          Quattro sentieri si aprono dinanzi al viandante. Ognuno reclama un cuore diverso,
+          una mano diversa, un destino diverso.
+        </p>
+      </div>
+    </section>
+
+    <div class="classi-tabs-wrap" data-screen-label="02 Tabs">
+      <div class="classi-tabs" id="classi-tabs" role="tablist" aria-label="Le quattro classi"></div>
+    </div>
+
+    <section class="classi-intro" id="classi-intro" data-screen-label="03 Intro classe"></section>
+
+    <div class="classi-section-divider" aria-hidden="true">
+      <div class="rune-divider">◆</div>
+    </div>
+
+    <section class="classi-culture" data-screen-label="04 Culture">
+      <header class="classi-culture-head">
+        <div class="eyebrow-block">Cultura di Origine</div>
+        <h2 class="section-title" id="classi-culture-title">Da quale terra provieni?</h2>
+        <p id="classi-culture-sub">
+          Le culture danno radice alla classe. Scegli la tua origine per leggerne la voce.
+        </p>
+      </header>
+
+      <div class="classi-selector-wrap">
+        <span class="classi-selector-label">Seleziona la tua origine</span>
+        <button
+          type="button"
+          class="classi-selector"
+          id="classi-selector"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="classi-selector-menu"
+        >
+          <span class="classi-selector-current" id="classi-selector-current">…</span>
+          <span class="classi-selector-current-sub" id="classi-selector-current-sub"></span>
+        </button>
+        <div
+          class="classi-selector-menu"
+          id="classi-selector-menu"
+          role="listbox"
+          aria-label="Culture di origine"
+        ></div>
+      </div>
+
+      <div class="classi-culture-grid">
+        <div class="classi-culture-text" id="classi-culture-text"></div>
+        <div class="classi-culture-art">
+          <div class="classi-culture-art-img" id="classi-culture-art-img"></div>
+          <div class="classi-corner classi-corner--tl"></div>
+          <div class="classi-corner classi-corner--tr"></div>
+          <div class="classi-corner classi-corner--bl"></div>
+          <div class="classi-corner classi-corner--br"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="classi-end" data-screen-label="05 End CTA">
+      <h2>Una soglia, una via, un destino</h2>
+      <p>
+        Quattro vie ti sono state mostrate. Sceglierai al risveglio, sull'altare dei
+        Templi della Prima Luce.
+      </p>
+      <div class="classi-end-actions">
+        <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
+        <a href="/reame.html" class="btn-secondary">Torna all'ambientazione</a>
+      </div>
+    </section>
+
+    <footer class="site-footer" data-screen-label="06 Footer">
+      <a href="/" class="nav-brand">
+        <img src="/assets/logo-gold.svg" alt="" width="24" height="24" />
+        <span class="wm">LUMINA</span>
+      </a>
+      <div class="copy">
+        <a
+          href="https://discord.gg/RwcgKR8p"
+          target="_blank"
+          rel="noopener"
+          class="discord-icon"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M20.317 4.369A19.79 19.79 0 0 0 16.558 3a14.6 14.6 0 0 0-.642 1.317 18.27 18.27 0 0 0-5.487 0A12.69 12.69 0 0 0 9.785 3 19.736 19.736 0 0 0 6.027 4.371C2.5 9.582 1.553 14.66 2.026 19.668a19.95 19.95 0 0 0 6.06 3.06c.482-.66.91-1.36 1.275-2.094a12.94 12.94 0 0 1-2.01-.96c.169-.124.334-.252.493-.384 3.866 1.787 8.043 1.787 11.86 0 .16.132.325.26.493.384a12.83 12.83 0 0 1-2.014.962 14.36 14.36 0 0 0 1.275 2.092 19.946 19.946 0 0 0 6.062-3.061c.553-5.802-.949-10.836-3.961-15.298ZM8.02 16.59c-1.183 0-2.157-1.085-2.157-2.418 0-1.333.957-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.333-.957 2.418-2.157 2.418Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.418 0-1.333.957-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.333-.948 2.418-2.157 2.418Z"
+            />
+          </svg>
+          <span>Discord</span>
+        </a>
+        <span>© 2026 @LuminaMud</span>
+      </div>
+      <div class="links">
+        <a href="/" class="nav-home-entry">
+          <span class="nav-home-entry__mark" aria-hidden="true">◇</span>
+          <span class="nav-home-entry__label">Inizio</span>
+        </a>
+        <span class="nav-menu-divider" aria-hidden="true">◆</span>
+        <a href="/reame.html">ambientazione</a>
+        <span class="nav-menu-divider" aria-hidden="true">◆</span>
+        <a href="/classi.html" aria-current="page">classi</a>
+        <span class="nav-menu-divider" aria-hidden="true">◆</span>
+        <span class="nav-link--disabled" aria-disabled="true">Come giocare</span>
+        <span class="nav-menu-divider" aria-hidden="true">◆</span>
+        <span class="nav-link--disabled" aria-disabled="true">Forum</span>
+      </div>
+    </footer>
+  </body>
+</html>

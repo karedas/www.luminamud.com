@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         reame: path.resolve(__dirname, 'reame.html'),
+        classi: path.resolve(__dirname, 'classi.html'),
       },
     },
   },
