@@ -60,7 +60,7 @@ export const getCategory = (id: string): Category => {
 
 export const getGroup = (
   categoryId: string,
-  groupId: string,
+  groupId: string
 ): { category: Category; group: Group } => {
   const category = getCategory(categoryId);
   const group = category.groups.find((g) => g.id === groupId);
@@ -69,7 +69,7 @@ export const getGroup = (
 };
 
 export const getCommand = (
-  name: string,
+  name: string
 ): { command: Command; group: Group; category: Category } => {
   for (const category of registry.categories) {
     for (const group of category.groups) {
@@ -80,11 +80,8 @@ export const getCommand = (
   throw new Error(`Unknown command "${name}"`);
 };
 
-export const commandHref = (
-  category: Category,
-  group: Group,
-  command: Command,
-): string => `/docs/client/comandi/${category.id}/${group.id}/${slugify(command.name)}`;
+export const commandHref = (category: Category, group: Group, command: Command): string =>
+  `/docs/client/comandi/${category.id}/${group.id}/${slugify(command.name)}`;
 
 export const groupHref = (category: Category, group: Group): string =>
   `/docs/client/comandi/${category.id}/${group.id}`;
