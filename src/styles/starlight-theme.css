@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Dark theme (default). Maps Starlight tokens to the Lumina palette. */
+:root {
+  /* Accent — gold in three steps. */
+  --sl-color-accent-low: #2a2010;
+  --sl-color-accent: #d4a84b;
+  --sl-color-accent-high: #f5d27a;
+
+  /* Greys — recalibrated against the deep blue-black backdrop. */
+  --sl-color-white: #f1ecdd;
+  --sl-color-gray-1: #e8e3d4;
+  --sl-color-gray-2: #b6ae98;
+  --sl-color-gray-3: #7a735e;
+  --sl-color-gray-4: #4d4936;
+  --sl-color-gray-5: #2a2c40;
+  --sl-color-gray-6: #171a30;
+  --sl-color-gray-7: #111427;
+  --sl-color-black: #0a0c17;
+
+  --sl-color-bg: #0a0c17;
+  --sl-color-bg-nav: #111427;
+  --sl-color-bg-sidebar: #0c0e1a;
+  --sl-color-bg-inline-code: #171a30;
+  --sl-color-bg-accent: #d4a84b;
+
+  --sl-color-text: #e8e3d4;
+  --sl-color-text-accent: #f5d27a;
+  --sl-color-text-invert: #0a0c17;
+
+  --sl-color-hairline: #1f2340;
+  --sl-color-hairline-light: #2a2c40;
+  --sl-color-hairline-shade: #151831;
+
+  --sl-color-backdrop-overlay: rgba(5, 6, 11, 0.85);
+
+  /* Fonts — body is a clean sans (Inter) for scannability; h1 keeps Cinzel
+     below as the only brand touch. Body in serif felt too literary for docs. */
+  --sl-font:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --sl-font-mono: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+
+  /* Type scale tuned for Inter. Inter has a taller x-height than the marketing
+     site's Crimson Text serif, so 1:1 px parity reads visibly larger here.
+     Anchoring base to 16px (WCAG floor, modern docs convention — Stripe, Linear,
+     Tailwind all use 16px Inter); TOC at 14px stays comfortably legible. */
+  --sl-text-2xs: 12px;
+  --sl-text-xs: 14px; /* TOC ("In questa pagina") */
+  --sl-text-sm: 15px;
+  --sl-text-base: 16px;
+  --sl-text-lg: 18px;
+  --sl-text-xl: 20px;
+  --sl-text-2xl: 24px;
+  --sl-text-3xl: 30px;
+  --sl-text-4xl: 36px;
+  --sl-text-5xl: 44px;
+  --sl-text-6xl: 64px;
+
+  /* Layout — wider content area; Starlight's default 45rem is cramped on
+     desktop given how much horizontal real estate the rest of the brand uses. */
+  --sl-content-width: 60rem;
+  --sl-sidebar-width: 19rem;
+}
+
+/* Light theme — Lumina is a dark brand; tint the light theme with gold so the
+   toggle doesn't reset the accent color, but otherwise let Starlight defaults stand. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f8eccb;
+  --sl-color-accent: #9a7624;
+  --sl-color-accent-high: #6e5318;
+  --sl-color-text-accent: #6e5318;
+}
+
+/* Display heading on the page hero/title — gives the docs a flash of brand. */
+.sl-markdown-content h1,
+.content-panel h1,
+.hero h1 {
+  font-family: 'Cinzel', 'Trajan Pro', serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Site title in the header uses the same display face. */
+.site-title {
+  font-family: 'Cinzel', 'Trajan Pro', serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Slightly warmer link underline on hover, matching the gold glow elsewhere. */
+.sl-markdown-content a {
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.sl-markdown-content a:hover {
+  text-shadow: 0 0 8px rgba(212, 168, 75, 0.35);
+}

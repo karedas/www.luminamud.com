@@ -1,0 +1,95 @@
+---
+import { getCommand } from '@/data/commands';
+
+type HeadingTag = 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
+interface Props {
+  /** Canonical command name as it appears in the registry. */
+  name: string;
+  /**
+   * Heading level for the inner section labels (Sintassi / Parametri / etc.).
+   * Defaults to h3 — assumes the page wraps each command in an h2 section.
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+}
+
+const { name, headingLevel = 3 } = Astro.props;
+const { command } = getCommand(name);
+
+const Heading = `h${headingLevel}` as HeadingTag;
+---
+
+{command.aliases && command.aliases.length > 0 && (
+  <p class="command-aliases not-content">
+    <span class="label">Alias:</span>{' '}
+    {command.aliases.map((a, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true">, </span>}
+        <code>{a}</code>
+      </>
+    ))}
+  </p>
+)}
+
+<Heading>Sintassi</Heading>
+<pre><code>{command.syntax}</code></pre>
+
+{command.params && command.params.length > 0 && (
+  <>
+    <Heading>Parametri</Heading>
+    <table>
+      <thead>
+        <tr>
+          <th>Parametro</th>
+          <th>Obbligatorio</th>
+          <th>Descrizione</th>
+        </tr>
+      </thead>
+      <tbody>
+        {command.params.map((p) => (
+          <tr>
+            <td><code>{p.name}</code></td>
+            <td>{p.optional ? 'no' : 'sì'}</td>
+            <td>{p.description ?? ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </>
+)}
+
+{command.examples && command.examples.length > 0 && (
+  <>
+    <Heading>Esempi</Heading>
+    {command.examples.map((ex) => (
+      <pre><code>{`> ${ex.input}${ex.output ? `\n${ex.output}` : ''}`}</code></pre>
+    ))}
+  </>
+)}
+
+{command.notes && (
+  <>
+    <Heading>Note</Heading>
+    <p>{command.notes}</p>
+  </>
+)}
+
+<style>
+  .command-aliases {
+    margin-block: 0.75rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .command-aliases .label {
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85em;
+  }
+  .command-aliases code {
+    background: var(--sl-color-bg-inline-code);
+    padding: 0.1em 0.4em;
+    border-radius: 0.25rem;
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+
+const title = '404 · Pagina non trovata · Lumina';
+const description = 'La pagina che cercavi non esiste o è stata spostata.';
+---
+
+<BaseLayout
+  current="home"
+  title={title}
+  description={description}
+  ogImage="https://www.luminamud.com/assets/art-altar-crystal-02.webp"
+  ogImageAlt="Lumina MUD — un cristallo di luce sull'altare del regno"
+  ogUrl="https://www.luminamud.com/404"
+  enableGoogleAnalytics={false}
+  bodyClass="page-404"
+>
+  <section class="not-found">
+    <div class="not-found-glyph" aria-hidden="true">◇</div>
+    <h1 class="not-found-code">404</h1>
+    <p class="not-found-title">Il sentiero si è perso nelle brume.</p>
+    <p class="not-found-desc">
+      La pagina che cercavi non esiste o è stata spostata. Torna sui tuoi passi e riprendi il
+      cammino.
+    </p>
+    <div class="not-found-actions">
+      <a class="not-found-link" href="/">
+        <span aria-hidden="true">◆</span>
+        <span>Torna alla home</span>
+      </a>
+      <a class="not-found-link not-found-link--minimal" href="/docs">
+        <span>Vai alla documentazione</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: calc(100vh - 16rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1.5rem;
+    color: var(--lumina-fg);
+  }
+  .not-found-glyph {
+    font-size: 3rem;
+    color: var(--lumina-gold);
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+  }
+  .not-found-code {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 12vw, 128px);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--lumina-gold);
+    margin: 0 0 0.25rem;
+    line-height: 1;
+  }
+  .not-found-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(20px, 2.4vw, 26px);
+    color: var(--lumina-fg-muted);
+    margin: 0 0 1rem;
+  }
+  .not-found-desc {
+    max-width: 38rem;
+    color: var(--lumina-fg-muted);
+    margin: 0 0 2rem;
+    line-height: 1.6;
+  }
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    justify-content: center;
+    align-items: center;
+  }
+  .not-found-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid var(--lumina-gold-lo);
+    border-radius: var(--radius);
+    color: var(--lumina-gold-hi);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: var(--font-size-base);
+    letter-spacing: 0.04em;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .not-found-link:hover {
+    background: rgba(212, 168, 75, 0.08);
+    border-color: var(--lumina-gold);
+    box-shadow: var(--shadow-gold);
+  }
+  .not-found-link--minimal {
+    border-color: transparent;
+    color: var(--lumina-fg-muted);
+  }
+  .not-found-link--minimal:hover {
+    color: var(--lumina-gold-hi);
+    background: transparent;
+    box-shadow: none;
+  }
+</style>

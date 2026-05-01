@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__jcodemunch__list_repos",
+      "Bash(dir *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm preview *)"
+    ]
+  }
+}

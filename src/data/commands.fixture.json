@@ -1,0 +1,56 @@
+{
+  "version": "0.3.0-fixture",
+  "generatedAt": "2026-05-01T00:00:00Z",
+  "note": "Dati segnaposto. Sostituiti dall'endpoint del server di gioco quando disponibile.",
+  "categories": [
+    {
+      "id": "base",
+      "label": "Base",
+      "description": "I comandi essenziali del client di Lumina, raggruppati per ambito d'uso.",
+      "groups": [
+        {
+          "id": "guardare",
+          "label": "Guardare",
+          "description": "Osservare la stanza, gli oggetti e i personaggi.",
+          "commands": [
+            {
+              "name": "guarda",
+              "summary": "Osserva la stanza corrente o un oggetto specifico.",
+              "syntax": "guarda [bersaglio]",
+              "params": [
+                {
+                  "name": "bersaglio",
+                  "optional": true,
+                  "description": "Nome di un oggetto, personaggio o uscita da osservare in dettaglio."
+                }
+              ],
+              "examples": [
+                { "input": "guarda", "output": "Mostra la descrizione completa della stanza." },
+                { "input": "guarda altare", "output": "Descrive l'altare in dettaglio." }
+              ],
+              "notes": "Senza argomenti restituisce la descrizione integrale della stanza, inclusi oggetti e personaggi presenti."
+            }
+          ]
+        },
+        {
+          "id": "muoversi",
+          "label": "Muoversi",
+          "description": "Spostarsi tra le stanze e i luoghi del reame.",
+          "commands": []
+        },
+        {
+          "id": "parlare",
+          "label": "Parlare",
+          "description": "Comunicare con altri personaggi, da vicino o a distanza.",
+          "commands": []
+        },
+        {
+          "id": "informazioni",
+          "label": "Informazioni",
+          "description": "Consultare informazioni sul personaggio e sul mondo.",
+          "commands": []
+        }
+      ]
+    }
+  ]
+}
