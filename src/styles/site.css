@@ -221,64 +221,67 @@
   box-sizing: border-box;
 }
 
-.hero-sky {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(46, 32, 88, 0.5), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(90, 60, 30, 0.35), transparent 60%),
-    linear-gradient(180deg, #0e0f1f 0%, #06070f 50%, #05060b 100%);
-  z-index: 0;
-}
-
-.stars,
-.stars-2,
-.stars-3 {
+/*
+ * Luminous-smoke plume: a soft column of glowing motes localized above the
+ * logo/title. The radial mask confines the dots to a central vertical band
+ * (≈22% wide, fading out at the edges), and the ::before background scrolls
+ * upward in a slow seamless loop so the motes feel like they rise.
+ */
+.stars {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 3;
+  -webkit-mask-image: radial-gradient(
+    ellipse 14% 30% at 50% 25%,
+    black 0%,
+    rgba(0, 0, 0, 0.85) 30%,
+    rgba(0, 0, 0, 0.4) 65%,
+    transparent 95%
+  );
+  mask-image: radial-gradient(
+    ellipse 14% 30% at 50% 25%,
+    black 0%,
+    rgba(0, 0, 0, 0.85) 30%,
+    rgba(0, 0, 0, 0.4) 65%,
+    transparent 95%
+  );
 }
 
-.stars::before,
-.stars-2::before,
-.stars-3::before {
+.stars::before {
   content: '';
   position: absolute;
   inset: 0;
-  will-change: opacity;
+  will-change: opacity, background-position;
   background-image:
-    radial-gradient(1px 1px at 20px 30px, #e8e3d4 50%, transparent 50%),
-    radial-gradient(1px 1px at 40px 70px, #d4a84b 50%, transparent 50%),
-    radial-gradient(1px 1px at 50px 160px, #e8e3d4 50%, transparent 50%),
-    radial-gradient(1px 1px at 90px 40px, #b6ae98 50%, transparent 50%),
-    radial-gradient(1.5px 1.5px at 130px 80px, #f5d27a 50%, transparent 50%),
-    radial-gradient(1px 1px at 160px 120px, #e8e3d4 50%, transparent 50%),
-    radial-gradient(1px 1px at 200px 30px, #b6ae98 50%, transparent 50%),
-    radial-gradient(1px 1px at 240px 90px, #e8e3d4 50%, transparent 50%),
-    radial-gradient(1px 1px at 280px 200px, #d4a84b 50%, transparent 50%),
-    radial-gradient(1px 1px at 320px 50px, #e8e3d4 50%, transparent 50%);
-  background-size: 340px 240px;
-  animation: twinkle 6s ease-in-out infinite alternate;
-}
-
-.stars-2::before {
-  background-size: 500px 360px;
-  animation-duration: 9s;
-  opacity: 0.7;
-}
-
-.stars-3::before {
-  background-size: 700px 500px;
-  animation-duration: 13s;
-  opacity: 0.5;
+    radial-gradient(2px 2px at 80px 60px, rgba(245, 233, 197, 0.95) 30%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 220px 140px, rgba(251, 232, 179, 0.85) 35%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 360px 80px, rgba(245, 210, 122, 0.85) 25%, rgba(245, 210, 122, 0.3) 60%, transparent 100%),
+    radial-gradient(2px 2px at 510px 230px, rgba(245, 233, 197, 0.9) 30%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 640px 100px, rgba(212, 200, 160, 0.7) 35%, transparent 100%),
+    radial-gradient(2px 2px at 740px 280px, rgba(251, 232, 179, 0.85) 30%, transparent 100%);
+  background-size: 800px 320px;
+  background-repeat: repeat;
+  animation:
+    twinkle 5s ease-in-out infinite alternate,
+    starsRise 30s linear infinite;
 }
 
 @keyframes twinkle {
   from {
-    opacity: 0.4;
+    opacity: 0.35;
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes starsRise {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 -320px;
   }
 }
 
@@ -286,7 +289,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
   background:
     radial-gradient(ellipse 45% 35% at 18% 65%, rgba(120, 70, 150, 0.18), transparent 70%),
     radial-gradient(ellipse 35% 30% at 82% 40%, rgba(200, 130, 60, 0.14), transparent 70%),
@@ -302,7 +305,7 @@
     url('/assets/art-altar-crystal-02.webp') calc(50% + var(--hero-painting-offset-x))
     calc(50% + var(--hero-painting-offset-y)) / cover no-repeat;
   filter: saturate(1) contrast(1.05) brightness(0.92);
-  z-index: 2;
+  z-index: 1;
   will-change: transform;
   transform: translate3d(0, 0, 0);
 }
@@ -331,7 +334,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
 }
 
 .ember {

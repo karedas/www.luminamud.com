@@ -8,8 +8,8 @@
 
 .classi-page .hero {
   position: relative;
-  height: 60vh;
-  min-height: 440px;
+  height: 70vh;
+  min-height: 460px;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
@@ -18,15 +18,25 @@
 .classi-page .hero-bg {
   position: absolute;
   inset: 0;
+  z-index: 0;
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
   transition: opacity 0.7s ease;
 }
 
+/* Atmospheric layers shared with home — sit above the hero image but below the veil and the title block. */
+.classi-page .hero .nebula {
+  z-index: 1;
+}
+.classi-page .hero .stars {
+  z-index: 2;
+}
+
 .classi-page .hero-veil {
   position: absolute;
   inset: 0;
+  z-index: 3;
   background:
     linear-gradient(
       180deg,
@@ -40,7 +50,7 @@
 
 .classi-page .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
@@ -863,7 +873,7 @@
 }
 
 .classi-page .site-footer {
-  margin-top: 16px;
+  margin-top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

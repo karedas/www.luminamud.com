@@ -9,8 +9,8 @@
 /* Panoramic lore hero. The image breathes full-bleed; the bottom edge has a curved dark vignette. */
 .reame-page .hero {
   position: relative;
-  height: 80vh;
-  min-height: 320px;
+  height: 70vh;
+  min-height: 460px;
   max-height: none;
   overflow: hidden;
   display: flex;
@@ -27,6 +27,14 @@
   background-position: center center;
   background-size: cover;
   animation: reameHeroBreath 22s ease-in-out infinite alternate;
+}
+
+/* Atmospheric layers shared with home — explicit z-stack so they sit above the hero image but below the vignette and the title block. */
+.reame-page .hero .nebula {
+  z-index: 1;
+}
+.reame-page .hero .stars {
+  z-index: 2;
 }
 @keyframes reameHeroBreath {
   from {
@@ -45,7 +53,7 @@
 .reame-page .hero-vignette {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
   background:
     radial-gradient(
@@ -68,7 +76,7 @@
 }
 .reame-page .hero-tag {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   width: 100%;
   padding: 0 56px 28px;
   max-width: 1280px;
@@ -635,19 +643,23 @@
 .reame-page .end {
   max-width: var(--reame-prose);
   margin-inline: auto;
-  padding: 56px 36px 8px;
+  padding: 56px 36px 56px;
   text-align: center;
 }
 .reame-page .end h3 {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: var(--font-size-prose);
-  letter-spacing: 0.06em;
-  text-transform: none;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 32px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--lumina-fg-gold);
   margin: 0 0 14px;
   text-wrap: balance;
-  line-height: 1.8;
+  line-height: 1.2;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .reame-page .end p {
   font-family: var(--font-serif);
@@ -667,7 +679,7 @@
 }
 
 .reame-page .site-footer {
-  margin-top: 80px;
+  margin-top: 0;
 }
 
 /*
