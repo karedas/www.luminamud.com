@@ -97,7 +97,7 @@
 
 .classi-page .hero-title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(34px, 4.4vw, 56px);
   letter-spacing: 0.1em;
   color: var(--lumina-fg-gold);

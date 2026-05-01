@@ -78,22 +78,21 @@
   position: relative;
   z-index: 4;
   width: 100%;
-  padding: 0 56px 28px;
   max-width: 1280px;
   margin: 0 auto;
-  text-align: center;
+  padding: 0 56px 56px;
+  text-align: left;
 }
 .reame-page .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   font-family: var(--font-display);
-  font-size: clamp(12px, 0.9vw, 14px);
-  letter-spacing: 0.36em;
+  font-size: clamp(13px, 1vw, 15px);
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--lumina-gold);
-  margin-bottom: 12px;
-  max-width: 100%;
+  margin-bottom: 14px;
   text-shadow:
     0 1px 8px rgba(0, 0, 0, 0.85),
     0 0 18px rgba(0, 0, 0, 0.55);
@@ -109,16 +108,19 @@
   background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
+.reame-page .hero-eyebrow::before {
+  display: none;
+}
 .reame-page .hero-eyebrow::after {
   background: linear-gradient(270deg, transparent, var(--lumina-gold-dim));
 }
 .reame-page .hero-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 500;
+  font-size: clamp(34px, 4.4vw, 56px);
   letter-spacing: 0.1em;
   color: var(--lumina-fg-gold);
-  margin: 0;
+  margin: 0 0 18px;
   background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -127,6 +129,18 @@
   filter: drop-shadow(0 0 28px rgba(0, 0, 0, 0.5));
   line-height: 1.1;
   animation: reameTitleSheen 9s ease-in-out infinite alternate;
+}
+.reame-page .hero-deck {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 1.85vw, 26px);
+  line-height: 1.6;
+  color: var(--lumina-fg-muted);
+  max-width: 640px;
+  margin: 0;
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.9),
+    0 2px 18px rgba(0, 0, 0, 0.85);
 }
 @keyframes reameTitleSheen {
   from {
@@ -819,7 +833,15 @@
     max-height: none;
   }
   .reame-page .hero-tag {
-    padding: 0 24px 22px;
+    padding: 0 24px 40px;
+    text-align: center;
+  }
+  .reame-page .hero-eyebrow::before {
+    display: block;
+    background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+  }
+  .reame-page .hero-deck {
+    margin: 0 auto;
   }
   .reame-page .deity-grid {
     grid-template-columns: 1fr;
