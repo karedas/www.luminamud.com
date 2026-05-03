@@ -19,11 +19,38 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  background-color: #05060b;
+  overflow: hidden;
+}
+
+.classi-page .hero-bg__layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
+  opacity: 0;
+  transition: opacity 1.5s ease-out;
+  pointer-events: none;
+}
+
+.classi-page .hero-bg.is-entering .hero-bg__layer {
+  transition: opacity 4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.classi-page .hero-bg__layer.is-active {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classi-page .hero-bg__layer {
+    transition: none !important;
+  }
+  .classi-page .hero-bg__layer.is-active {
+    opacity: 0.85 !important;
+  }
 }
 
 .classi-page .hero-veil {

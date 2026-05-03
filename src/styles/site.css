@@ -300,8 +300,14 @@
     calc(50% + var(--hero-painting-offset-y)) / cover no-repeat;
   filter: saturate(1) contrast(1.05) brightness(0.92);
   z-index: 1;
-  will-change: transform;
+  will-change: transform, opacity;
   transform: translate3d(0, 0, 0);
+  opacity: 0;
+  transition: opacity 4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-painting.is-loaded {
+  opacity: 1;
 }
 
 .hero-painting::after {
@@ -1719,5 +1725,9 @@ img.fade-in.is-loaded {
   }
   img.fade-in {
     opacity: 1 !important;
+  }
+  .hero-painting {
+    opacity: 1 !important;
+    transition: none !important;
   }
 }

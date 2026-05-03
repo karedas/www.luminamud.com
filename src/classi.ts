@@ -4,7 +4,8 @@ const FADE_OUT_CLASS_MS = 240;
 const FADE_OUT_CULTURE_MS = 200;
 
 interface ClassiDom {
-  heroBg: HTMLImageElement;
+  heroBg: HTMLElement;
+  heroLayers: [HTMLImageElement, HTMLImageElement];
   heroEyebrow: HTMLElement;
   heroTitle: HTMLElement;
   heroDeck: HTMLElement;
@@ -25,6 +26,9 @@ interface ClassiDom {
 
 function getDom(): ClassiDom | null {
   const heroBg = document.getElementById('heroBg');
+  const heroLayerNodes = heroBg
+    ? Array.from(heroBg.querySelectorAll<HTMLImageElement>('[data-hero-layer]'))
+    : [];
   const heroEyebrow = document.getElementById('heroEyebrow');
   const heroTitle = document.getElementById('heroTitle');
   const heroDeck = document.getElementById('heroDeck');
@@ -45,7 +49,8 @@ function getDom(): ClassiDom | null {
   const cultureArtImg = document.getElementById('classi-culture-art-img');
 
   if (
-    !(heroBg instanceof HTMLImageElement) ||
+    !heroBg ||
+    heroLayerNodes.length < 2 ||
     !heroEyebrow ||
     !heroTitle ||
     !heroDeck ||
@@ -66,6 +71,7 @@ function getDom(): ClassiDom | null {
 
   return {
     heroBg,
+    heroLayers: [heroLayerNodes[0]!, heroLayerNodes[1]!],
     heroEyebrow,
     heroTitle,
     heroDeck,
@@ -218,14 +224,45 @@ function renderIntro(dom: ClassiDom, cls: ClassEntry): void {
   `;
 }
 
+function activeLayerIndex(dom: ClassiDom): 0 | 1 {
+  return dom.heroBg.dataset.activeLayer === '1' ? 1 : 0;
+}
+
+function setActiveLayer(dom: ClassiDom, next: 0 | 1): void {
+  const other: 0 | 1 = next === 0 ? 1 : 0;
+  dom.heroBg.dataset.activeLayer = String(next);
+  dom.heroLayers[next].classList.add('is-active');
+  dom.heroLayers[other].classList.remove('is-active');
+}
+
 function renderHero(dom: ClassiDom, cls: ClassEntry): void {
   dom.heroEyebrow.textContent = cls.hero.eyebrow;
   dom.heroTitle.textContent = cls.hero.titolo;
   dom.heroDeck.textContent = cls.hero.deck;
-  if (cls.heroImg && dom.heroBg.getAttribute('src') !== cls.heroImg) {
-    dom.heroBg.src = cls.heroImg;
+
+  if (!cls.heroImg) return;
+
+  const current = activeLayerIndex(dom);
+  const activeLayer = dom.heroLayers[current];
+  if (activeLayer.getAttribute('src') === cls.heroImg && activeLayer.classList.contains('is-active')) {
+    return;
   }
-  dom.heroBg.style.opacity = cls.heroImg ? '0.85' : '1';
+
+  const nextIndex: 0 | 1 = current === 0 ? 1 : 0;
+  const nextLayer = dom.heroLayers[nextIndex];
+
+  const swap = (): void => {
+    setActiveLayer(dom, nextIndex);
+  };
+
+  if (nextLayer.getAttribute('src') === cls.heroImg && nextLayer.complete && nextLayer.naturalWidth > 0) {
+    swap();
+    return;
+  }
+
+  nextLayer.addEventListener('load', swap, { once: true });
+  nextLayer.addEventListener('error', swap, { once: true });
+  nextLayer.src = cls.heroImg;
 }
 
 function renderSelectorMenu(
@@ -460,6 +497,18 @@ function bootstrap(dom: ClassiDom, classes: readonly ClassEntry[]): void {
 function init(): void {
   const dom = getDom();
   if (!dom) return;
+
+  dom.heroBg.classList.add('is-entering');
+  const onFirstFadeEnd = (event: TransitionEvent): void => {
+    if (event.propertyName !== 'opacity') return;
+    const target = event.target as HTMLElement | null;
+    if (!target || !target.classList.contains('hero-bg__layer')) return;
+    if (!target.classList.contains('is-active')) return;
+    dom.heroBg.classList.remove('is-entering');
+    dom.heroBg.removeEventListener('transitionend', onFirstFadeEnd);
+  };
+  dom.heroBg.addEventListener('transitionend', onFirstFadeEnd);
+
   bootstrap(dom, LUMINA_CLASSI);
 }
 

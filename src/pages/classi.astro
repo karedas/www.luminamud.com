@@ -34,17 +34,30 @@ const ogDescription =
   ]}
 >
   <section class="hero" data-screen-label="01 Hero">
-    <img
-      class="hero-bg fade-in"
-      id="heroBg"
-      src="/assets/classi/combattente-hero.webp?v=2"
-      alt=""
-      width="2752"
-      height="1536"
-      fetchpriority="high"
-      loading="eager"
-      decoding="async"
-    />
+    <div class="hero-bg" id="heroBg" data-active-layer="0">
+      <img
+        class="hero-bg__layer"
+        data-hero-layer
+        src="/assets/classi/combattente-hero.webp?v=2"
+        alt=""
+        width="2752"
+        height="1536"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+      <img
+        class="hero-bg__layer"
+        data-hero-layer
+        src="/assets/classi/combattente-hero.webp?v=2"
+        alt=""
+        width="2752"
+        height="1536"
+        fetchpriority="low"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
     <div class="hero-veil"></div>
     <div class="hero-content">
       <div class="hero-eyebrow"><span id="heroEyebrow">Compendio · Le Quattro Vie</span></div>

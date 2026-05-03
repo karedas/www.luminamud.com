@@ -23,9 +23,12 @@ const ogDescription =
   ogImageHeight={1684}
   ogImageAlt="Lumina MUD, un cristallo di luce sull'altare del regno"
   ogUrl="https://www.luminamud.com/"
+  preloadImages={[
+    { href: '/assets/art-altar-crystal-02.webp?v=2', fetchpriority: 'high' },
+  ]}
 >
   <section class="hero">
-    <div class="hero-painting"></div>
+    <div class="hero-painting" data-bg="/assets/art-altar-crystal-02.webp?v=2"></div>
     <div class="stars"></div>
     <div class="embers" id="embers"></div>
 
@@ -237,5 +240,20 @@ const ogDescription =
   const embersContainer = document.getElementById('embers');
   if (embersContainer && !prefersReducedMotion) {
     spawnEmbers(embersContainer);
+  }
+
+  const painting = document.querySelector<HTMLDivElement>('.hero-painting');
+  const paintingBg = painting?.dataset.bg;
+  if (painting && paintingBg) {
+    const reveal = (): void => {
+      painting.classList.add('is-loaded');
+    };
+    const probe = new Image();
+    probe.addEventListener('load', reveal, { once: true });
+    probe.addEventListener('error', reveal, { once: true });
+    probe.src = paintingBg;
+    if (probe.complete && probe.naturalWidth > 0) {
+      reveal();
+    }
   }
 </script>
