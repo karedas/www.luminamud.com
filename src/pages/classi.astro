@@ -27,10 +27,24 @@ const ogDescription =
   ogImageHeight={1536}
   ogImageAlt="Lumina · Le quattro vie del reame, illustrato dal Combattente"
   ogUrl="https://www.luminamud.com/classi.html"
-  preloadImages={[{ href: '/assets/classi/combattente-hero.webp', fetchpriority: 'high' }]}
+  preloadImages={[
+    { href: '/assets/classi/combattente-hero.webp', fetchpriority: 'high' },
+    { href: '/assets/classi/esploratore-hero.webp', fetchpriority: 'low' },
+    { href: '/assets/classi/studioso-hero.webp', fetchpriority: 'low' },
+  ]}
 >
   <section class="hero" data-screen-label="01 Hero">
-    <div class="hero-bg" id="heroBg"></div>
+    <img
+      class="hero-bg fade-in"
+      id="heroBg"
+      src="/assets/classi/combattente-hero.webp"
+      alt=""
+      width="2752"
+      height="1536"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+    />
     <div class="hero-veil"></div>
     <div class="hero-content">
       <div class="hero-eyebrow"><span id="heroEyebrow">Compendio · Le Quattro Vie</span></div>

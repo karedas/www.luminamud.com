@@ -23,10 +23,36 @@ const ogDescription =
   ogImageHeight={1080}
   ogImageAlt="Il Reame Sospeso di Lumina — veduta panoramica della capitale Xandria sotto la Prima Luce."
   ogUrl="https://www.luminamud.com/reame.html"
-  preloadImages={[{ href: '/assets/xandria-hero.webp', fetchpriority: 'high' }]}
+  preloadImages={[
+    { href: '/assets/xandria-hero.webp', fetchpriority: 'high' },
+    { href: '/assets/xandria-hero-day.webp', fetchpriority: 'low' },
+  ]}
 >
   <section class="hero" data-screen-label="01 Hero">
-    <div class="hero-bg"></div>
+    <div class="hero-bg">
+      <img
+        class="hero-bg__layer"
+        data-hero-layer
+        src="/assets/xandria-hero.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+      <img
+        class="hero-bg__layer"
+        data-hero-layer
+        src="/assets/xandria-hero-day.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        fetchpriority="low"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
     <div class="hero-vignette"></div>
 
     <div class="hero-tag">
@@ -347,4 +373,45 @@ const ogDescription =
 
   window.addEventListener('scroll', update, { passive: true });
   update();
+
+  const HERO_CYCLE_MS = 10000;
+  const heroLayers = Array.from(
+    document.querySelectorAll<HTMLImageElement>('[data-hero-layer]')
+  );
+
+  function whenLoaded(img: HTMLImageElement): Promise<void> {
+    return new Promise((resolve) => {
+      if (img.complete && img.naturalWidth > 0) {
+        resolve();
+        return;
+      }
+      const done = (): void => {
+        resolve();
+      };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  }
+
+  if (heroLayers.length >= 2) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const first = heroLayers[0];
+    if (first) {
+      whenLoaded(first).then(() => {
+        first.classList.add('is-active');
+      });
+    }
+    if (!reduceMotion) {
+      Promise.all(heroLayers.map(whenLoaded)).then(() => {
+        let activeIndex = 0;
+        window.setInterval(() => {
+          const current = heroLayers[activeIndex];
+          activeIndex = (activeIndex + 1) % heroLayers.length;
+          const next = heroLayers[activeIndex];
+          if (current) current.classList.remove('is-active');
+          if (next) next.classList.add('is-active');
+        }, HERO_CYCLE_MS);
+      });
+    }
+  }
 </script>

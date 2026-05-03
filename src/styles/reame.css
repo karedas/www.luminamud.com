@@ -19,53 +19,43 @@
 }
 .reame-page .hero-bg {
   position: absolute;
-  inset: -2%;
+  inset: 0;
   z-index: 0;
   background-color: #05060b;
-  background-image: url('/assets/xandria-hero.webp');
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  animation: reameHeroBreath 22s ease-in-out infinite alternate;
+  overflow: hidden;
 }
 
-@keyframes reameHeroBreath {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.035);
-  }
+.reame-page .hero-bg__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  transition: opacity 4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+  pointer-events: none;
 }
 
-/*
- * Curved bottom vignette: two side ellipses anchored at the bottom corners pull the dark up
- * on the left/right edges, while the middle stays clearer and dips lower — the visible boundary
- * draws a smile/U curve at the bottom of the hero.
- */
+.reame-page .hero-bg__layer.is-active {
+  opacity: 1;
+}
+
 .reame-page .hero-vignette {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
   background:
-    radial-gradient(
-      ellipse 80% 90% at 0% 105%,
-      rgba(5, 6, 11, 1) 0%,
-      rgba(5, 6, 11, 0.85) 20%,
-      rgba(5, 6, 11, 0.45) 45%,
-      rgba(5, 6, 11, 0.12) 70%,
-      transparent 88%
+    linear-gradient(
+      180deg,
+      rgba(5, 6, 11, 0.55) 0%,
+      rgba(5, 6, 11, 0.15) 25%,
+      rgba(5, 6, 11, 0.6) 70%,
+      var(--lumina-ink) 100%
     ),
-    radial-gradient(
-      ellipse 80% 90% at 100% 105%,
-      rgba(5, 6, 11, 1) 0%,
-      rgba(5, 6, 11, 0.85) 20%,
-      rgba(5, 6, 11, 0.45) 45%,
-      rgba(5, 6, 11, 0.12) 70%,
-      transparent 88%
-    ),
-    linear-gradient(180deg, transparent 78%, rgba(5, 6, 11, 0.55) 96%, rgba(5, 6, 11, 0.92) 100%);
+    radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, rgba(5, 6, 11, 0.4) 100%);
 }
 .reame-page .hero-tag {
   position: relative;
@@ -774,12 +764,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reame-page .hero-bg,
   .reame-page .hero-title,
   .reame-page figure.inline img {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+  }
+  .reame-page .hero-bg__layer {
+    transition: none !important;
+  }
+  .reame-page .hero-bg__layer:first-child {
+    opacity: 1 !important;
   }
 }
 

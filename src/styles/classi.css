@@ -19,10 +19,11 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  transition: opacity 0.7s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .classi-page .hero-veil {
@@ -101,7 +102,6 @@
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 28px rgba(0, 0, 0, 0.5));
   line-height: 1.1;
-  transition: opacity 0.4s;
 }
 
 .classi-page .hero-deck {
@@ -113,7 +113,6 @@
   max-width: 640px;
   margin: 0;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
-  transition: opacity 0.4s;
 }
 
 /*
@@ -935,8 +934,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .classi-page .hero-bg,
-  .classi-page .hero-title,
   .classi-page .classi-intro__img,
   .classi-page .classi-culture-art-img {
     animation: none !important;

@@ -4,7 +4,7 @@ const FADE_OUT_CLASS_MS = 240;
 const FADE_OUT_CULTURE_MS = 200;
 
 interface ClassiDom {
-  heroBg: HTMLElement;
+  heroBg: HTMLImageElement;
   heroEyebrow: HTMLElement;
   heroTitle: HTMLElement;
   heroDeck: HTMLElement;
@@ -45,7 +45,7 @@ function getDom(): ClassiDom | null {
   const cultureArtImg = document.getElementById('classi-culture-art-img');
 
   if (
-    !heroBg ||
+    !(heroBg instanceof HTMLImageElement) ||
     !heroEyebrow ||
     !heroTitle ||
     !heroDeck ||
@@ -222,14 +222,10 @@ function renderHero(dom: ClassiDom, cls: ClassEntry): void {
   dom.heroEyebrow.textContent = cls.hero.eyebrow;
   dom.heroTitle.textContent = cls.hero.titolo;
   dom.heroDeck.textContent = cls.hero.deck;
-  if (cls.heroImg) {
-    dom.heroBg.style.backgroundImage = `url('${cls.heroImg}')`;
-    dom.heroBg.style.opacity = '0.85';
-  } else {
-    dom.heroBg.style.backgroundImage =
-      'radial-gradient(ellipse at 30% 50%, rgba(60,40,90,0.4), transparent 70%), linear-gradient(180deg, #1a1c2e 0%, #0a0c17 100%)';
-    dom.heroBg.style.opacity = '1';
+  if (cls.heroImg && dom.heroBg.getAttribute('src') !== cls.heroImg) {
+    dom.heroBg.src = cls.heroImg;
   }
+  dom.heroBg.style.opacity = cls.heroImg ? '0.85' : '1';
 }
 
 function renderSelectorMenu(
