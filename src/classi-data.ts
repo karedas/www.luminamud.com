@@ -54,8 +54,8 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
       titolo: 'Il Combattente',
       deck: 'Là dove gli altri esitano, lui avanza. La battaglia è il suo mestiere ma è il modo in cui la combatte ad essere la sua scelta.',
     },
-    heroImg: '/assets/classi/combattente-hero.webp',
-    introImg: '/assets/classi/combattente-intro.webp',
+    heroImg: '/assets/classi/combattente-hero.webp?v=2',
+    introImg: '/assets/classi/combattente-intro.webp?v=2',
     intro: {
       eyebrow: 'La Prima Via',
       titolo: 'Forgiati nella prova, temprati dal sangue',
@@ -72,7 +72,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'cavaliere',
         nome: 'Cavaliere',
         tag: 'Cavaliere della Prima Luce',
-        img: '/assets/classi/combattente-cavaliere.webp',
+        img: '/assets/classi/combattente-cavaliere.webp?v=2',
         titolo: 'Cavaliere',
         sub: "Lama del Trono d'Oro",
         paragrafi: [
@@ -91,7 +91,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'monaco-guerriero',
         nome: 'Monaco Guerriero',
         tag: 'Discepolo del Peso',
-        img: '/assets/classi/combattente-monaco.webp',
+        img: '/assets/classi/combattente-monaco.webp?v=2',
         titolo: 'Monaco Guerriero',
         sub: "Asceta dell'Inerzia",
         paragrafi: [
@@ -110,7 +110,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'barbaro',
         nome: 'Barbaro',
         tag: 'Guerriero della Cenere',
-        img: '/assets/classi/combattente-barbaro.webp',
+        img: '/assets/classi/combattente-barbaro.webp?v=2',
         titolo: 'Barbaro',
         sub: 'Forza della carne, Sangue Rosso',
         paragrafi: [
@@ -129,7 +129,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'ladro',
         nome: 'Ladro / Assassino',
         tag: 'Lama dei Bassifondi',
-        img: '/assets/classi/combattente-ladro.webp',
+        img: '/assets/classi/combattente-ladro.webp?v=2',
         titolo: 'Ladro / Assassino',
         sub: 'Sussurro del Marmo',
         paragrafi: [
@@ -148,7 +148,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'mercenario',
         nome: 'Mercenario',
         tag: 'Spada Libera di Xandria',
-        img: '/assets/classi/combattente-mercenario.webp',
+        img: '/assets/classi/combattente-mercenario.webp?v=2',
         titolo: 'Mercenario',
         sub: 'Mercenario del Marmo · Lama a Contratto',
         paragrafi: [
@@ -175,8 +175,8 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
       titolo: "L'Esploratore",
       deck: "Le mappe del reame finiscono prima del reame stesso. È in quel vuoto che vive l'esploratore.",
     },
-    heroImg: '/assets/classi/esploratore-hero.webp',
-    introImg: '/assets/classi/esploratore-intro.webp',
+    heroImg: '/assets/classi/esploratore-hero.webp?v=2',
+    introImg: '/assets/classi/esploratore-intro.webp?v=2',
     intro: {
       eyebrow: 'La Seconda Via',
       titolo: 'Là dove la mappa si fa bianca',
@@ -193,7 +193,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'cacciatore',
         nome: 'Cacciatore',
         tag: 'delle Marche Selvagge',
-        img: '/assets/classi/esploratore-cacciatore.webp',
+        img: '/assets/classi/esploratore-cacciatore.webp?v=2',
         titolo: 'Cacciatore',
         sub: 'Coltello del bosco',
         paragrafi: [
@@ -212,7 +212,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'cartografo',
         nome: 'Cartografo Errante',
         tag: 'delle Marche Esterne',
-        img: '/assets/classi/esploratore-cartografo.webp',
+        img: '/assets/classi/esploratore-cartografo.webp?v=2',
         titolo: 'Cartografo Errante',
         sub: 'Tracciare ciò che il regno ancora non sa di possedere',
         paragrafi: [
@@ -231,7 +231,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'tombarolo',
         nome: 'Tombarolo',
         tag: 'dei Sotterranei Dimenticati',
-        img: '/assets/classi/esploratore-tombarolo.webp',
+        img: '/assets/classi/esploratore-tombarolo.webp?v=2',
         titolo: 'Tombarolo',
         sub: 'Chi scende dove il regno non scende',
         paragrafi: [
@@ -258,8 +258,8 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
       titolo: 'Lo Studioso',
       deck: 'Il reame ha più cose dimenticate che cose ricordate. C’è chi si è messo in testa di colmare la differenza.',
     },
-    heroImg: '/assets/classi/studioso-hero.webp',
-    introImg: '/assets/classi/studioso-intro.webp',
+    heroImg: '/assets/classi/studioso-hero.webp?v=2',
+    introImg: '/assets/classi/studioso-intro.webp?v=2',
     intro: {
       eyebrow: 'La Terza Via',
       titolo: 'Il sapere è la più paziente delle armi',
@@ -276,7 +276,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'eretico',
         nome: 'Eretico',
         tag: 'delle Rovine di Morvanya',
-        img: '/assets/classi/studioso-eretico.webp',
+        img: '/assets/classi/studioso-eretico.webp?v=2',
         titolo: "L'Eretico",
         sub: 'Chi seziona le menzogne del mondo',
         paragrafi: [
@@ -295,7 +295,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'erudito',
         nome: 'Erudito',
         tag: 'delle Biblioteche Minori',
-        img: '/assets/classi/studioso-erudito.webp',
+        img: '/assets/classi/studioso-erudito.webp?v=2',
         titolo: "L'Erudito",
         sub: 'Chi sa quasi tutto, e onestamente lo dichiara',
         paragrafi: [
@@ -314,7 +314,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         id: 'alchimista',
         nome: 'Alchimista',
         tag: 'dei Laboratori Clandestini',
-        img: '/assets/classi/studioso-alchimista.webp',
+        img: '/assets/classi/studioso-alchimista.webp?v=2',
         titolo: "L'Alchimista",
         sub: 'La materia, paziente, parla a chi sa ascoltarla',
         paragrafi: [

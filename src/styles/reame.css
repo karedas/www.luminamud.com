@@ -475,7 +475,7 @@
 .reame-page .descent-img {
   position: absolute;
   inset: 0;
-  background: url('/assets/abyss-descent.webp') center top / cover no-repeat;
+  background: url('/assets/abyss-descent.webp?v=2') center top / cover no-repeat;
 }
 
 /*
@@ -728,15 +728,15 @@
   );
 }
 .reame-page .chapter--art-skyline .chapter-bg {
-  background-image: url('/assets/xandria-skyline.webp');
+  background-image: url('/assets/xandria-skyline.webp?v=2');
   background-position: center 42%;
 }
 .reame-page .chapter--art-cathedral .chapter-bg {
-  background-image: url('/assets/xandria-cathedral.webp');
+  background-image: url('/assets/xandria-cathedral.webp?v=2');
   background-position: center 50%;
 }
 .reame-page .chapter--art-stairs .chapter-bg {
-  background-image: url('/assets/xandria-stairs.webp');
+  background-image: url('/assets/xandria-stairs.webp?v=2');
   background-position: center 30%;
 }
 

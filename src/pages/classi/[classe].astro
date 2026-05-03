@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 
 const { cls } = Astro.props;
-const heroImg = cls.heroImg ?? '/assets/classi/combattente-hero.webp';
+const heroImg = cls.heroImg ?? '/assets/classi/combattente-hero.webp?v=2';
 const fullHeroUrl = `https://www.luminamud.com${heroImg}`;
 const ogTitle = `${cls.hero.titolo} · Lumina`;
 const ogDescription = cls.hero.deck;
