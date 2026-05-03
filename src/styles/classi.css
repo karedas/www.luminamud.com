@@ -182,17 +182,6 @@
     gap 0.25s ease;
 }
 
-.classi-page .classi-tabs-wrap.is-compact .classi-tab {
-  padding-top: 12px;
-  padding-bottom: 10px;
-  gap: 0;
-}
-
-.classi-page .classi-tabs-wrap.is-compact .classi-tab__glyph,
-.classi-page .classi-tabs-wrap.is-compact .classi-tab__sub {
-  display: none;
-}
-
 .classi-page .classi-tab__glyph {
   font-size: 20px;
   line-height: 1;
@@ -282,6 +271,17 @@
   text-transform: uppercase;
   font-size: 11px;
   color: var(--lumina-fg-dim);
+}
+
+.classi-page .classi-tabs-wrap.is-compact .classi-tab {
+  padding-top: 12px;
+  padding-bottom: 10px;
+  gap: 0;
+}
+
+.classi-page .classi-tabs-wrap.is-compact .classi-tab__glyph,
+.classi-page .classi-tabs-wrap.is-compact .classi-tab__sub {
+  display: none;
 }
 
 .classi-page .classi-intro {

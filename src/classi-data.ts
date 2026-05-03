@@ -74,7 +74,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         tag: 'Cavaliere della Prima Luce',
         img: '/assets/classi/combattente-cavaliere.webp',
         titolo: 'Cavaliere',
-        sub: 'Lama del Trono d\'Oro',
+        sub: "Lama del Trono d'Oro",
         paragrafi: [
           "Addestrati nei magnifici cortili di marmo bianco di Xandria, questi fieri guerrieri sono l'incarnazione marziale della fede e dell'onore. Indossano pesanti armature scintillanti e combattono con lo stile nobile e inossidabile benedetto da Xandros, il Dio della Giustizia. Profondamente convinti che Lumina sia il sacro Vascello della Grazia forgiato per elevare i giusti, affrontano il campo di battaglia per proteggere i deboli e respingere i nemici della luce.",
           'Specialisti del combattimento corazzato, maestri indiscussi delle parate con lo scudo e di letali colpi di spada, sono veri baluardi di giustizia capaci di ispirare i propri alleati. La scelta ideale per chi desidera incarnare il cavaliere eroico e puro.',
@@ -84,7 +84,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         modificatori: 'Forza · Carisma',
         skills: 'Spada lunga · Scudo · Cavalcatura',
         lingue: 'Xandrese aulico · Volgare',
-        reputazioni: 'Fedele al Trono d\'Oro · Inviso alle Ombre di Vhrant',
+        reputazioni: "Fedele al Trono d'Oro · Inviso alle Ombre di Vhrant",
         equip: "Armatura Xandariana · Scudo della Prima Luce · Spada d'ordinanza",
       },
       {
@@ -126,7 +126,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
           "Sotto l'accecante e sfarzosa perfezione di Xandria si nasconde un nido di vipere intessuto d'oro, dove un passo falso nei corridoi della politica può rivelarsi più letale della lama di un demone. Eppure, la vera oscurità riposa ancora più in basso: sotto le piazze immacolate si estende l'orrendo labirinto di ferro e roccia del cratere di Vhrant, l'abisso dimenticato dove la Chiesa seppellisce i propri orrori.",
           "È in questi bassifondi e nelle ombre dei palazzi che prosperano le Ombre: ladri, spie e sicari su commissione che sopravvivono grazie all'ingegno. Addestrati a muoversi dove la luce di Syrax non arriva, rifiutano il metallo rumoroso per affidarsi a passi felpati, veleni e lame corte. Sfuggono costantemente ai Mastini dell'Inquisizione rubando ricchezze e segreti. La classe perfetta per chi ama il gioco furtivo, l'elusione, i danni critici e il brivido di interpretare un antieroe astuto che si arricchisce alle spalle dei tiranni.",
         ],
-        tratti: ['Vita d\'ombra', 'Lingua del veleno', 'Cinico del Marmo'],
+        tratti: ["Vita d'ombra", 'Lingua del veleno', 'Cinico del Marmo'],
         equip: 'Mantello dei bassifondi · Pugnali gemelli · Grimaldelli',
       },
       {
@@ -178,7 +178,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         sub: 'Coltello del bosco',
         paragrafi: [
           "Vive ai margini dei villaggi, dove finiscono i campi coltivati e cominciano i sentieri di belva. Caccia per pelli e per carne, mette trappole prima dell'alba, conosce passaggi che le carovane ignorano e sentieri che d'inverno si chiudono. I villaggi di confine lo cercano per le sue scorte e perché conosce, meglio di chiunque, il momento esatto in cui il bosco diventa pericoloso.",
-          "Non disprezza la città ma ne diffida: il prezzo di un pasto al taverniere costa sempre più di un coniglio preso al laccio. Sa che certe bestie, sotto la luna giusta, smettono di essere bestie, e sa quando è tempo di smettere di cacciarle e tornare a casa.",
+          'Non disprezza la città ma ne diffida: il prezzo di un pasto al taverniere costa sempre più di un coniglio preso al laccio. Sa che certe bestie, sotto la luna giusta, smettono di essere bestie, e sa quando è tempo di smettere di cacciarle e tornare a casa.',
         ],
         tratti: ['Mano paziente', 'Estraneo alle città', 'Diffidente per mestiere'],
         spawn: 'Una capanna di cacciatori al margine dei villaggi di confine',
@@ -197,14 +197,14 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         sub: 'Tracciare ciò che il regno ancora non sa di possedere',
         paragrafi: [
           "Per il Cartografo Errante una terra non esiste finché non è disegnata. Porta con sé pergamene, inchiostri, sestanti improvvisati e un'ostinazione che molti chiamano ossessione. I mercanti di Xandria gli affidano commesse, e le sue mappe valgono campagne militari e fortune commerciali. Ma fra le sue carte ce ne sono sempre alcune che non mostra mai, perché tracciano luoghi che la Chiesa preferirebbe inesistenti.",
-          "È in quelle, nelle terre di nessuno, che si sente vivo: là dove la matita morde la pergamena per la prima volta su una linea che nessun occhio del reame ha ancora visto, e che forse non dovrebbe.",
+          'È in quelle, nelle terre di nessuno, che si sente vivo: là dove la matita morde la pergamena per la prima volta su una linea che nessun occhio del reame ha ancora visto, e che forse non dovrebbe.',
         ],
         tratti: ['Ossessione del bianco', 'Mano sul vergine', 'Misura ostinata'],
         spawn: 'Bottega del Maestro Cartografo, Quartiere delle Pergamene · Xandria',
         modificatori: 'Intelligenza · Saggezza',
         skills: 'Cartografia · Astronomia · Diplomazia',
         lingue: 'Volgare · Xandrese aulico',
-        reputazioni: 'Cercato dai mercanti di Xandria · Sospettato dai Mastini dell\'Inquisizione',
+        reputazioni: "Cercato dai mercanti di Xandria · Sospettato dai Mastini dell'Inquisizione",
         equip: "Tavoletta da campo · Sestante d'ottone · Diario rilegato in cuoio",
       },
       {
@@ -216,7 +216,7 @@ export const LUMINA_CLASSI: readonly ClassEntry[] = [
         sub: 'Chi scende dove il regno non scende',
         paragrafi: [
           "Sotto il reame ne giace un altro, più antico: cripte, mausolei, gallerie scavate per ragioni che nessuno ricorda, e altre più recenti, scavate per ragioni che la Chiesa nega di ricordare. Il tombarolo è chi scende. Non è ladro; distingue, con cura quasi religiosa, ciò che è dei morti e ciò che è soltanto dimenticato. Conosce il peso dell'aria nelle gallerie chiuse, il respiro corto delle camere sigillate, il rumore della pietra che tradisce un passaggio falso.",
-          "Porta una torcia di sego che si accende a fatica. Là sotto, fra le rovine di Morvanya, sotto i vicoli di Vhrant, nei pozzi che dovrebbero essere stati murati, ad accendersi troppo in fretta ci si trova accanto qualcosa che non si voleva svegliare.",
+          'Porta una torcia di sego che si accende a fatica. Là sotto, fra le rovine di Morvanya, sotto i vicoli di Vhrant, nei pozzi che dovrebbero essere stati murati, ad accendersi troppo in fretta ci si trova accanto qualcosa che non si voleva svegliare.',
         ],
         tratti: ['Soglia dei sotterranei', 'Rispetto dei morti', 'Sangue freddo'],
         spawn: 'Un cunicolo nascosto sotto i vicoli di Vhrant',

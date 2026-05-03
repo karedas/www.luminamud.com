@@ -5,18 +5,23 @@ const title =
   'Lumina · MUD italiano di ruolo · Forgia la tua leggenda nel reame sospeso';
 const description =
   'Lumina è il MUD italiano di ruolo testuale: un mondo fantasy che respira, dove la parola forgia la realtà. Varca la soglia del reame sospeso e scrivi la tua leggenda.';
+const ogTitle = 'Lumina · MUD italiano di ruolo testuale';
 const ogDescription =
-  "Niente poligoni, solo parole. Lumina è il MUD italiano di ruolo testuale: forgia la tua leggenda nel reame sospeso.";
+  'Niente poligoni, solo parole. Lumina è il MUD italiano di ruolo testuale: forgia la tua leggenda nel reame sospeso.';
 ---
 
 <BaseLayout
   current="home"
   title={title}
   description={description}
+  ogTitle={ogTitle}
   ogDescription={ogDescription}
+  twitterTitle={ogTitle}
   twitterDescription={ogDescription}
   ogImage="https://www.luminamud.com/assets/art-altar-crystal-02.webp"
-  ogImageAlt="Lumina MUD — un cristallo di luce sull'altare del regno"
+  ogImageWidth={2528}
+  ogImageHeight={1684}
+  ogImageAlt="Lumina MUD, un cristallo di luce sull'altare del regno"
   ogUrl="https://www.luminamud.com/"
 >
   <section class="hero">
