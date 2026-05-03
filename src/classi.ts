@@ -337,24 +337,30 @@ function classById(id: string): ClassEntry | undefined {
   return LUMINA_CLASSI.find((c) => c.id === id);
 }
 
-function readClassFromHash(): ClassEntry | null {
-  const raw = window.location.hash.replace(/^#/, '').trim().toLowerCase();
-  if (!raw) return null;
-  const cls = classById(raw);
-  if (!cls || cls.disabled) return null;
-  return cls;
+function readClassFromUrl(): ClassEntry | null {
+  const pathMatch = window.location.pathname.match(/^\/classi\/([^/.]+)(?:\.html)?\/?$/i);
+  if (pathMatch?.[1]) {
+    const cls = classById(pathMatch[1].toLowerCase());
+    if (cls && !cls.disabled) return cls;
+  }
+  const hash = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+  if (hash) {
+    const cls = classById(hash);
+    if (cls && !cls.disabled) return cls;
+  }
+  return null;
 }
 
-function syncHash(classId: string): void {
-  const next = `#${classId}`;
-  if (window.location.hash === next) return;
-  history.replaceState(null, '', `${window.location.pathname}${window.location.search}${next}`);
+function syncUrl(classId: string): void {
+  const next = `/classi/${classId}.html`;
+  if (window.location.pathname === next && !window.location.hash) return;
+  history.replaceState(null, '', next);
 }
 
 function bootstrap(dom: ClassiDom, classes: readonly ClassEntry[]): void {
   const fallback = classes.find((c) => !c.disabled);
   if (!fallback) return;
-  const initial = readClassFromHash() ?? fallback;
+  const initial = readClassFromUrl() ?? fallback;
   const firstCulture = initial.culture[0];
   if (!firstCulture) return;
 
@@ -413,7 +419,7 @@ function bootstrap(dom: ClassiDom, classes: readonly ClassEntry[]): void {
     if (!cls || cls.disabled) return;
     activeClassId = id;
     setActiveTab(dom, id);
-    syncHash(id);
+    syncUrl(id);
     withFade([dom.intro, dom.cultureText, dom.cultureArt], FADE_OUT_CLASS_MS, () => {
       applyClass(cls);
     });
@@ -422,14 +428,14 @@ function bootstrap(dom: ClassiDom, classes: readonly ClassEntry[]): void {
   buildTabs(dom, selectClass);
   setActiveTab(dom, activeClassId);
   applyClass(initial);
-  syncHash(activeClassId);
+  syncUrl(activeClassId);
   wireTabsArrows(dom);
   wireCompactTabs(dom);
 
-  window.addEventListener('hashchange', () => {
-    const target = readClassFromHash();
+  window.addEventListener('popstate', () => {
+    const target = readClassFromUrl();
     if (!target) {
-      syncHash(activeClassId);
+      syncUrl(activeClassId);
       return;
     }
     selectClass(target.id);
