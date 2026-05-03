@@ -131,6 +131,34 @@ function updateTabsArrowState(dom: ClassiDom): void {
   dom.tabsNext.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
 }
 
+function wireCompactTabs(dom: ClassiDom): void {
+  const wrap = dom.tabs.parentElement;
+  if (!wrap) return;
+
+  const updateOffset = (): void => {
+    const h = wrap.getBoundingClientRect().height;
+    document.documentElement.style.setProperty(
+      '--classi-tabs-bottom',
+      `${Math.round(80 + h + 12)}px`
+    );
+  };
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry) return;
+      wrap.classList.toggle('is-compact', entry.intersectionRatio < 1);
+      window.requestAnimationFrame(updateOffset);
+    },
+    { threshold: [1], rootMargin: '-81px 0px 0px 0px' }
+  );
+  observer.observe(wrap);
+
+  const ro = new ResizeObserver(updateOffset);
+  ro.observe(wrap);
+
+  updateOffset();
+}
+
 function wireTabsArrows(dom: ClassiDom): void {
   const step = (direction: 1 | -1): void => {
     const tabEl = dom.tabs.querySelector<HTMLElement>('.classi-tab');
@@ -236,9 +264,24 @@ function highlightSelectedOption(dom: ClassiDom, cultureId: string): void {
 
 function renderCulture(dom: ClassiDom, cls: ClassEntry, cu: CultureEntry): void {
   const paragraphs = cu.paragrafi.map((p) => `<p>${p}</p>`).join('');
-  const traits = cu.tratti
-    .map((t) => `<span class="classi-trait">${escapeHtml(t)}</span>`)
-    .join('');
+
+  const risveglioRow = (label: string, value: string | undefined): string =>
+    value
+      ? `<div class="classi-risveglio__row"><span class="classi-risveglio__key">${escapeHtml(label)}</span><span class="classi-risveglio__val">${escapeHtml(value)}</span></div>`
+      : '';
+
+  const disciplinaBlock = cu.disciplinaIniziale
+    ? `
+      <div class="classi-risveglio__discipline">
+        <div class="classi-risveglio__discipline-label">Disciplina iniziale</div>
+        <div class="classi-risveglio__discipline-name">${escapeHtml(cu.disciplinaIniziale.nome)}</div>
+        <div class="classi-risveglio__discipline-desc">${escapeHtml(cu.disciplinaIniziale.descrizione)}</div>
+      </div>`
+    : `
+      <div class="classi-risveglio__discipline classi-risveglio__discipline--pending">
+        <div class="classi-risveglio__discipline-label">Disciplina iniziale</div>
+        <div class="classi-risveglio__discipline-pending">In definizione · sarà rivelata prima della Prima Luce</div>
+      </div>`;
 
   dom.cultureText.innerHTML = `
     <div class="classi-culture__head">
@@ -249,10 +292,17 @@ function renderCulture(dom: ClassiDom, cls: ClassEntry, cu: CultureEntry): void 
     <div class="classi-culture__body">
       <hr class="rune" />
       ${paragraphs}
-      <div class="classi-traits">${traits}</div>
-      <div class="classi-equip">
-        <div class="classi-equip__label">Equipaggiamento d'origine</div>
-        <div class="classi-equip__text">${escapeHtml(cu.equip)}</div>
+      <div class="classi-risveglio">
+        <div class="classi-risveglio__label">Al risveglio</div>
+        <div class="classi-risveglio__grid">
+          ${risveglioRow('Punto di partenza', cu.spawn)}
+          ${risveglioRow('Modificatori', cu.modificatori)}
+          ${risveglioRow('Skill', cu.skills)}
+          ${risveglioRow('Lingue', cu.lingue)}
+          ${risveglioRow('Reputazioni', cu.reputazioni)}
+          ${risveglioRow('Equipaggiamento', cu.equip)}
+        </div>
+        ${disciplinaBlock}
       </div>
     </div>
   `;
@@ -374,6 +424,7 @@ function bootstrap(dom: ClassiDom, classes: readonly ClassEntry[]): void {
   applyClass(initial);
   syncHash(activeClassId);
   wireTabsArrows(dom);
+  wireCompactTabs(dom);
 
   window.addEventListener('hashchange', () => {
     const target = readClassFromHash();

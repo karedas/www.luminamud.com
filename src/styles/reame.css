@@ -29,13 +29,6 @@
   animation: reameHeroBreath 22s ease-in-out infinite alternate;
 }
 
-/* Atmospheric layers shared with home — explicit z-stack so they sit above the hero image but below the vignette and the title block. */
-.reame-page .hero .nebula {
-  z-index: 1;
-}
-.reame-page .hero .stars {
-  z-index: 2;
-}
 @keyframes reameHeroBreath {
   from {
     transform: scale(1);
