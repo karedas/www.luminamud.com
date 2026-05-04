@@ -8,7 +8,7 @@ Tutte le immagini di questa cartella sono referenziate da `src/classi-data.ts` e
 {classe}-{ruolo-o-cultura}.webp
 ```
 
-- `{classe}` = `combattente` | `esploratore` | `studioso` | `lavoratore`
+- `{classe}` = `combattente` | `esploratore` | `studioso` | `artigiano`
 - Per gli sfondi/intro della classe, `{ruolo}` = `hero` | `intro`
 - Per le culture, `{ruolo-o-cultura}` = id della cultura (es. `cavaliere`, `cacciatore`, `tombarolo`...)
 

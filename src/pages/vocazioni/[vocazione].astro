@@ -3,7 +3,7 @@ import { LUMINA_CLASSI } from '../../classi-data';
 
 export function getStaticPaths() {
   return LUMINA_CLASSI.filter((c) => !c.disabled).map((c) => ({
-    params: { classe: c.id },
+    params: { vocazione: c.id },
     props: { cls: c },
   }));
 }
@@ -13,8 +13,8 @@ const heroImg = cls.heroImg ?? '/assets/classi/combattente-hero.webp?v=2';
 const fullHeroUrl = `https://www.luminamud.com${heroImg}`;
 const ogTitle = `${cls.hero.titolo} · Lumina`;
 const ogDescription = cls.hero.deck;
-const targetUrl = `/classi.html#${cls.id}`;
-const canonicalUrl = `https://www.luminamud.com/classi/${cls.id}.html`;
+const targetUrl = `/vocazioni.html#${cls.id}`;
+const canonicalUrl = `https://www.luminamud.com/vocazioni/${cls.id}.html`;
 ---
 <!doctype html>
 <html lang="it">

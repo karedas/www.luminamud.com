@@ -1,5 +1,5 @@
 ---
-export type CurrentPage = 'home' | 'reame' | 'classi';
+export type CurrentPage = 'home' | 'reame' | 'vocazioni';
 
 interface Props {
   current: CurrentPage;
@@ -17,7 +17,7 @@ interface NavEntry {
 const ENTRIES: NavEntry[] = [
   { kind: 'home', label: 'Inizio', page: 'home' },
   { kind: 'link', href: '/reame.html', label: 'ambientazione', page: 'reame' },
-  { kind: 'link', href: '/classi.html', label: 'classi', page: 'classi' },
+  { kind: 'link', href: '/vocazioni.html', label: 'vocazioni', page: 'vocazioni' },
   { kind: 'disabled', label: 'Come giocare' },
   { kind: 'disabled', label: 'Forum' },
 ];

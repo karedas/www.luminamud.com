@@ -29,6 +29,8 @@ function getDom(): ClassiDom | null {
   const heroLayerNodes = heroBg
     ? Array.from(heroBg.querySelectorAll<HTMLImageElement>('[data-hero-layer]'))
     : [];
+  const heroLayer0 = heroLayerNodes[0];
+  const heroLayer1 = heroLayerNodes[1];
   const heroEyebrow = document.getElementById('heroEyebrow');
   const heroTitle = document.getElementById('heroTitle');
   const heroDeck = document.getElementById('heroDeck');
@@ -50,7 +52,8 @@ function getDom(): ClassiDom | null {
 
   if (
     !heroBg ||
-    heroLayerNodes.length < 2 ||
+    !heroLayer0 ||
+    !heroLayer1 ||
     !heroEyebrow ||
     !heroTitle ||
     !heroDeck ||
@@ -71,7 +74,7 @@ function getDom(): ClassiDom | null {
 
   return {
     heroBg,
-    heroLayers: [heroLayerNodes[0]!, heroLayerNodes[1]!],
+    heroLayers: [heroLayer0, heroLayer1],
     heroEyebrow,
     heroTitle,
     heroDeck,
@@ -244,7 +247,10 @@ function renderHero(dom: ClassiDom, cls: ClassEntry): void {
 
   const current = activeLayerIndex(dom);
   const activeLayer = dom.heroLayers[current];
-  if (activeLayer.getAttribute('src') === cls.heroImg && activeLayer.classList.contains('is-active')) {
+  if (
+    activeLayer.getAttribute('src') === cls.heroImg &&
+    activeLayer.classList.contains('is-active')
+  ) {
     return;
   }
 
@@ -255,7 +261,11 @@ function renderHero(dom: ClassiDom, cls: ClassEntry): void {
     setActiveLayer(dom, nextIndex);
   };
 
-  if (nextLayer.getAttribute('src') === cls.heroImg && nextLayer.complete && nextLayer.naturalWidth > 0) {
+  if (
+    nextLayer.getAttribute('src') === cls.heroImg &&
+    nextLayer.complete &&
+    nextLayer.naturalWidth > 0
+  ) {
     swap();
     return;
   }
@@ -371,7 +381,7 @@ function classById(id: string): ClassEntry | undefined {
 }
 
 function readClassFromUrl(): ClassEntry | null {
-  const pathMatch = window.location.pathname.match(/^\/classi\/([^/.]+)(?:\.html)?\/?$/i);
+  const pathMatch = window.location.pathname.match(/^\/vocazioni\/([^/.]+)(?:\.html)?\/?$/i);
   if (pathMatch?.[1]) {
     const cls = classById(pathMatch[1].toLowerCase());
     if (cls && !cls.disabled) return cls;
@@ -385,7 +395,7 @@ function readClassFromUrl(): ClassEntry | null {
 }
 
 function syncUrl(classId: string): void {
-  const next = `/classi/${classId}.html`;
+  const next = `/vocazioni/${classId}.html`;
   if (window.location.pathname === next && !window.location.hash) return;
   history.replaceState(null, '', next);
 }
@@ -502,7 +512,8 @@ function init(): void {
   const onFirstFadeEnd = (event: TransitionEvent): void => {
     if (event.propertyName !== 'opacity') return;
     const target = event.target as HTMLElement | null;
-    if (!target || !target.classList.contains('hero-bg__layer')) return;
+    if (!target) return;
+    if (!target.classList.contains('hero-bg__layer')) return;
     if (!target.classList.contains('is-active')) return;
     dom.heroBg.classList.remove('is-entering');
     dom.heroBg.removeEventListener('transitionend', onFirstFadeEnd);
