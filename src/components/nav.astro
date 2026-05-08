@@ -12,6 +12,7 @@ interface NavEntry {
   href?: string;
   label: string;
   page?: CurrentPage;
+  external?: boolean;
 }
 
 const ENTRIES: NavEntry[] = [
@@ -19,7 +20,7 @@ const ENTRIES: NavEntry[] = [
   { kind: 'link', href: '/reame.html', label: 'ambientazione', page: 'reame' },
   { kind: 'link', href: '/vocazioni.html', label: 'vocazioni', page: 'vocazioni' },
   { kind: 'disabled', label: 'Come giocare' },
-  { kind: 'disabled', label: 'Forum' },
+  { kind: 'link', href: 'https://forum.luminamud.com', label: 'Forum', external: true },
 ];
 ---
 
@@ -49,6 +50,7 @@ const ENTRIES: NavEntry[] = [
           <a
             href={entry.href}
             {...(current === entry.page ? { 'aria-current': 'page' } : {})}
+            {...(entry.external ? { target: '_blank', rel: 'noopener' } : {})}
           >
             {entry.label}
           </a>
