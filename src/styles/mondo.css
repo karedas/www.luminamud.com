@@ -1,0 +1,426 @@
+/*
+ * Page-specific styles for mondo.html (Lumina · Il Continente, hub of paths).
+ * Sits on top of tokens.css + base.css + site.css. Adds the compact hero,
+ * the introduction band, the 5-card hub of portals (Lance + 4 placeholders),
+ * and the closing pull-quote.
+ */
+
+/* ===== HERO ===== */
+.mondo-page .mondo-hero {
+  position: relative;
+  min-height: clamp(440px, 64vh, 660px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(120px, 18vh, 200px) clamp(24px, 6vw, 80px) clamp(80px, 12vh, 140px);
+  overflow: hidden;
+}
+
+.mondo-page .mondo-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/assets/art-panorama.webp?v=2') center 42% / cover no-repeat;
+  filter: brightness(0.78) saturate(0.95) contrast(1.03);
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.mondo-page .mondo-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 6, 11, 0.32) 0%,
+    rgba(5, 6, 11, 0.18) 30%,
+    rgba(5, 6, 11, 0.28) 55%,
+    rgba(5, 6, 11, 0.52) 75%,
+    rgba(5, 6, 11, 0.74) 90%,
+    rgba(5, 6, 11, 0.86) 100%
+  );
+}
+
+.mondo-page .mondo-hero-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 45%,
+    transparent 0%,
+    rgba(5, 6, 11, 0.45) 92%
+  );
+}
+
+.mondo-page .mondo-hero-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 260px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(5, 6, 11, 0.4) 40%,
+    rgba(5, 6, 11, 0.85) 75%,
+    var(--lumina-ink) 100%
+  );
+}
+
+.mondo-page .mondo-hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 820px;
+}
+
+.mondo-page .mondo-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold);
+  margin-bottom: 22px;
+}
+
+.mondo-page .mondo-hero-eyebrow::before,
+.mondo-page .mondo-hero-eyebrow::after {
+  content: '';
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+}
+
+.mondo-page .mondo-hero-eyebrow::after {
+  background: linear-gradient(270deg, transparent, var(--lumina-gold-dim));
+}
+
+.mondo-page .mondo-hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 6vw, 76px);
+  letter-spacing: 0.16em;
+  line-height: 1;
+  margin: 0 0 22px;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(212, 168, 75, 0.18));
+}
+
+.mondo-page .mondo-hero-deck {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.7;
+  color: var(--lumina-fg-muted);
+  max-width: 640px;
+  margin: 0 auto 28px;
+  text-wrap: balance;
+}
+
+.mondo-page .mondo-hero-rule {
+  width: 96px;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--lumina-gold-dim), transparent);
+}
+
+/* ===== INTRODUZIONE ===== */
+.mondo-page .mondo-intro {
+  position: relative;
+  padding: clamp(72px, 9vh, 120px) clamp(24px, 6vw, 80px);
+}
+
+.mondo-page .mondo-intro-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.mondo-page .mondo-intro p {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-prose);
+  line-height: 1.85;
+  color: var(--lumina-fg);
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+}
+
+.mondo-page .mondo-intro p:last-child {
+  margin-bottom: 0;
+  color: var(--lumina-fg-muted);
+  font-style: italic;
+}
+
+.mondo-page .mondo-intro p em {
+  color: var(--lumina-fg-gold);
+  font-style: italic;
+}
+
+/* ===== HUB DEI SENTIERI ===== */
+.mondo-page .mondo-hub {
+  position: relative;
+  padding: clamp(72px, 10vh, 130px) clamp(24px, 6vw, 80px);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 168, 75, 0.06), transparent 70%),
+    var(--lumina-ink);
+}
+
+.mondo-page .mondo-hub-head {
+  max-width: 720px;
+  margin: 0 auto clamp(48px, 6vh, 72px);
+  text-align: center;
+}
+
+.mondo-page .mondo-hub-eyebrow {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 18px;
+}
+
+.mondo-page .mondo-hub-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 42px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 22px;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+}
+
+.mondo-page .mondo-hub-deck {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--font-size-prose);
+  line-height: 1.75;
+  color: var(--lumina-fg-muted);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.mondo-page .mondo-hub-cards {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 2.4vw, 32px);
+  justify-content: center;
+}
+
+/* ===== CARD HUB ===== */
+.mondo-page .mondo-card {
+  flex: 1 1 calc(33.333% - 32px);
+  min-width: 280px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.92) 0%, rgba(8, 7, 6, 0.96) 100%);
+  border: 1px solid var(--lumina-border);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 26px 52px -26px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mondo-page a.mondo-card:hover {
+  border-color: var(--lumina-gold-dim);
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 32px 60px -22px rgba(0, 0, 0, 0.9),
+    0 0 48px -16px rgba(212, 168, 75, 0.22);
+}
+
+.mondo-page .mondo-card--soon {
+  opacity: 0.78;
+  cursor: default;
+}
+
+.mondo-page .mondo-card-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--lumina-border);
+  filter: brightness(0.9) saturate(0.95) contrast(1.02);
+  transition: filter 0.3s ease;
+}
+
+.mondo-page a.mondo-card:hover .mondo-card-art {
+  filter: brightness(1) saturate(1) contrast(1.02);
+}
+
+.mondo-page .mondo-card-body {
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.mondo-page .mondo-card-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 10px;
+}
+
+.mondo-page .mondo-card-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 1.8vw, 24px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mondo-page .mondo-card-desc {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--lumina-fg-muted);
+  margin: 0 0 22px;
+  flex: 1;
+  text-wrap: pretty;
+}
+
+.mondo-page .mondo-card-cta {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mondo-page a.mondo-card .mondo-card-cta {
+  color: var(--lumina-fg-gold);
+}
+
+.mondo-page .mondo-card-arrow {
+  font-family: var(--font-body);
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.mondo-page a.mondo-card:hover .mondo-card-arrow {
+  transform: translateX(4px);
+}
+
+/* ===== CHIUSA ===== */
+.mondo-page .mondo-closing {
+  position: relative;
+  padding: clamp(100px, 14vh, 180px) clamp(24px, 6vw, 80px);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(212, 168, 75, 0.05), transparent 70%),
+    var(--lumina-ink);
+}
+
+.mondo-page .mondo-closing-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.mondo-page .mondo-closing-ornament {
+  font-size: 18px;
+  color: var(--lumina-gold);
+  text-shadow: 0 0 20px rgba(212, 168, 75, 0.45);
+  margin-bottom: 28px;
+  line-height: 1;
+}
+
+.mondo-page .mondo-closing-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.65;
+  color: var(--lumina-fg);
+  margin: 0 0 22px;
+  padding: 0;
+  text-wrap: balance;
+}
+
+.mondo-page .mondo-closing-quote::before {
+  content: '“';
+  font-family: var(--font-display);
+  color: var(--lumina-gold-dim);
+  margin-right: 4px;
+}
+
+.mondo-page .mondo-closing-quote::after {
+  content: '”';
+  font-family: var(--font-display);
+  color: var(--lumina-gold-dim);
+  margin-left: 4px;
+}
+
+.mondo-page .mondo-closing-attr {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1080px) {
+  .mondo-page .mondo-card {
+    flex: 1 1 calc(50% - 16px);
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 720px) {
+  .mondo-page .mondo-hero {
+    min-height: 380px;
+    padding-top: clamp(96px, 16vh, 140px);
+  }
+  .mondo-page .mondo-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .mondo-page .mondo-card-body {
+    padding: 22px 22px 20px;
+  }
+  .mondo-page .mondo-hub-title {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mondo-page .mondo-card,
+  .mondo-page .mondo-card-art,
+  .mondo-page .mondo-card-arrow {
+    transition: none;
+  }
+}

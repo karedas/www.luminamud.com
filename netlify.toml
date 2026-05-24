@@ -6,6 +6,30 @@
   NODE_VERSION = "22"
   PNPM_VERSION = "10"
 
+[[redirects]]
+  from = "/reame.html"
+  to = "/mondo.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reame"
+  to = "/mondo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vocazioni.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vocazioni/*"
+  to = "/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/_astro/*"
   [headers.values]

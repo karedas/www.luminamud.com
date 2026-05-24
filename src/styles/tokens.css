@@ -2,12 +2,12 @@
 
 :root {
   --lumina-ink: #05060b;
-  --lumina-bg: #0a0c17;
-  --lumina-panel: #111427;
-  --lumina-panel-2: #171a30;
-  --lumina-field: #0c0e1a;
-  --lumina-border: #1f2340;
-  --lumina-border-soft: #151831;
+  --lumina-bg: #09080a;
+  --lumina-panel: #100f0d;
+  --lumina-panel-2: #151310;
+  --lumina-field: #0b0a08;
+  --lumina-border: #221e18;
+  --lumina-border-soft: #171410;
 
   --lumina-gold: #d4a84b;
   --lumina-gold-hi: #f5d27a;

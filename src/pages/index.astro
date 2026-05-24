@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../layouts/base-layout.astro';
 
-const title =
-  'Lumina · MUD italiano di ruolo · Forgia la tua leggenda nel reame sospeso';
+const title = 'Lumina · Un mondo sospeso tra la luce e ciò che la luce nasconde';
 const description =
-  'Lumina è il MUD italiano di ruolo testuale: un mondo fantasy che respira, dove la parola forgia la realtà. Varca la soglia del reame sospeso e scrivi la tua leggenda.';
-const ogTitle = 'Lumina · MUD italiano di ruolo testuale';
+  'Lumina: un continente retto da sette lance, una capitale di marmo bianco, una religione che risponde a ogni domanda con una pazienza che non ammette repliche. Entra e scopri il mondo.';
+const ogTitle = 'Lumina · Il continente sospeso';
 const ogDescription =
-  'Niente poligoni, solo parole. Lumina è il MUD italiano di ruolo testuale: forgia la tua leggenda nel reame sospeso.';
+  'Sette lance reggono il mondo. Sette eterni lo vegliano. La Chiesa insegna che è un miracolo. Forse lo è.';
 ---
 
 <BaseLayout
@@ -18,191 +17,166 @@ const ogDescription =
   ogDescription={ogDescription}
   twitterTitle={ogTitle}
   twitterDescription={ogDescription}
-  ogImage="https://www.luminamud.com/assets/art-altar-crystal-02.webp?v=2"
+  ogImage="https://www.luminamud.com/assets/hero-home.webp"
   ogImageWidth={2528}
-  ogImageHeight={1684}
-  ogImageAlt="Lumina MUD, un cristallo di luce sull'altare del regno"
+  ogImageHeight={1411}
+  ogImageAlt="Il continente sospeso di Lumina, retto dalle Sette Lance"
   ogUrl="https://www.luminamud.com/"
   preloadImages={[
-    { href: '/assets/art-altar-crystal-02.webp?v=2', fetchpriority: 'high' },
+    { href: '/assets/hero-home.webp', fetchpriority: 'high' },
   ]}
 >
   <section class="hero">
-    <div class="hero-painting" data-bg="/assets/art-altar-crystal-02.webp?v=2"></div>
+    <div class="hero-painting" data-bg="/assets/hero-home.webp"></div>
     <div class="stars"></div>
-    <div class="embers" id="embers"></div>
 
     <div class="hero-content">
-      <img
-        src="/assets/logo-gold.svg?v=2"
-        class="hero-crystal"
-        alt=""
-        width="72"
-        height="72"
-        fetchpriority="high"
-        decoding="async"
-      />
+      <div class="logo-wrap">
+        <img
+          src="/assets/logo-gold.svg?v=2"
+          class="hero-crystal"
+          alt=""
+          width="72"
+          height="72"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <span class="logo-motes" aria-hidden="true">
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+          <span class="logo-mote"></span>
+        </span>
+      </div>
       <h1 class="hero-wordmark">LUMINA</h1>
-      <div class="hero-tagline">Il reame sospeso</div>
+      <div class="hero-tagline">Il continente sospeso</div>
 
       <div class="rune-divider">◆</div>
 
       <p class="hero-desc">
-        Un gioco di ruolo testuale in un mondo fantasy vivo e dettagliato. Forgia la tua storia in
-        terre che respirano, tra chi scrive cronache attorno al fuoco e chi custodisce segreti
-        dimenticati dal tempo.
+        Sette lance reggono il mondo. Sette eterni lo vegliano.
+        La Chiesa insegna che è un miracolo. Il popolo ringrazia.
+        Nessuno chiede perché tre di esse vengano chiamate malvage.
       </p>
 
       <div class="hero-ctas">
-        <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
-        <a href="#il-mondo" class="btn-secondary">Scopri il Mondo</a>
+        <a href="#" data-gate class="btn-primary">Entra nel regno</a>
+        <a href="/mondo.html" class="btn-secondary">Scopri il mondo</a>
       </div>
     </div>
 
-    <div class="scroll-hint">Varca la soglia, il regno ti attende</div>
+    <div class="scroll-hint">Le porte del tempio si stanno aprendo</div>
+    <div class="hero-bottom-fade"></div>
   </section>
 
-  <section class="section" id="il-mondo">
-    <div class="about">
-      <div class="about-image">
-        <img
-          class="fade-in"
-          src="/assets/art-torchbearer.webp?v=2"
-          alt="Un viandante con torcia esplora antiche rovine sotterranee"
-          width="800"
-          height="1000"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div class="about-text">
-        <div class="eyebrow-block">Il Mondo</div>
-        <h2 class="section-title">
-          Terre che si scrivono con le tue gesta
-        </h2>
-        <p>
-          Lumina è un <em>MUD</em>. Un mondo fatto di parole. Nessun poligono, nessuna animazione:
-          soltanto la descrizione di ciò che ti circonda, la voce di chi ti sta accanto, e la tua
-          scelta di cosa dire, fare, diventare.
-        </p>
-        <p>
-          Dove gli altri giochi mostrano, Lumina racconta. Dove gli altri cronometrano, Lumina
-          attende. Il regno è grande quanto la tua immaginazione è disposta a seguirlo. Ogni
-          <em>squarcio del reame sospeso</em> che strapperai al silenzio diventerà parte della sua
-          storia.
-        </p>
-        <a href="/reame.html" class="lore-link">
-          <span class="lore-dot" aria-hidden="true">◆</span>
-          <span>Il Reame Sospeso · guida all'ambientazione</span>
-          <span class="lore-arrow" aria-hidden="true">→</span>
-        </a>
+  {/* ── PORTALI NARRATIVI ── */}
+  <section class="section portali-section" id="portali">
+    <div class="portali-intro">
+      <p class="portali-lead">
+        Lumina è un mondo fatto di parole. Non ci sono mappe da seguire, né destini prestabiliti.
+        C'è solo ciò che scegli di capire, e ciò che preferisci non sapere.
+      </p>
+    </div>
+
+    <div class="portali">
+      <a href="/mondo.html" class="portale">
+        <div class="portale-glyph">✦</div>
+        <div class="portale-body">
+          <div class="portale-eyebrow">Il Continente</div>
+          <h2 class="portale-title">Il Mondo</h2>
+          <p class="portale-desc">
+            Un disco di roccia e carne sospeso nel vuoto, tenuto insieme da una forza
+            che la Chiesa chiama Grazia. Le terre che lo abitano non perdonano.
+          </p>
+        </div>
+        <div class="portale-arrow">→</div>
+      </a>
+
+      <a href="/le-lance.html" class="portale">
+        <div class="portale-glyph">◆</div>
+        <div class="portale-body">
+          <div class="portale-eyebrow">I Pilastri del Mondo</div>
+          <h2 class="portale-title">Le Sette Lance</h2>
+          <p class="portale-desc">
+            Quattro sono venerate. Tre sono maledette. Il Dogma insegna quale sia
+            quale, con una certezza che non invita repliche.
+          </p>
+        </div>
+        <div class="portale-arrow">→</div>
+      </a>
+
+      <div class="portale portale--disabled">
+        <div class="portale-glyph">❦</div>
+        <div class="portale-body">
+          <div class="portale-eyebrow">La Capitale</div>
+          <h2 class="portale-title">Xandria</h2>
+          <p class="portale-desc">
+            Marmo bianco, oro, canto perpetuo di Syrax. La Regina si mostra raramente
+            in pubblico. Si dice per devozione.
+          </p>
+        </div>
+        <div class="portale-arrow portale-arrow--soon">Prossimamente</div>
       </div>
     </div>
   </section>
 
-  <section class="pillars-section" id="pilastri">
+  {/* ── IL RISVEGLIO ── */}
+  <section class="pillars-section risveglio-section" id="risveglio">
     <div class="pillars-wrap">
       <div class="pillars-head">
-        <div class="eyebrow-block">Ciò che ci distingue</div>
-        <h2 class="section-title">Tre pilastri, un regno</h2>
+        <div class="eyebrow-block">Il Tuo Ingresso</div>
+        <h2 class="section-title">Aprirai gli occhi senza memoria</h2>
         <p>
-          Quello che troverai a Lumina, e che altrove non si dà più.
+          Non è una maledizione. I Custodi della Prima Luce te lo spiegheranno,
+          con una pazienza che non lascia spazio a domande.
+          La tua storia inizia dal Giuramento del Residuo.
+          Quello che troverai dopo dipende da quanto sei disposto a cercare.
         </p>
       </div>
       <div class="pillars">
         <div class="pillar">
           <div class="pillar-num">I</div>
-          <div class="pillar-glyph">❦</div>
-          <h3>Interpretazione</h3>
+          <div class="pillar-glyph">◆</div>
+          <h3>Pronuncia il Giuramento</h3>
           <p>
-            Il roleplay è il cuore di Lumina. Il tuo personaggio ha una cultura, una vocazione, un
-            corpo e una voce. Ogni riga che scrivi ne forgia la leggenda.
+            Ogni pellegrino si risveglia nei Templi della Prima Luce, senza nome
+            né passato. La Chiesa chiama questo dono. Il Giuramento sancisce il tuo
+            ingresso nel mondo.
           </p>
         </div>
         <div class="pillar">
           <div class="pillar-num">II</div>
           <div class="pillar-glyph">✦</div>
-          <h3>Mondo Vivo</h3>
+          <h3>Scegli il tuo peso</h3>
           <p>
-            Fiumi, strade, mura, ponti: le terre di Lumina sono tessute con mappe reali. Ciò che
-            fai modifica il tessuto del regno, e resta.
+            C'è chi arriva con le mani callose di chi ha sempre lavorato. Chi con
+            la memoria di una lama. Chi con gli occhi di chi cerca risposte a domande
+            che non avrebbe dovuto porre. Il corpo ricorda, anche quando la mente no.
           </p>
         </div>
         <div class="pillar">
           <div class="pillar-num">III</div>
-          <div class="pillar-glyph">◆</div>
-          <h3>Comunità</h3>
+          <div class="pillar-glyph">❦</div>
+          <h3>Varca la soglia</h3>
           <p>
-            Un gioco testuale vive di chi lo scrive con te. A Lumina trovi viandanti, compagni
-            d'arme e custodi di storie. Non avatar, ma persone.
+            Le porte di bronzo si aprono. La luce di Syrax inonda tutto.
+            Xandria ti aspetta: splendida, fragorosa, sorvegliata.
+            Da qui, il mondo è tuo da leggere.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="classes-section" id="classi">
-    <div class="eyebrow-block">Le Quattro Vie</div>
-    <h2 class="section-title">Scegli chi sarai</h2>
-    <p>
-      Ogni viandante entra nel regno per una porta. Qual è la tua?
-    </p>
-
-    <div class="classes">
-      <div class="class-card">
-        <div class="class-glyph">⚔</div>
-        <div class="class-name">Combattente</div>
-        <div class="class-desc">Acciaio, sangue, onore. Vive dove gli altri fuggono.</div>
-      </div>
-      <div class="class-card">
-        <div class="class-glyph">✦</div>
-        <div class="class-name">Esploratore</div>
-        <div class="class-desc">Conosce sentieri che nessuno ha camminato prima.</div>
-      </div>
-      <div class="class-card">
-        <div class="class-glyph">❦</div>
-        <div class="class-name">Studioso</div>
-        <div class="class-desc">Cerca nei libri ciò che il mondo ha dimenticato.</div>
-      </div>
-      <div class="class-card">
-        <div class="class-glyph">◆</div>
-        <div class="class-name">Artigiano</div>
-        <div class="class-desc">Le sue mani plasmano ciò di cui il reame vive.</div>
-      </div>
-    </div>
-    <a href="/vocazioni.html" class="lore-link classes-lore-link">
-      <span class="lore-dot" aria-hidden="true">◆</span>
-      <span>Le Quattro Vie · compendio delle vocazioni</span>
-      <span class="lore-arrow" aria-hidden="true">→</span>
-    </a>
-  </section>
-
-  <section class="start-section" id="iniziare">
-    <div class="start-wrap">
-      <div class="eyebrow-block">Come Iniziare</div>
-      <h2 class="section-title">
-        Tre soglie ti separano dal regno
-      </h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">I</div>
-          <h3>Crea un Accesso</h3>
-          <p>Una email, una parola d'ordine. Niente moduli. Niente abbonamenti.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">II</div>
-          <h3>Forgia un Personaggio</h3>
-          <p>Scegli nome, aspetto, vocazione e cultura. Gli altri ti vedranno così.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">III</div>
-          <h3>Varca la Soglia</h3>
-          <p>Il regno è aperto. Le tue gesta iniziano dal respiro successivo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  {/* ── CTA FINALE ── */}
   <section class="final-cta">
     <img
       src="/assets/logo-gold.svg?v=2"
@@ -211,37 +185,278 @@ const ogDescription =
       width="80"
       height="80"
     />
-    <h2>Il regno ti attende</h2>
+    <h2>Accedi al regno?</h2>
     <div class="tagline">
-      Una soglia, una parola, una nuova vita.
+      Quello che troverai dipende da quanto sei disposto a cercare.
     </div>
-    <a href="#" data-gate class="btn-primary">Entra nel Regno</a>
+    <a href="#" data-gate class="btn-primary">Pronuncia il Giuramento</a>
   </section>
 </BaseLayout>
 
-<script>
-  const EMBER_COUNT = 18;
+<style>
+  /* ── LOGO MOTES ── */
+  .logo-wrap {
+    position: relative;
+    isolation: isolate;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    flex-shrink: 0;
+  }
 
-  function spawnEmbers(container: HTMLElement): void {
-    for (let i = 0; i < EMBER_COUNT; i++) {
-      const ember = document.createElement('div');
-      ember.className = 'ember';
-      ember.style.left = `${(Math.random() * 100).toString()}%`;
-      ember.style.animationDuration = `${(10 + Math.random() * 14).toString()}s`;
-      ember.style.animationDelay = `${(Math.random() * 12).toString()}s`;
-      const size = 1 + Math.random() * 2;
-      ember.style.width = `${size.toString()}px`;
-      ember.style.height = `${size.toString()}px`;
-      container.appendChild(ember);
+  .logo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -26%;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 50% 56% at 50% 43%,
+      rgba(255, 252, 245, 0.62) 0%,
+      rgba(255, 228, 165, 0.32) 28%,
+      rgba(236, 195, 105, 0.14) 48%,
+      transparent 72%
+    );
+    mix-blend-mode: soft-light;
+    animation: logoHalo 5s ease-in-out infinite;
+  }
+
+  .hero-crystal {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    animation: float 6s ease-in-out infinite;
+    filter:
+      drop-shadow(0 0 6px rgba(255, 235, 190, 0.28))
+      drop-shadow(0 0 16px rgba(201, 168, 76, 0.22))
+      drop-shadow(0 0 32px rgba(180, 145, 65, 0.12));
+  }
+
+  .logo-motes {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .logo-mote {
+    position: absolute;
+    left: calc(50% + var(--mote-x, 0px));
+    bottom: var(--mote-y, 40%);
+    width: 3.5px;
+    height: 3.5px;
+    margin-left: -1.75px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 32% 28%,
+      #fffcf5 0%,
+      rgba(255, 244, 210, 0.98) 38%,
+      rgba(236, 200, 110, 0.55) 72%,
+      rgba(214, 175, 88, 0.2) 100%
+    );
+    box-shadow:
+      0 0 7px rgba(255, 250, 230, 0.95),
+      0 0 16px rgba(238, 210, 130, 0.55),
+      0 0 26px rgba(228, 195, 110, 0.35);
+    opacity: 0;
+    animation: moteRise var(--mote-dur, 2.9s) ease-out infinite;
+    animation-delay: var(--mote-delay, 0s);
+  }
+
+  .logo-mote:nth-child(1)  { --mote-x: -11px; --mote-y: 34%; --mote-drift: -5px;  --mote-dur: 2.65s; --mote-delay: 0s;    }
+  .logo-mote:nth-child(2)  { --mote-x:   4px; --mote-y: 38%; --mote-drift:  4px;  --mote-dur: 3.05s; --mote-delay: 0.22s; }
+  .logo-mote:nth-child(3)  { --mote-x:  12px; --mote-y: 36%; --mote-drift:  7px;  --mote-dur: 2.8s;  --mote-delay: 0.45s; }
+  .logo-mote:nth-child(4)  { --mote-x:  -6px; --mote-y: 44%; --mote-drift: -8px;  --mote-dur: 3.2s;  --mote-delay: 0.12s; }
+  .logo-mote:nth-child(5)  { --mote-x:   7px; --mote-y: 32%; --mote-drift:  3px;  --mote-dur: 2.55s; --mote-delay: 0.68s; }
+  .logo-mote:nth-child(6)  { --mote-x: -14px; --mote-y: 40%; --mote-drift: -4px;  --mote-dur: 2.95s; --mote-delay: 0.88s; }
+  .logo-mote:nth-child(7)  { --mote-x:   1px; --mote-y: 30%; --mote-drift:  0px;  --mote-dur: 2.75s; --mote-delay: 1.05s; }
+  .logo-mote:nth-child(8)  { --mote-x:   9px; --mote-y: 42%; --mote-drift:  6px;  --mote-dur: 3.15s; --mote-delay: 0.34s; }
+  .logo-mote:nth-child(9)  { --mote-x:  -3px; --mote-y: 36%; --mote-drift:  2px;  --mote-dur: 2.9s;  --mote-delay: 1.28s; }
+  .logo-mote:nth-child(10) { --mote-x:  14px; --mote-y: 38%; --mote-drift:  5px;  --mote-dur: 2.72s; --mote-delay: 1.5s;  }
+  .logo-mote:nth-child(11) { --mote-x:  -9px; --mote-y: 32%; --mote-drift: -7px;  --mote-dur: 3.08s; --mote-delay: 0.55s; }
+  .logo-mote:nth-child(12) { --mote-x:   0px; --mote-y: 40%; --mote-drift:  0px;  --mote-dur: 2.98s; --mote-delay: 1.82s; }
+
+  @keyframes logoHalo {
+    0%, 100% { inset: -26%; opacity: 0.8; }
+    50%       { inset: -6%;  opacity: 1;   }
+  }
+
+  @keyframes moteRise {
+    0%   { transform: translate(0, 6px) scale(0.65); opacity: 0; }
+    12%  { opacity: 0.78; }
+    45%  { opacity: 0.58; }
+    72%  { opacity: 0.28; }
+    100% { transform: translate(var(--mote-drift, 0px), -72px) scale(0.2); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-wrap::after,
+    .logo-mote { animation: none; }
+    .logo-mote { opacity: 0; visibility: hidden; }
+  }
+
+  /* ── PORTALI ── */
+  .portali-section {
+    padding: 110px 56px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .portali-intro {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .portali-lead {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--font-size-prose);
+    line-height: 1.8;
+    color: var(--lumina-fg-muted);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .portali {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .portale {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 36px 28px 28px;
+    background: linear-gradient(180deg, rgba(18, 16, 14, 0.88) 0%, rgba(10, 9, 7, 0.94) 100%);
+    border: 1px solid rgba(90, 75, 45, 0.28);
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 24px 48px -24px rgba(0, 0, 0, 0.8);
+    transition:
+      border-color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+    position: relative;
+  }
+
+  a.portale:hover {
+    border-color: var(--lumina-gold-dim);
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 32px 64px -24px rgba(0, 0, 0, 0.9),
+      0 0 48px -16px rgba(212, 168, 75, 0.2);
+  }
+
+  .portale--disabled {
+    opacity: 0.52;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .portale-glyph {
+    font-size: 22px;
+    color: var(--lumina-gold);
+    text-shadow: 0 0 16px rgba(212, 168, 75, 0.4);
+    line-height: 1;
+  }
+
+  .portale-body {
+    flex: 1;
+  }
+
+  .portale-eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--lumina-gold-dim);
+    margin-bottom: 10px;
+  }
+
+  .portale-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(18px, 1.6vw, 22px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lumina-fg-gold);
+    margin: 0 0 14px;
+    background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .portale-desc {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-prose);
+    line-height: 1.75;
+    color: var(--lumina-fg-muted);
+    margin: 0;
+  }
+
+  .portale-arrow {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--lumina-gold-dim);
+    transition: color 0.3s ease, transform 0.3s ease;
+    align-self: flex-start;
+  }
+
+  a.portale:hover .portale-arrow {
+    color: var(--lumina-gold);
+    transform: translateX(6px);
+  }
+
+  .portale-arrow--soon {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    opacity: 0.55;
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.85;
+    color: var(--lumina-fg-muted);
+    max-width: 680px;
+    margin: 0 auto 36px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ── RISVEGLIO ── */
+  .risveglio-section .pillars-head p {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-prose);
+    line-height: 1.8;
+    color: var(--lumina-fg-muted);
+    max-width: 680px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  @media (max-width: 900px) {
+    .portali-section {
+      padding: 80px 24px;
+    }
+    .portali {
+      grid-template-columns: 1fr;
     }
   }
+</style>
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const embersContainer = document.getElementById('embers');
-  if (embersContainer && !prefersReducedMotion) {
-    spawnEmbers(embersContainer);
-  }
-
+<script>
   const painting = document.querySelector<HTMLDivElement>('.hero-painting');
   const paintingBg = painting?.dataset.bg;
   if (painting && paintingBg) {

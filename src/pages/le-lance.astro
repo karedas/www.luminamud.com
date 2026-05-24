@@ -1,0 +1,374 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import '../styles/le-lance.css';
+
+const title = 'Le Sette Lance · Lumina · Quattro Custodi, tre Ombre, una sola Grazia';
+const description =
+  'Le Sette Lance reggono il continente di Lumina: quattro Custodi della Grazia, tre Ombre della Discordia. Il Dogma insegna quale sia quale, con una certezza che non invita repliche.';
+const ogTitle = 'Le Sette Lance · Lumina';
+const ogDescription =
+  'Quattro Custodi, tre Ombre, una sola Grazia. Sette pilastri sacri reggono il continente di Lumina. Il Dogma ne distingue le voci. Forse non tutte vogliono essere distinte.';
+
+interface Lancia {
+  num: string;
+  glyph: string;
+  eyebrow: string;
+  name: string;
+  epithet: string;
+  body: string[];
+  whisper: string;
+  marginalia?: string;
+}
+
+const CUSTODI: Lancia[] = [
+  {
+    num: 'I',
+    glyph: '✠',
+    eyebrow: 'Lancia della Giustizia',
+    name: 'Xandros',
+    epithet: 'Re di Spade',
+    body: [
+      "Dal suo trono di luce stilla l'Icore dorato che scorre nelle vene degli Integri. La sua mano regge la legge, la stirpe e il giudizio dei Mastini, i suoi Inquisitori che pattugliano le strade di Xandria.",
+      "Il Dogma insegna che le sue sentenze sono perfette. Chi è innocente non viene mai accusato; chi è accusato non è mai innocente. È la simmetria della Grazia, ed è bene non interrogarla.",
+    ],
+    whisper:
+      "Quando un Integro perde il bagliore dell'Icore, e di tanto in tanto accade, il Dogma chiede che taccia. Xandros, per sua giustizia, lo vuole.",
+  },
+  {
+    num: 'II',
+    glyph: '☉',
+    eyebrow: 'Lancia del Cielo',
+    name: 'Syrax',
+    epithet: 'Madre del Giorno',
+    body: [
+      "Tende sopra di noi il Velo della Luce e intona il canto perpetuo che tiene in vita il sole. Finché Syrax canta, l'oscurità non potrà reclamarci, e ogni alba che spunta sulle guglie di Xandria è una sua nuova promessa.",
+      "I Cantori del Velo, i suoi monaci, vegliano in turno perché il coro non si interrompa mai. Se la luce vacilla, è perché qualcuno ha smesso di pregare a sufficienza.",
+    ],
+    whisper:
+      "Si dice che certe notti durino tre giorni. Il Dogma ringrazia i Cantori che le hanno sopportate, e ricorda i loro nomi nei santi. Di chi non ne è tornato, non parla.",
+  },
+  {
+    num: 'III',
+    glyph: '⬢',
+    eyebrow: 'Lancia del Fondamento',
+    name: 'Vhrant',
+    epithet: "L'Immobile",
+    body: [
+      'Il gigante silenzioso che regge il mondo sulle spalle. A lui si prega perché la terra resti ferma sotto i passi degli uomini, e non tremi sotto il peso dei loro peccati. Non parla, non risponde, non si volta. È la fede senza voce.',
+      'Quando la terra trema, il Dogma è chiaro: non è Vhrant ad aver ceduto. È un villaggio che ha peccato troppo, una valle che si è dimenticata di pregare. La penitenza paga il danno, e la fede ricostruisce.',
+    ],
+    whisper:
+      'Le terre del Gelo Silente, dove la fede è povera, non tremano mai. I cartografi della Chiesa lo annotano come miracolo. Gli abitanti, quando esistono, dicono altro.',
+  },
+  {
+    num: 'IV',
+    glyph: '✤',
+    eyebrow: 'Lancia della Misericordia',
+    name: 'Sira',
+    epithet: 'Donatrice di Vita',
+    body: [
+      "Ripesca le anime dei degni dall'Abisso e dona loro un nuovo guscio nei Templi della Prima Luce. Ogni soffio che torna a sciogliere il petto del Risorto è un suo dono, non un tuo merito, e va pagato in obbedienza ogni mattina.",
+      "Le anime indegne non tornano. Resta nell'Abisso chi non meritava la Grazia, e di loro non si fa il nome: pregarli sarebbe rinfacciare a Sira una scelta. La sua misericordia ha confini, e non li discute con nessuno.",
+    ],
+    whisper:
+      "I sacerdoti del Risveglio non chiedono mai ai Risorti se ricordano di essere stati morti. Si dice sia una cortesia. Forse anche una precauzione.",
+  },
+];
+
+const OMBRE: Lancia[] = [
+  {
+    num: 'V',
+    glyph: '◌',
+    eyebrow: 'Lancia maledetta',
+    name: 'Mnemora',
+    epithet: 'La Ladra di Memorie',
+    body: [
+      'Il Dogma insegna che si nutre dei ricordi dei Risorti per pura invidia. Se ti svegli senza nome né passato, è perché la Ladra ha banchettato con la tua superbia precedente, lasciando solo la cenere su cui edificherai la nuova vita.',
+      "I Custodi della Prima Luce chiamano questo furto la Tabula Rasa, e ti spiegheranno che andrebbe ringraziata. Non sarà un errore di traduzione, ma il modo in cui il Dogma usa due parole per la stessa cosa.",
+    ],
+    whisper:
+      "Una verità per il sermone, l'altra per l'altare. Eppure nessun fedele ha mai chiesto cosa accadrebbe se la Ladra smettesse di rubare.",
+    marginalia:
+      "I bambini di Xandria, dormendo, sognano un nome che al risveglio non sanno più dire. È sempre lo stesso nome.",
+  },
+  {
+    num: 'VI',
+    glyph: '✶',
+    eyebrow: "Lancia dell'Esilio",
+    name: 'Khor-Ael',
+    epithet: "L'Apostata del Margine",
+    body: [
+      "Un tempo fu guardiano di Auron, prima che voltasse le spalle alla Luce. Risiede agli estremi confini del mondo, là dove ogni notte tenta di sfilacciare il suolo per far entrare i demoni dell'Abisso. È il nemico giurato di ogni pellegrino, e il Dogma non gli concede pietà.",
+      "I Mastini di Xandros pattugliano i margini più frequenti perché là la sua presenza pulsa, e occorre stroncarla. La sua sconfitta sarà la prova finale della Grazia, e la promessa che attendiamo ogni stagione.",
+    ],
+    whisper:
+      "Eppure è sempre là, ai margini, da quando il mondo è stato forgiato. Gli esploratori che osano spingersi oltre raramente tornano. Quando tornano, raccontano cose che il Dogma considera eresie, e silenzi che considera conferme.",
+    marginalia:
+      "I cartografi del Margine sanno che le mappe cambiano da una stagione all'altra. Lo annotano in cifrari che bruciano prima di consegnare l'originale.",
+  },
+  {
+    num: 'VII',
+    glyph: '❄',
+    eyebrow: 'Lancia del Silenzio',
+    name: 'Aelonis',
+    epithet: 'La Silenziosa',
+    body: [
+      "Custode di un freddo che non andrebbe mai risvegliato. Il suo silenzio è presagio di sventura e d'inverno; la si prega solo per placarne la gelida indifferenza, mai per chiederle qualcosa.",
+      "Vive sotto il Gelo Silente, e fra le tre Ombre è la sola a cui la Chiesa non ha mai dato un nemico, una colpa, una funzione. Solo un nome da non pronunciare a voce alta dopo il tramonto.",
+    ],
+    whisper:
+      "Nelle case più antiche di Xandria si insegna che certi nomi vanno taciuti dopo il calare del sole. Non per timore di Aelonis. Per non svegliarla del tutto.",
+    marginalia:
+      "Nel Gelo Silente la neve non si sporca mai. Gli abitanti, quando esistono, la chiamano per nome ogni inverno. Nessuno ha mai insegnato loro come.",
+  },
+];
+---
+
+<BaseLayout
+  current="lance"
+  bodyClass="lance-page"
+  footerScreenLabel="10 Footer"
+  title={title}
+  description={description}
+  ogType="article"
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  twitterTitle={ogTitle}
+  twitterDescription={ogDescription}
+  ogImage="https://www.luminamud.com/assets/hero-lance.webp"
+  ogImageWidth={1344}
+  ogImageHeight={768}
+  ogImageAlt="Le Sette Lance di Lumina, pilastri sacri che emergono da un mare di nubi al crepuscolo"
+  ogUrl="https://www.luminamud.com/le-lance.html"
+  preloadImages={[{ href: '/assets/hero-lance.webp', fetchpriority: 'high' }]}
+>
+  <section class="lance-hero" data-screen-label="01 Hero">
+    <div class="lance-hero-bg" aria-hidden="true"></div>
+    <div class="lance-hero-bg lance-hero-bg--bright" aria-hidden="true"></div>
+    <div class="lance-hero-fade" aria-hidden="true"></div>
+
+    <div class="lance-hero-content">
+      <div class="lance-hero-eyebrow"><span>I Pilastri del Mondo</span></div>
+      <h1 class="lance-hero-title">Le Sette Lance</h1>
+      <p class="lance-hero-deck">
+        Quattro sono pregate. Tre sono temute. Il Dogma insegna quale sia quale,
+        con una certezza che non invita repliche.
+      </p>
+      <div class="lance-hero-rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="lance-hero-bottom-fade" aria-hidden="true"></div>
+  </section>
+
+  <section class="lance-intro" data-screen-label="02 Introduzione">
+    <div class="lance-intro-wrap">
+      <p>
+        Sollevando lo sguardo da qualunque punto del Reame, le sagome delle Sette
+        Lance emergono titaniche oltre l'orizzonte. Colonne di pietra e luce
+        conficcate nel suolo da Auron in tempi immemori, ognuna avvolta da un alone
+        perpetuo e percorsa da un ronzio sommesso che pellegrini e contadini
+        conoscono fin dalla culla.
+      </p>
+      <p>
+        Il Dogma insegna che ciascuna Lancia è la dimora terrena di uno dei Sette
+        Eterni. Alcuni vengono cantati ogni mattina come <em>Custodi della Grazia</em>.
+        Altri, le <em>Ombre della Discordia</em>, vengono tenuti a bada con la
+        preghiera, ricordati senza che il loro nome venga mai pronunciato a voce
+        alta.
+      </p>
+      <p>
+        Sono sette. Mai sei, mai otto. Il Dogma non spiega perché questo numero,
+        e non incoraggia la domanda.
+      </p>
+    </div>
+  </section>
+
+  <section class="lance-auron" id="auron" data-screen-label="03 Auron">
+    <div class="lance-auron-wrap">
+      <figure class="lance-auron-art">
+        <div class="lance-auron-art-frame"></div>
+        <figcaption class="lance-auron-art-caption">
+          ◆ Sanctuary del Coro Profondo. Il piedistallo dove nessuna effigie è
+          mai stata posta.
+        </figcaption>
+      </figure>
+
+      <div class="lance-auron-text">
+        <div class="lance-auron-eyebrow">◆ L'Origine</div>
+        <h2 class="lance-auron-title">L'Atto di Auron</h2>
+
+        <p>
+          Il Dogma insegna che fu <em>Auron, Padre Fondatore</em>, a piantare le
+          Sette nel suolo del Reame. In un'epoca remota, quando l'umanità giaceva
+          nel fango di un mondo antico, Egli scelse di elevarci: forgiò Lumina
+          con la Sua volontà e vi conficcò sette pilastri perché la Grazia non
+          mancasse mai.
+        </p>
+        <p>
+          Quattro le diede ai Custodi. Tre le concesse alle Ombre, perché anche
+          la discordia avesse un confine. È quanto la Chiesa ripete a ogni
+          generazione, con la calma di chi non teme repliche.
+        </p>
+
+        <blockquote class="lance-auron-whisper">
+          <span class="lance-auron-whisper-mark" aria-hidden="true">◇</span>
+          <p>
+            Di Auron non è rimasto un volto. Nessun testo coevo, nessun affresco
+            integro, nessuna lapide con la Sua mano. Le liturgie cambiano nome al
+            Padre da una città all'altra, e i Custodi della Prima Luce
+            ringraziano chiunque smetta di chiedere il perché.
+          </p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="lance-section lance-section--custodi" id="custodi" data-screen-label="04 Custodi">
+    <div class="lance-section-wrap">
+      <header class="lance-section-head">
+        <div class="lance-section-eyebrow">◆ I Quattro</div>
+        <h2 class="lance-section-title">Custodi della Grazia</h2>
+        <p class="lance-section-deck">
+          A loro si erge ogni mattina la preghiera. A loro si attribuisce ogni
+          alba, ogni guarigione, ogni sentenza giusta. La Chiesa li nomina con
+          gratitudine e li dipinge a occhi aperti.
+        </p>
+      </header>
+
+      <div class="lance-grid lance-grid--four">
+        {CUSTODI.map((l) => (
+          <article class="lancia lancia--custode">
+            <div class="lancia-head">
+              <span class="lancia-num">{l.num}</span>
+              <span class="lancia-glyph" aria-hidden="true">{l.glyph}</span>
+            </div>
+            <div class="lancia-eyebrow">{l.eyebrow}</div>
+            <h3 class="lancia-name">
+              <span class="lancia-name-main">{l.name}</span>
+              <span class="lancia-name-sep" aria-hidden="true">·</span>
+              <span class="lancia-name-epi">{l.epithet}</span>
+            </h3>
+            <div class="lancia-body">
+              {l.body.map((p) => <p>{p}</p>)}
+            </div>
+            <blockquote class="lancia-whisper">
+              <span class="lancia-whisper-mark" aria-hidden="true">◇</span>
+              <p>{l.whisper}</p>
+            </blockquote>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="lance-interlude" aria-labelledby="lance-interlude-quote" data-screen-label="05 Interludio">
+    <div class="lance-interlude-bg" aria-hidden="true"></div>
+    <div class="lance-interlude-overlay" aria-hidden="true"></div>
+    <div class="lance-interlude-content">
+      <div class="lance-interlude-ornament" aria-hidden="true">◇ ◆ ◇</div>
+      <blockquote id="lance-interlude-quote" class="lance-interlude-quote">
+        Quattro sono il giorno.<br />
+        Tre sono ciò che il giorno non confessa.
+      </blockquote>
+      <div class="lance-interlude-attr">Dal sermone del Crepuscolo</div>
+    </div>
+  </section>
+
+  <section class="lance-section lance-section--ombre" id="ombre" data-screen-label="06 Ombre">
+    <div class="lance-section-wrap">
+      <header class="lance-section-head">
+        <div class="lance-section-eyebrow">◆ Le Tre</div>
+        <h2 class="lance-section-title">Ombre della Discordia</h2>
+        <p class="lance-section-deck">
+          A loro si tace, o si prega per essere risparmiati. Sono maledette,
+          dice il Dogma, e nessuno chiede oltre. Eppure sono lì, conficcate
+          nel suolo come le altre, da quando il mondo è stato forgiato.
+        </p>
+      </header>
+
+      <div class="lance-grid lance-grid--three">
+        {OMBRE.map((l) => (
+          <article class="lancia lancia--ombra">
+            <div class="lancia-head">
+              <span class="lancia-num">{l.num}</span>
+              <span class="lancia-glyph" aria-hidden="true">{l.glyph}</span>
+            </div>
+            <div class="lancia-eyebrow">{l.eyebrow}</div>
+            <h3 class="lancia-name">
+              <span class="lancia-name-main">{l.name}</span>
+              <span class="lancia-name-sep" aria-hidden="true">·</span>
+              <span class="lancia-name-epi">{l.epithet}</span>
+            </h3>
+            <div class="lancia-body">
+              {l.body.map((p) => <p>{p}</p>)}
+            </div>
+            <blockquote class="lancia-whisper">
+              <span class="lancia-whisper-mark" aria-hidden="true">◇</span>
+              <p>{l.whisper}</p>
+            </blockquote>
+            {l.marginalia && (
+              <div class="lancia-marginalia">
+                <span class="lancia-marginalia-prefix">Si dice ai margini</span>
+                <p class="lancia-marginalia-text">{l.marginalia}</p>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="lance-onward" data-screen-label="07 Continua">
+    <div class="lance-onward-wrap">
+      <div class="lance-onward-eyebrow">◆ Continua il viaggio</div>
+      <h2 class="lance-onward-title">Oltre le Sette</h2>
+
+      <div class="lance-onward-cards">
+        <article class="lance-onward-card lance-onward-card--soon lance-onward-card--xandria">
+          <div class="lance-onward-card-art"></div>
+          <div class="lance-onward-card-body">
+            <div class="lance-onward-card-eyebrow">La Capitale</div>
+            <h3 class="lance-onward-card-name">Xandria</h3>
+            <p class="lance-onward-card-desc">
+              Marmo bianco, oro, canto perpetuo di Syrax. La Regina si mostra
+              raramente in pubblico. Si dice per devozione.
+            </p>
+            <div class="lance-onward-card-cta">Prossimamente</div>
+          </div>
+        </article>
+
+        <article class="lance-onward-card lance-onward-card--soon lance-onward-card--frammenti">
+          <div class="lance-onward-card-art"></div>
+          <div class="lance-onward-card-body">
+            <div class="lance-onward-card-eyebrow">Le Voci dei margini</div>
+            <h3 class="lance-onward-card-name">Frammenti</h3>
+            <p class="lance-onward-card-desc">
+              Iscrizioni nei muri, ultime parole su lapidi cancellate, epitaffi
+              che la Chiesa ha dimenticato di sigillare. Quello che il Dogma non
+              ha avuto il tempo di riscrivere.
+            </p>
+            <div class="lance-onward-card-cta">Prossimamente</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lance-closing" data-screen-label="08 Chiusa">
+    <div class="lance-closing-wrap">
+      <div class="lance-closing-ornament" aria-hidden="true">◆</div>
+      <blockquote class="lance-closing-quote">
+        Sette piantate. Quattro pregate, tre temute. Il Dogma sa contare. Eppure
+        nessuna delle sue dottrine spiega cosa accadrebbe se ne mancasse anche
+        una sola, neanche fra le tre maledette.
+      </blockquote>
+      <div class="lance-closing-attr">Marginalia di un sacerdote senza nome</div>
+
+      <div class="lance-closing-actions">
+        <a href="/mondo.html" class="btn-secondary">Torna al Reame</a>
+        <a href="/" class="btn-secondary lance-closing-home">Torna all'inizio</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

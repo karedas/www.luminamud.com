@@ -1,0 +1,953 @@
+/*
+ * Page-specific styles for le-lance.html (Lumina · Le Sette Lance).
+ * Built on top of tokens.css + base.css + site.css. Adds the Lance hero,
+ * the four-up Custodi grid (gold accents), the three-up Ombre grid
+ * (shadow-tinted accents), and the closing pull-quote band.
+ */
+
+/* ===== HERO ===== */
+.lance-page .lance-hero {
+  position: relative;
+  min-height: clamp(420px, 62vh, 640px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(120px, 18vh, 200px) clamp(24px, 6vw, 80px) clamp(80px, 12vh, 140px);
+  overflow: hidden;
+}
+
+.lance-page .lance-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    url('/assets/hero-lance.webp') center 38% / cover no-repeat;
+  filter: brightness(0.92) saturate(1) contrast(1.02);
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.lance-page .lance-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 6, 11, 0.35) 0%,
+    rgba(5, 6, 11, 0.18) 30%,
+    rgba(5, 6, 11, 0.28) 55%,
+    rgba(5, 6, 11, 0.5) 75%,
+    rgba(5, 6, 11, 0.72) 90%,
+    rgba(5, 6, 11, 0.85) 100%
+  );
+}
+
+.lance-page .lance-hero-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 45%,
+    transparent 0%,
+    rgba(5, 6, 11, 0.45) 90%
+  );
+}
+
+/*
+ * Sun breath, layered: a second copy of the same hero image stacked on top of
+ * the base layer with a warmer/brighter filter, opacity-animated so the sunset
+ * appears to pulse. Same pattern as mondo's hero day/night cross-fade. The
+ * sun-area gains the most because the warm filter amplifies the brightest,
+ * warmest pixels disproportionately.
+ */
+.lance-page .lance-hero-bg--bright {
+  filter: brightness(1.18) saturate(1.55) contrast(1.05) hue-rotate(-4deg);
+  opacity: 0;
+  animation: lanceHeroSunBreath 8s ease-in-out infinite;
+}
+
+@keyframes lanceHeroSunBreath {
+  0%   { opacity: 0; }
+  18%  { opacity: 0.35; }
+  38%  { opacity: 0.88; }
+  52%  { opacity: 0.6; }
+  68%  { opacity: 0.95; }
+  85%  { opacity: 0.42; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lance-page .lance-hero-bg--bright {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
+.lance-page .lance-hero-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 260px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(5, 6, 11, 0.4) 40%,
+    rgba(5, 6, 11, 0.85) 75%,
+    var(--lumina-ink) 100%
+  );
+}
+
+.lance-page .lance-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 820px;
+}
+
+.lance-page .lance-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold);
+  margin-bottom: 22px;
+}
+
+.lance-page .lance-hero-eyebrow::before,
+.lance-page .lance-hero-eyebrow::after {
+  content: '';
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+}
+
+.lance-page .lance-hero-eyebrow::after {
+  background: linear-gradient(270deg, transparent, var(--lumina-gold-dim));
+}
+
+.lance-page .lance-hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 6vw, 76px);
+  letter-spacing: 0.16em;
+  line-height: 1;
+  margin: 0 0 22px;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(212, 168, 75, 0.18));
+}
+
+.lance-page .lance-hero-deck {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.7;
+  color: var(--lumina-fg-muted);
+  max-width: 640px;
+  margin: 0 auto 28px;
+  text-wrap: balance;
+}
+
+.lance-page .lance-hero-rule {
+  width: 96px;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--lumina-gold-dim), transparent);
+}
+
+/* ===== INTRODUZIONE ===== */
+.lance-page .lance-intro {
+  position: relative;
+  padding: clamp(72px, 9vh, 120px) clamp(24px, 6vw, 80px);
+}
+
+.lance-page .lance-intro-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.lance-page .lance-intro p {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-prose);
+  line-height: 1.85;
+  color: var(--lumina-fg);
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+}
+
+.lance-page .lance-intro p:last-child {
+  margin-bottom: 0;
+  color: var(--lumina-fg-muted);
+  font-style: italic;
+}
+
+.lance-page .lance-intro p em {
+  color: var(--lumina-fg-gold);
+  font-style: italic;
+}
+
+/* ===== AURON ===== */
+.lance-page .lance-auron {
+  position: relative;
+  padding: clamp(80px, 11vh, 130px) clamp(24px, 6vw, 80px);
+  background: var(--lumina-ink);
+}
+
+.lance-page .lance-auron-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(40px, 5vw, 72px);
+  align-items: center;
+}
+
+.lance-page .lance-auron-art {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lance-page .lance-auron-art-frame {
+  position: relative;
+  aspect-ratio: 2304 / 1856;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--lumina-border);
+  border-radius: 4px;
+  background: url('/assets/auron-pedestal.webp') center / cover no-repeat;
+  filter: brightness(0.98) saturate(1) contrast(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 50px 100px -36px rgba(0, 0, 0, 0.95);
+}
+
+/* Subtle inner edge gradient so the image fades softly into the surrounding ink. */
+.lance-page .lance-auron-art-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 50%, transparent 60%, rgba(5, 6, 11, 0.45) 100%);
+}
+
+.lance-page .lance-auron-art-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--lumina-fg-muted);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.lance-page .lance-auron-eyebrow {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 16px;
+}
+
+.lance-page .lance-auron-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 42px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin: 0 0 26px;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lance-page .lance-auron-text p {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-prose);
+  line-height: 1.85;
+  color: var(--lumina-fg);
+  margin: 0 0 1.05em;
+  text-wrap: pretty;
+}
+
+.lance-page .lance-auron-text p em {
+  color: var(--lumina-fg-gold);
+  font-style: italic;
+}
+
+.lance-page .lance-auron-whisper {
+  margin: 22px 0 0;
+  padding: 18px 20px 16px 26px;
+  border-left: 2px solid var(--lumina-gold-dim);
+  background: rgba(212, 168, 75, 0.04);
+  border-radius: 2px;
+  position: relative;
+}
+
+.lance-page .lance-auron-whisper-mark {
+  position: absolute;
+  top: 14px;
+  left: -10px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--lumina-gold-dim);
+  background: var(--lumina-ink);
+  border-radius: 50%;
+}
+
+.lance-page .lance-auron-whisper p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--lumina-fg-muted);
+  margin: 0;
+}
+
+/* ===== SEZIONI (Custodi · Ombre) ===== */
+.lance-page .lance-section {
+  position: relative;
+  padding: clamp(80px, 11vh, 140px) clamp(24px, 6vw, 80px);
+}
+
+.lance-page .lance-section--custodi {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(212, 168, 75, 0.07), transparent 75%),
+    var(--lumina-ink);
+}
+
+.lance-page .lance-section--ombre {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(170, 80, 70, 0.08), transparent 75%),
+    var(--lumina-ink);
+}
+
+.lance-page .lance-section-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.lance-page .lance-section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(48px, 6vh, 72px);
+}
+
+.lance-page .lance-section-eyebrow {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 18px;
+}
+
+.lance-page .lance-section--ombre .lance-section-eyebrow {
+  color: var(--lumina-shadow-lo);
+}
+
+.lance-page .lance-section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 42px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 22px;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lance-page .lance-section--ombre .lance-section-title {
+  background: linear-gradient(180deg, #5a2a25 0%, #b86a5c 30%, #d9928a 60%, #e8b8af 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lance-page .lance-section-deck {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--font-size-prose);
+  line-height: 1.75;
+  color: var(--lumina-fg-muted);
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ===== GRID ===== */
+.lance-page .lance-grid {
+  display: grid;
+  gap: clamp(20px, 2.4vw, 32px);
+}
+
+.lance-page .lance-grid--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lance-page .lance-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ===== CARD LANCIA ===== */
+.lance-page .lancia {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px 32px 28px;
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.92) 0%, rgba(8, 7, 6, 0.96) 100%);
+  border: 1px solid var(--lumina-border);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 26px 52px -26px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lance-page .lancia--custode:hover {
+  border-color: var(--lumina-gold-dim);
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 32px 60px -22px rgba(0, 0, 0, 0.9),
+    0 0 48px -16px rgba(212, 168, 75, 0.22);
+}
+
+.lance-page .lancia--ombra:hover {
+  border-color: var(--lumina-shadow-lo);
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 32px 60px -22px rgba(0, 0, 0, 0.9),
+    0 0 48px -16px rgba(170, 80, 70, 0.22);
+}
+
+.lance-page .lancia-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.lance-page .lancia-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.4em;
+  color: var(--lumina-gold-dim);
+}
+
+.lance-page .lancia--ombra .lancia-num {
+  color: #7a3328;
+  text-shadow: 0 0 14px rgba(122, 51, 40, 0.4);
+}
+
+.lance-page .lancia-glyph {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--lumina-gold);
+  text-shadow: 0 0 18px rgba(212, 168, 75, 0.4);
+}
+
+.lance-page .lancia--ombra .lancia-glyph {
+  color: var(--lumina-shadow);
+  text-shadow: 0 0 18px rgba(170, 80, 70, 0.45);
+}
+
+.lance-page .lancia-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 2px;
+}
+
+.lance-page .lancia--ombra .lancia-eyebrow {
+  color: var(--lumina-shadow-lo);
+}
+
+.lance-page .lancia-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 1.8vw, 24px);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--lumina-fg-gold);
+}
+
+.lance-page .lancia--ombra .lancia-name {
+  color: var(--lumina-shadow-hi);
+}
+
+.lance-page .lancia-name-main {
+  font-weight: 600;
+}
+
+.lance-page .lancia-name-sep {
+  color: var(--lumina-gold-dim);
+  font-weight: 400;
+}
+
+.lance-page .lancia--ombra .lancia-name-sep {
+  color: var(--lumina-shadow-lo);
+}
+
+.lance-page .lancia-name-epi {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85em;
+  letter-spacing: 0.02em;
+  color: var(--lumina-fg-muted);
+  font-weight: 400;
+}
+
+.lance-page .lancia-body p {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--lumina-fg);
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+
+.lance-page .lancia-body p:last-child {
+  margin-bottom: 0;
+}
+
+.lance-page .lancia-whisper {
+  margin: 14px 0 0;
+  padding: 16px 18px 14px 22px;
+  border-left: 2px solid var(--lumina-gold-dim);
+  background: rgba(212, 168, 75, 0.04);
+  border-radius: 2px;
+  position: relative;
+}
+
+.lance-page .lancia--ombra .lancia-whisper {
+  border-left-color: var(--lumina-shadow-lo);
+  background: rgba(170, 80, 70, 0.04);
+}
+
+.lance-page .lancia-whisper-mark {
+  position: absolute;
+  top: 12px;
+  left: -10px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--lumina-gold-dim);
+  background: var(--lumina-ink);
+  border-radius: 50%;
+}
+
+.lance-page .lancia--ombra .lancia-whisper-mark {
+  color: var(--lumina-shadow-lo);
+}
+
+.lance-page .lancia-whisper p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--lumina-fg-muted);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* Marginalia esterna: solo per le Ombre, sotto la whisper, fuori dal box */
+.lance-page .lancia-marginalia {
+  margin: 14px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px dashed rgba(122, 51, 40, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lance-page .lancia-marginalia-prefix {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #8a3a30;
+  opacity: 0.85;
+}
+
+.lance-page .lancia-marginalia-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #b89c92;
+  margin: 0;
+  opacity: 0.82;
+}
+
+/* ===== INTERLUDIO ===== */
+.lance-page .lance-interlude {
+  position: relative;
+  padding: clamp(140px, 20vh, 240px) clamp(24px, 6vw, 80px);
+  overflow: hidden;
+  background: var(--lumina-ink);
+  isolation: isolate;
+}
+
+.lance-page .lance-interlude-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/assets/lance-interlude.webp') center 50% / cover no-repeat;
+  filter: brightness(0.88) saturate(1) contrast(1.02);
+}
+
+.lance-page .lance-interlude-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--lumina-ink) 0%,
+    transparent 22%,
+    transparent 78%,
+    var(--lumina-ink) 100%
+  );
+}
+
+.lance-page .lance-interlude-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.lance-page .lance-interlude-ornament {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.6em;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 36px;
+  line-height: 1;
+}
+
+.lance-page .lance-interlude-quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 4.2vw, 52px);
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  margin: 0 0 30px;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 35%, #f5d27a 75%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.6));
+}
+
+.lance-page .lance-interlude-attr {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+}
+
+/* ===== ONWARD CARDS ===== */
+.lance-page .lance-onward {
+  position: relative;
+  padding: clamp(80px, 12vh, 140px) clamp(24px, 6vw, 80px) clamp(60px, 8vh, 100px);
+  background: var(--lumina-ink);
+}
+
+.lance-page .lance-onward-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.lance-page .lance-onward-eyebrow {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.lance-page .lance-onward-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 32px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 clamp(40px, 5vh, 60px);
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lance-page .lance-onward-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+}
+
+.lance-page .lance-onward-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.92) 0%, rgba(8, 7, 6, 0.96) 100%);
+  border: 1px solid var(--lumina-border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 26px 52px -26px rgba(0, 0, 0, 0.85);
+  opacity: 0.78;
+}
+
+.lance-page .lance-onward-card-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(212, 168, 75, 0.04), transparent 70%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.01) 0,
+      rgba(255, 255, 255, 0.01) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    linear-gradient(160deg, rgba(20, 16, 12, 1) 0%, rgba(8, 7, 5, 1) 100%);
+  border-bottom: 1px solid var(--lumina-border);
+}
+
+.lance-page .lance-onward-card--xandria .lance-onward-card-art {
+  background: url('/assets/xandria-preview.webp') center / cover no-repeat;
+  filter: brightness(0.92) saturate(1) contrast(1.02);
+}
+
+.lance-page .lance-onward-card--frammenti .lance-onward-card-art {
+  background: url('/assets/frammenti-preview.webp') center / cover no-repeat;
+  filter: brightness(0.92) saturate(1) contrast(1.02);
+}
+
+.lance-page .lance-onward-card-body {
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.lance-page .lance-onward-card-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 10px;
+}
+
+.lance-page .lance-onward-card-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 1.8vw, 24px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lumina-fg-gold);
+  margin: 0 0 14px;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lance-page .lance-onward-card-desc {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--lumina-fg-muted);
+  margin: 0 0 22px;
+  flex: 1;
+  text-wrap: pretty;
+}
+
+.lance-page .lance-onward-card-cta {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  opacity: 0.7;
+}
+
+/* ===== CHIUSA ===== */
+.lance-page .lance-closing {
+  position: relative;
+  padding: clamp(100px, 14vh, 180px) clamp(24px, 6vw, 80px);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(212, 168, 75, 0.05), transparent 70%),
+    var(--lumina-ink);
+}
+
+.lance-page .lance-closing-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.lance-page .lance-closing-ornament {
+  font-size: 18px;
+  color: var(--lumina-gold);
+  text-shadow: 0 0 20px rgba(212, 168, 75, 0.45);
+  margin-bottom: 28px;
+  line-height: 1;
+}
+
+.lance-page .lance-closing-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.65;
+  color: var(--lumina-fg);
+  margin: 0 0 22px;
+  padding: 0;
+  text-wrap: balance;
+}
+
+.lance-page .lance-closing-quote::before {
+  content: '“';
+  font-family: var(--font-display);
+  font-size: 1em;
+  color: var(--lumina-gold-dim);
+  margin-right: 4px;
+}
+
+.lance-page .lance-closing-quote::after {
+  content: '”';
+  font-family: var(--font-display);
+  font-size: 1em;
+  color: var(--lumina-gold-dim);
+  margin-left: 4px;
+}
+
+.lance-page .lance-closing-attr {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 42px;
+}
+
+.lance-page .lance-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.lance-page .lance-closing-home {
+  opacity: 0.7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1080px) {
+  .lance-page .lance-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lance-page .lance-auron-wrap {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .lance-page .lance-auron-art-frame {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .lance-page .lance-onward-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .lance-page .lance-hero {
+    min-height: 380px;
+    padding-top: clamp(96px, 16vh, 140px);
+  }
+  .lance-page .lance-grid--four,
+  .lance-page .lance-grid--three {
+    grid-template-columns: 1fr;
+  }
+  .lance-page .lancia {
+    padding: 28px 22px 22px;
+  }
+  .lance-page .lancia-name {
+    font-size: 20px;
+  }
+  .lance-page .lancia-name-epi {
+    font-size: 16px;
+  }
+  .lance-page .lance-interlude {
+    padding: clamp(110px, 16vh, 160px) clamp(20px, 6vw, 32px);
+  }
+  .lance-page .lance-interlude-quote {
+    font-size: clamp(24px, 6vw, 36px);
+  }
+  .lance-page .lance-interlude-ornament {
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    margin-bottom: 24px;
+  }
+  .lance-page .lance-onward-card-body {
+    padding: 22px 22px 20px;
+  }
+  .lance-page .lance-auron-title {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+  .lance-page .lance-auron-text p {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lance-page .lancia {
+    transition: none;
+  }
+}

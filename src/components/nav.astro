@@ -1,5 +1,5 @@
 ---
-export type CurrentPage = 'home' | 'reame' | 'vocazioni';
+export type CurrentPage = 'home' | 'mondo' | 'lance' | 'xandria' | 'frammenti';
 
 interface Props {
   current: CurrentPage;
@@ -7,20 +7,31 @@ interface Props {
 
 const { current } = Astro.props;
 
+type WorldPage = 'mondo' | 'lance' | 'xandria' | 'frammenti';
+
 interface NavEntry {
-  kind: 'home' | 'link' | 'disabled';
+  kind: 'home' | 'link' | 'disabled' | 'dropdown';
   href?: string;
   label: string;
   page?: CurrentPage;
   external?: boolean;
+  children?: { href?: string; label: string; page?: WorldPage; disabled?: boolean }[];
 }
 
 const ENTRIES: NavEntry[] = [
   { kind: 'home', label: 'Inizio', page: 'home' },
-  { kind: 'link', href: '/reame.html', label: 'ambientazione', page: 'reame' },
-  { kind: 'link', href: '/vocazioni.html', label: 'vocazioni', page: 'vocazioni' },
-  { kind: 'disabled', label: 'Come giocare' },
-  { kind: 'link', href: 'https://forum.luminamud.com', label: 'Forum', external: true },
+  {
+    kind: 'dropdown',
+    label: 'Il Mondo',
+    children: [
+      { href: '/mondo.html', label: 'Il Continente', page: 'mondo' },
+      { href: '/le-lance.html', label: 'Le Lance', page: 'lance' },
+      { label: 'Xandria', disabled: true },
+      { label: 'Frammenti', disabled: true },
+    ],
+  },
+  { kind: 'disabled', label: 'Il Gioco' },
+  { kind: 'link', href: 'https://forum.luminamud.com', label: 'Comunità', external: true },
 ];
 ---
 
@@ -45,6 +56,35 @@ const ENTRIES: NavEntry[] = [
               <span class="nav-home-entry__label">{entry.label}</span>
             </a>
           )
+        )}
+        {entry.kind === 'dropdown' && entry.children && (
+          <div class="nav-dropdown" data-nav-dropdown>
+            <button
+              type="button"
+              class={`nav-dropdown__trigger${entry.children.some(c => !c.disabled && c.page && current === c.page) ? ' nav-dropdown__trigger--active' : ''}`}
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              {entry.label}
+              <span class="nav-dropdown__chevron" aria-hidden="true">›</span>
+            </button>
+            <div class="nav-dropdown__panel" role="menu">
+              {entry.children.map(child => (
+                child.disabled ? (
+                  <span class="nav-dropdown__item nav-dropdown__item--disabled" aria-disabled="true">{child.label}</span>
+                ) : (
+                  <a
+                    href={child.href}
+                    class={`nav-dropdown__item${child.page && current === child.page ? ' nav-dropdown__item--current' : ''}`}
+                    {...(child.page && current === child.page ? { 'aria-current': 'page' } : {})}
+                    role="menuitem"
+                  >
+                    {child.label}
+                  </a>
+                )
+              ))}
+            </div>
+          </div>
         )}
         {entry.kind === 'link' && entry.href && (
           <a
@@ -95,6 +135,24 @@ const ENTRIES: NavEntry[] = [
                 <span class="nav-home-entry__label">{entry.label}</span>
               </a>
             )
+          )}
+          {entry.kind === 'dropdown' && entry.children && (
+            <>
+              <span class="nav-mobile-section">{entry.label}</span>
+              {entry.children.map(child => (
+                child.disabled ? (
+                  <span class="nav-link--disabled nav-mobile-child" aria-disabled="true">{child.label}</span>
+                ) : (
+                  <a
+                    href={child.href}
+                    class="nav-mobile-child"
+                    {...(child.page && current === child.page ? { 'aria-current': 'page' } : {})}
+                  >
+                    {child.label}
+                  </a>
+                )
+              ))}
+            </>
           )}
           {entry.kind === 'link' && entry.href && (
             <a
@@ -258,4 +316,40 @@ const ENTRIES: NavEntry[] = [
 
   wireNavBackdropByScroll();
   wireSiteMobileMenu();
+
+  /* ── DROPDOWN ── */
+  function wireDropdowns(): void {
+    const dropdowns = document.querySelectorAll<HTMLElement>('[data-nav-dropdown]');
+    if (dropdowns.length === 0) return;
+
+    function closeAll(): void {
+      for (const d of dropdowns) {
+        d.classList.remove('is-open');
+        const btn = d.querySelector<HTMLButtonElement>('.nav-dropdown__trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    for (const dropdown of dropdowns) {
+      const btn = dropdown.querySelector<HTMLButtonElement>('.nav-dropdown__trigger');
+      if (!btn) continue;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = dropdown.classList.contains('is-open');
+        closeAll();
+        if (!isOpen) {
+          dropdown.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
+
+    document.addEventListener('click', closeAll);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll();
+    });
+  }
+
+  wireDropdowns();
 </script>
