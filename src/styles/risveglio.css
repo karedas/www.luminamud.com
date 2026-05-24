@@ -1098,10 +1098,13 @@
 
 .risveglio-page .risveglio-interlude-attr {
   font-family: var(--font-display);
-  font-size: 13px;
-  letter-spacing: 0.4em;
+  font-size: 14px;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--lumina-gold-dim);
+  color: var(--lumina-gold);
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.85),
+    0 0 14px rgba(212, 168, 75, 0.35);
 }
 
 /* ===== "QUELLO CHE ESCE DAL TEMPIO" (prose intimista, single column) ===== */
