@@ -1,7 +1,10 @@
 ---
 import Nav from '../components/nav.astro';
 import Footer from '../components/footer.astro';
+import ConsentBanner from '../components/consent-banner.astro';
 import type { CurrentPage } from '../components/nav.astro';
+
+const GA_MEASUREMENT_ID = 'G-ZN8VQQN2RN';
 
 interface PreloadImage {
   href: string;
@@ -87,13 +90,6 @@ import '../styles/index.css';
     <meta name="twitter:description" content={finalTwitterDescription} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
-    />
-
     {preloadImages.map((img) => (
       <link
         rel="preload"
@@ -107,23 +103,40 @@ import '../styles/index.css';
     {extraStylesheets.map((href) => <link rel="stylesheet" href={href} />)}
 
     {enableGoogleAnalytics && (
-      <>
-        <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-ZN8VQQN2RN"></script>
-        <script is:inline>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(...args) {
-            dataLayer.push(args);
+      <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+        (function () {
+          var GA_ID = GA_MEASUREMENT_ID;
+          var STORAGE_KEY = 'lumina-consent-v1';
+          var EVENT_NAME = 'lumina:consent-change';
+          var loaded = false;
+          function loadGA() {
+            if (loaded) return;
+            loaded = true;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', GA_ID);
           }
-          gtag('js', new Date());
-          gtag('config', 'G-ZN8VQQN2RN');
-        </script>
-      </>
+          try {
+            if (localStorage.getItem(STORAGE_KEY) === 'accepted') loadGA();
+          } catch (_e) { /* storage unavailable — treat as no consent */ }
+          window.addEventListener(EVENT_NAME, function (e) {
+            if (e && e.detail && e.detail.state === 'accepted') loadGA();
+          });
+        })();
+      </script>
     )}
   </head>
   <body class={bodyClass}>
     <Nav current={current} />
     <slot />
     <Footer current={current} screenLabel={footerScreenLabel} />
+    <ConsentBanner />
 
     <script>
       const GATE_REVEAL_MS = 2600;
