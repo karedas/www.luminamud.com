@@ -331,16 +331,52 @@
   padding: clamp(80px, 11vh, 140px) clamp(24px, 6vw, 80px);
 }
 
-.lance-page .lance-section--custodi {
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(212, 168, 75, 0.07), transparent 75%),
-    var(--lumina-ink);
+.lance-page .lance-section--custodi,
+.lance-page .lance-section--ombre {
+  isolation: isolate;
 }
 
-.lance-page .lance-section--ombre {
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(170, 80, 70, 0.08), transparent 75%),
-    var(--lumina-ink);
+/*
+ * Warm/cold accent as pseudo-element with vertical mask fading to transparent
+ * at top and bottom edges. Avoids visible seam on high-contrast displays.
+ */
+.lance-page .lance-section--custodi::before,
+.lance-page .lance-section--ombre::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 1) 72%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 1) 72%,
+    transparent 100%
+  );
+}
+
+.lance-page .lance-section--custodi::before {
+  background: radial-gradient(
+    ellipse 80% 55% at 50% 50%,
+    rgba(212, 168, 75, 0.09),
+    transparent 75%
+  );
+}
+
+.lance-page .lance-section--ombre::before {
+  background: radial-gradient(
+    ellipse 80% 55% at 50% 50%,
+    rgba(170, 80, 70, 0.1),
+    transparent 75%
+  );
 }
 
 .lance-page .lance-section-wrap {
@@ -823,9 +859,34 @@
   position: relative;
   padding: clamp(100px, 14vh, 180px) clamp(24px, 6vw, 80px);
   text-align: center;
-  background:
-    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(212, 168, 75, 0.05), transparent 70%),
-    var(--lumina-ink);
+  isolation: isolate;
+}
+
+.lance-page .lance-closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 55% 65% at 50% 50%,
+    rgba(212, 168, 75, 0.07),
+    transparent 75%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 32%,
+    rgba(0, 0, 0, 1) 68%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 32%,
+    rgba(0, 0, 0, 1) 68%,
+    transparent 100%
+  );
 }
 
 .lance-page .lance-closing-wrap {
