@@ -18,7 +18,9 @@
   background: none;
   border: none;
   cursor: pointer;
-  transition: color 0.2s ease, text-shadow 0.25s ease;
+  transition:
+    color 0.2s ease,
+    text-shadow 0.25s ease;
   position: relative;
   z-index: 0;
 }
@@ -63,8 +65,32 @@
   z-index: 200;
 }
 
+/* Bridge invisibile fra trigger e panel: copre il gap di 6px così il
+   cursor può passare al panel senza chiudere il dropdown su hover. */
+.nav-dropdown__panel::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 6px;
+}
+
 .nav-dropdown.is-open .nav-dropdown__panel {
   display: block;
+}
+
+/* Apri su hover solo dove il pointer è preciso (desktop/trackpad).
+   Su touch resta il toggle a click via JS. */
+@media (hover: hover) and (pointer: fine) {
+  .nav-dropdown:hover .nav-dropdown__panel,
+  .nav-dropdown:focus-within .nav-dropdown__panel {
+    display: block;
+  }
+  .nav-dropdown:hover .nav-dropdown__chevron,
+  .nav-dropdown:focus-within .nav-dropdown__chevron {
+    transform: rotate(90deg);
+  }
 }
 
 .nav-links .nav-dropdown__item,
@@ -82,7 +108,9 @@
   white-space: nowrap;
   line-height: 1.4;
   text-shadow: none;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
   justify-content: flex-start;
 }
 
@@ -1228,7 +1256,7 @@
     justify-content: space-between;
   }
 
-  .site-mobile-menu__bars span {
+  .site-mobile-menu .site-mobile-menu__bars span {
     display: block;
     height: 2px;
     border-radius: 1px;

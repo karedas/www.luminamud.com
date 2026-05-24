@@ -1,0 +1,345 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import '../styles/risveglio.css';
+
+const title = 'Il Risveglio · Lumina · I Templi della Prima Luce, la Tabula Rasa, il Giuramento';
+const description =
+  "Il rito d'ingresso a Lumina: ti svegli senza nome nei Templi della Prima Luce, accetti la Tabula Rasa e pronunci il Giuramento del Residuo. Tre soglie, e una nuova vita che la Chiesa ti garantisce uguale a quella vecchia.";
+const ogTitle = 'Il Risveglio · Lumina';
+const ogDescription =
+  "Tre soglie ti attendono nei Templi della Prima Luce: il luogo, il dono, il patto. Aprirai gli occhi senza nome. Quello che il tempio non ti restituirà, lo cercherai per anni.";
+---
+
+<BaseLayout
+  current="risveglio"
+  bodyClass="risveglio-page"
+  footerScreenLabel="10 Footer"
+  title={title}
+  description={description}
+  ogType="article"
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  twitterTitle={ogTitle}
+  twitterDescription={ogDescription}
+  ogImage="https://www.luminamud.com/assets/xandria-cathedral.webp"
+  ogImageWidth={1800}
+  ogImageHeight={982}
+  ogImageAlt="Tempio della Prima Luce di Lumina, vista interna in chiaroscuro con luce che cade fra le colonne di marmo"
+  ogUrl="https://www.luminamud.com/risveglio.html"
+  preloadImages={[{ href: '/assets/xandria-cathedral.webp', fetchpriority: 'high' }]}
+>
+  <section class="risveglio-hero" data-screen-label="01 Hero">
+    <div class="risveglio-hero-bg" aria-hidden="true"></div>
+    <div class="risveglio-hero-fade" aria-hidden="true"></div>
+    <div class="risveglio-hero-sun-pulse" aria-hidden="true"></div>
+    <div class="risveglio-hero-motes" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="risveglio-hero-content">
+      <div class="risveglio-hero-eyebrow"><span>Il Tuo Ingresso</span></div>
+      <h1 class="risveglio-hero-title">Il Risveglio</h1>
+      <p class="risveglio-hero-deck">
+        Aprirai gli occhi senza nome. Un Custode te ne porgerà uno nuovo, e ti
+        spiegherà che è il dono più grande che il Reame possa fare a chiunque.
+      </p>
+      <div class="risveglio-hero-rule" aria-hidden="true">◆</div>
+    </div>
+
+    <div class="risveglio-hero-bottom-fade" aria-hidden="true"></div>
+  </section>
+
+  <section class="risveglio-intro" data-screen-label="02 Introduzione">
+    <div class="risveglio-intro-wrap">
+      <div class="risveglio-intro-eyebrow">◆ Prologo</div>
+
+      <p class="risveglio-intro-lead">
+        <span class="risveglio-intro-dropcap" aria-hidden="true">I</span><span class="risveglio-intro-lead-rest">l Risveglio è la prima cosa che farai a Lumina. Non puoi non farlo:
+        ogni anima che il Reame accoglie deve passare da uno dei <em>Templi
+        della Prima Luce</em>, prima di posare un piede su qualunque altra
+        strada.</span>
+      </p>
+
+      <p>
+        Tre soglie ti attendono: il luogo, il dono, il patto. I <em>Custodi</em> ti
+        guideranno con la pazienza di chi ha già accompagnato migliaia di Risorti,
+        e di chi è abituato a ripetere le stesse parole nello stesso ordine.
+      </p>
+
+      <div class="risveglio-intro-rule" aria-hidden="true">◇&nbsp;◆&nbsp;◇</div>
+
+      <p class="risveglio-intro-coda">
+        A questa pazienza non si chiede da dove venga. Si accetta, come si accetta
+        ogni cosa che la Grazia consegna in confezione perfetta.
+      </p>
+    </div>
+  </section>
+
+  <section class="risveglio-soglie-intro" id="soglie" data-screen-label="03 Soglie · Intro">
+    <div class="risveglio-soglie-intro-wrap">
+      <div class="risveglio-soglie-intro-eyebrow">◆ Le Tre Soglie</div>
+      <h2 class="risveglio-soglie-intro-title">Dal marmo alla porta di bronzo</h2>
+      <p class="risveglio-soglie-intro-deck">
+        Tutto il rito è scandito in tre passaggi precisi, sempre nello stesso
+        ordine. Il Dogma li chiama soglie, perché ognuna apre qualcosa, e
+        ognuna chiude qualcosa che nessuno ha più il diritto di nominare.
+      </p>
+    </div>
+  </section>
+
+  {/* ===== SOGLIA I — Il Luogo (immagine sinistra + testo destra) ===== */}
+  <section class="risveglio-soglia risveglio-soglia--alpha" id="soglia-tempio" data-screen-label="04 Soglia I · Tempio">
+    <div class="risveglio-soglia-wrap">
+      <figure class="risveglio-soglia-art risveglio-soglia-art--tempio">
+        <div class="risveglio-soglia-art-frame"></div>
+        <figcaption class="risveglio-soglia-art-caption">
+          ◆ Tempio della Prima Luce, navata centrale al primo respiro
+        </figcaption>
+      </figure>
+
+      <div class="risveglio-soglia-text">
+        <div class="risveglio-soglia-eyebrow">
+          <span class="risveglio-soglia-num" aria-hidden="true">I</span>
+          <span class="risveglio-soglia-eyebrow-sep" aria-hidden="true">·</span>
+          Il Luogo
+        </div>
+        <h3 class="risveglio-soglia-title">I Templi della Prima Luce</h3>
+        <p class="risveglio-soglia-epi">Dove l'anima riapre gli occhi.</p>
+
+        <p>
+          Ti sveglierai sul marmo freddo di un tempio che non ricordi di aver
+          scelto. La luce è alta, tagliata da colonne bianche, e un <em>Custode</em>
+          ti porgerà una coppa d'argento e ti chiamerà Risorto, come se quel
+          nome fosse sempre stato tuo.
+        </p>
+        <p>
+          I Templi della Prima Luce sorgono in ogni regione del Reame, tutti
+          uguali, tutti orientati verso Xandria. Il Dogma insegna che li volle
+          <em>Sira</em>, la Donatrice di Vita, perché nessun degno restasse mai
+          senza un altare a cui tornare.
+        </p>
+
+        <blockquote class="risveglio-soglia-whisper">
+          <span class="risveglio-soglia-whisper-mark" aria-hidden="true">◇</span>
+          <p>
+            I Custodi sanno il tuo nome appena ti svegli. Non te lo chiedono.
+            Te lo dicono, e tu non hai modo di verificare.
+          </p>
+        </blockquote>
+
+        <div class="risveglio-soglia-marginalia">
+          <span class="risveglio-soglia-marginalia-prefix">Si annota a margine</span>
+          <p class="risveglio-soglia-marginalia-text">
+            Le coppe dei Custodi sono d'argento e contengono sempre la stessa
+            quantità. Anche d'estate, anche di notte, anche nei templi più
+            poveri del Margine.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ===== SOGLIA II — Il Dono (centrato, bg-image che svanisce) ===== */}
+  <section class="risveglio-soglia risveglio-soglia--beta" id="soglia-tabula" data-screen-label="05 Soglia II · Tabula">
+    <div class="risveglio-soglia-beta-bg" aria-hidden="true"></div>
+
+    <div class="risveglio-soglia-beta-wrap">
+      <div class="risveglio-soglia-beta-head">
+        <div class="risveglio-soglia-eyebrow">
+          <span class="risveglio-soglia-num" aria-hidden="true">II</span>
+          <span class="risveglio-soglia-eyebrow-sep" aria-hidden="true">·</span>
+          Il Dono
+        </div>
+        <h3 class="risveglio-soglia-title">La Tabula Rasa</h3>
+        <p class="risveglio-soglia-epi">L'oblio come misericordia.</p>
+      </div>
+
+      <div class="risveglio-soglia-beta-cols">
+        <p>
+          Della tua vita precedente non ricorderai nulla. Né volti, né voci,
+          né colpe. Il Dogma chiama questa cancellazione la <em>Tabula Rasa</em>,
+          e te la presenta come il dono più grande: un'opportunità di iniziare
+          puro, senza il peso di ciò che hai sbagliato.
+        </p>
+        <p>
+          Quando chiederai cosa ti è stato tolto, i Custodi sorrideranno. Solo
+          i peccati, ti diranno. Solo i peccati. Lo ripeteranno due volte, e tu
+          non saprai distinguere se è enfasi o esitazione.
+        </p>
+      </div>
+
+      <blockquote class="risveglio-soglia-whisper risveglio-soglia-whisper--center">
+        <span class="risveglio-soglia-whisper-mark" aria-hidden="true">◇</span>
+        <p>
+          <em>Mnemora</em>, la Lancia maledetta, viene accusata di rubare i
+          ricordi dei Risorti. Eppure è grazie a quel furto che la Tabula può
+          chiamarsi un dono. Il Dogma usa due parole per la stessa cosa, e non
+          si scusa con nessuno.
+        </p>
+      </blockquote>
+
+      <div class="risveglio-soglia-marginalia risveglio-soglia-marginalia--center">
+        <span class="risveglio-soglia-marginalia-prefix">Si annota a margine</span>
+        <p class="risveglio-soglia-marginalia-text">
+          I bambini di Xandria, dormendo, sognano un nome che al risveglio non
+          sanno più dire. Anche loro, dunque, hanno qualcosa da dimenticare.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* ===== SOGLIA III — Il Patto (testo sinistra + immagine destra) ===== */}
+  <section class="risveglio-soglia risveglio-soglia--gamma" id="soglia-giuramento" data-screen-label="06 Soglia III · Giuramento">
+    <div class="risveglio-soglia-wrap risveglio-soglia-wrap--mirror">
+      <div class="risveglio-soglia-text">
+        <div class="risveglio-soglia-eyebrow">
+          <span class="risveglio-soglia-num" aria-hidden="true">III</span>
+          <span class="risveglio-soglia-eyebrow-sep" aria-hidden="true">·</span>
+          Il Patto
+        </div>
+        <h3 class="risveglio-soglia-title">Il Giuramento del Residuo</h3>
+        <p class="risveglio-soglia-epi">La formula che apre la porta di bronzo.</p>
+
+        <p>
+          All'altare pronuncerai il <em>Giuramento del Residuo</em>. È una
+          formula breve, di cui i Custodi ti suggeriranno parola per parola, e
+          in cui dichiari di essere un frammento del Vascello, un filo della
+          trama, una mano della Grazia. Tre cose, mai meno.
+        </p>
+        <p>
+          Quando finirai, le immense porte di bronzo del tempio si apriranno.
+          La Chiesa insegna che è la Grazia stessa a spalancarle, in segno di
+          accoglienza. I cardini sono ben oliati e non cigolano mai. Dice il
+          Dogma che è un miracolo, e nessun fabbro è mai stato chiamato a
+          smentirlo.
+        </p>
+
+        <blockquote class="risveglio-soglia-whisper">
+          <span class="risveglio-soglia-whisper-mark" aria-hidden="true">◇</span>
+          <p>
+            Si chiama <em>Residuo</em> ciò che resta di te dopo la Tabula. La
+            parola è precisa, e nessuno ha mai chiesto chi l'abbia scelta.
+          </p>
+        </blockquote>
+
+        <div class="risveglio-soglia-marginalia">
+          <span class="risveglio-soglia-marginalia-prefix">Si annota a margine</span>
+          <p class="risveglio-soglia-marginalia-text">
+            Tre cose, mai meno. Nessuno ha mai annotato cosa accada se durante
+            il Giuramento se ne dimentica una.
+          </p>
+        </div>
+      </div>
+
+      <figure class="risveglio-soglia-art risveglio-soglia-art--porta">
+        <div class="risveglio-soglia-art-frame"></div>
+        <figcaption class="risveglio-soglia-art-caption">
+          ◆ Custode all'altare, attesa del Giuramento
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="risveglio-interlude" aria-labelledby="risveglio-interlude-quote" data-screen-label="04 Interludio">
+    <div class="risveglio-interlude-bg" aria-hidden="true"></div>
+    <div class="risveglio-interlude-overlay" aria-hidden="true"></div>
+    <div class="risveglio-interlude-content">
+      <div class="risveglio-interlude-ornament" aria-hidden="true">◇ ◆ ◇</div>
+      <blockquote id="risveglio-interlude-quote" class="risveglio-interlude-quote">
+        Dimentica, e ti sarà dato un nome.<br />
+        Ricorda, e quel nome ti sarà tolto.
+      </blockquote>
+      <div class="risveglio-interlude-attr">Iscrizione sulla porta di bronzo del Tempio Maggiore</div>
+    </div>
+  </section>
+
+  <section class="risveglio-esito" id="esito" data-screen-label="05 Quello che esce">
+    <div class="risveglio-esito-wrap">
+      <div class="risveglio-esito-eyebrow">◆ Quello che esce dal tempio</div>
+      <h2 class="risveglio-esito-title">Una persona nuova</h2>
+
+      <p>
+        Quando le porte si apriranno, sarai una persona nuova. Avrai un nome, un
+        volto, una vocazione che il Custode ti suggerirà valutando il tuo
+        portamento. Avrai una città a cui dirigerti, quasi sempre <em>Xandria</em>,
+        e una fazione minore a cui inchinarti se la Chiesa decide che ne hai una.
+      </p>
+
+      <p>
+        Nel petto sentirai un calore che il Dogma chiama <em>Grazia</em>, e che ti
+        accompagnerà finché obbedirai. Quando deciderai di disobbedire, lo sentirai
+        spegnersi prima ancora di sapere cosa hai fatto. È così che funziona. È
+        così che ti è stato detto.
+      </p>
+
+      <blockquote class="risveglio-esito-whisper">
+        <span class="risveglio-esito-whisper-mark" aria-hidden="true">◇</span>
+        <p>
+          Quello che il tempio non ti restituirà, lo cercherai per anni. Alcuni
+          Risorti lo ritrovano nelle marginalia dei vecchi epitaffi, altri lo
+          intravedono nei sogni dei bambini, altri ancora non lo cercano mai.
+          Il Dogma preferisce questi ultimi.
+        </p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="risveglio-onward" data-screen-label="06 Continua">
+    <div class="risveglio-onward-wrap">
+      <div class="risveglio-onward-eyebrow">◆ Continua il viaggio</div>
+      <h2 class="risveglio-onward-title">Oltre la porta</h2>
+
+      <div class="risveglio-onward-cards">
+        <a class="risveglio-onward-card risveglio-onward-card--lance" href="/le-lance.html">
+          <div class="risveglio-onward-card-art"></div>
+          <div class="risveglio-onward-card-body">
+            <div class="risveglio-onward-card-eyebrow">I Pilastri del Mondo</div>
+            <h3 class="risveglio-onward-card-name">Le Sette Lance</h3>
+            <p class="risveglio-onward-card-desc">
+              Quattro Custodi della Grazia, tre Ombre della Discordia. Il Dogma
+              insegna quale sia quale, con una certezza che non invita repliche.
+            </p>
+            <div class="risveglio-onward-card-cta">
+              <span class="risveglio-onward-card-cta-text">Entra</span>
+              <span class="risveglio-onward-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <article class="risveglio-onward-card risveglio-onward-card--soon risveglio-onward-card--xandria" aria-disabled="true">
+          <div class="risveglio-onward-card-art"></div>
+          <div class="risveglio-onward-card-body">
+            <div class="risveglio-onward-card-eyebrow">La Capitale</div>
+            <h3 class="risveglio-onward-card-name">Xandria</h3>
+            <p class="risveglio-onward-card-desc">
+              Marmo bianco, oro, canto perpetuo di Syrax. Sotto la bellezza
+              accecante, una corte di vipere intessuta d'oro. La Regina si mostra
+              raramente in pubblico. Si dice per devozione.
+            </p>
+            <div class="risveglio-onward-card-cta">Prossimamente</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="risveglio-closing" data-screen-label="07 Chiusa">
+    <div class="risveglio-closing-wrap">
+      <div class="risveglio-closing-ornament" aria-hidden="true">◆</div>
+      <blockquote class="risveglio-closing-quote">
+        Sei una persona nuova. Non hai nessun debito con quella vecchia. Eppure,
+        di notte, qualcuno bussa al fondo del tuo petto, e non sai chi sia.
+        Forse il vento. Forse no.
+      </blockquote>
+      <div class="risveglio-closing-attr">Marginalia di un Risorto, scritta sul retro del proprio Giuramento</div>
+
+      <div class="risveglio-closing-actions">
+        <a href="/mondo.html" class="btn-secondary">Torna al Reame</a>
+        <a href="/" class="btn-secondary risveglio-closing-home">Torna all'inizio</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
