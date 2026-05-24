@@ -718,19 +718,20 @@
   border: 1px solid rgba(26, 20, 10, 0.32);
   border-radius: 1px;
   position: relative;
-  background:
-    /* TL bracket — horizontal + vertical strokes */
-    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) top    left  / 10px 1.5px no-repeat,
-    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) top    left  / 1.5px 10px no-repeat,
+  background: /* TL bracket — horizontal + vertical strokes */
+    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) top left / 10px 1.5px no-repeat,
+    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) top left / 1.5px 10px no-repeat,
     /* TR */
-    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) top    right / 10px 1.5px no-repeat,
-    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) top    right / 1.5px 10px no-repeat,
+    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) top right / 10px 1.5px no-repeat,
+    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) top right / 1.5px 10px no-repeat,
     /* BL */
-    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) bottom left  / 10px 1.5px no-repeat,
-    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) bottom left  / 1.5px 10px no-repeat,
+    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) bottom left / 10px 1.5px no-repeat,
+    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) bottom left / 1.5px 10px no-repeat,
     /* BR */
-    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) bottom right / 10px 1.5px no-repeat,
-    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) bottom right / 1.5px 10px no-repeat;
+    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) bottom right / 10px 1.5px
+    no-repeat,
+    linear-gradient(rgba(26, 20, 10, 0.8), rgba(26, 20, 10, 0.8)) bottom right / 1.5px 10px
+    no-repeat;
   transition: border-color 0.2s;
 }
 

@@ -68,7 +68,5 @@ export function onConsentChange(handler: (state: ConsentState) => void): () => v
 
 function emit(state: ConsentState): void {
   if (!isBrowser()) return;
-  window.dispatchEvent(
-    new CustomEvent<ConsentChangeDetail>(EVENT_NAME, { detail: { state } }),
-  );
+  window.dispatchEvent(new CustomEvent<ConsentChangeDetail>(EVENT_NAME, { detail: { state } }));
 }
