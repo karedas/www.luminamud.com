@@ -4,7 +4,7 @@ import '../styles/mondo.css';
 
 const title = 'Il Continente · Lumina · Le Sette Lance, Xandria, le Terre Lontane';
 const description =
-  "Un disco di carne e roccia sospeso nel vuoto, retto da sette pilastri sacri. I sentieri del Reame di Lumina: cosmologia delle Lance, la capitale Xandria, le terre selvagge, il rito del Risveglio, le voci dei margini.";
+  "Una terra immensa di pietra e di Luce, retta da sette pilastri sacri, dai confini mai visti per intero. I sentieri del Reame di Lumina: cosmologia delle Lance, la capitale Xandria, le terre selvagge, il rito del Risveglio, le voci dei margini.";
 const ogTitle = 'Il Continente · Lumina';
 const ogDescription =
   "Sette pilastri colossali reggono il continente. Al centro siede Xandria; oltre le sue mura, ogni terra non perdona. Entra a leggere il Reame.";
@@ -27,19 +27,19 @@ const HUB_CARDS: HubCard[] = [
     variant: 'lance',
     eyebrow: 'I Pilastri del Mondo',
     title: 'Le Sette Lance',
-    desc: 'Quattro sono pregate. Tre sono temute. Il Dogma insegna quale sia quale, con una certezza che non invita repliche.',
+    desc: 'Sette pilastri colossali, visibili da ogni provincia. Quattro hanno un altare, tre solo un nome. La differenza, dicono, è chiara come il giorno.',
     asset: '/assets/hero-lance.webp',
     cta: 'Entra',
   },
   {
-    href: null,
-    active: false,
+    href: '/xandria.html',
+    active: true,
     variant: 'xandria',
     eyebrow: 'La Capitale',
     title: 'Xandria',
     desc: 'Marmo bianco, oro, canto perpetuo di Syrax. Sotto la bellezza accecante, una corte di vipere intessuta d\'oro. La Regina si mostra raramente in pubblico. Si dice per devozione.',
     asset: '/assets/xandria-preview.webp',
-    cta: 'Prossimamente',
+    cta: 'Entra',
   },
   {
     href: '/risveglio.html',
@@ -57,7 +57,7 @@ const HUB_CARDS: HubCard[] = [
     variant: 'terre',
     eyebrow: "L'Orizzonte",
     title: 'Le Terre Lontane',
-    desc: 'Le Dune Nebbiose a ovest, la Palude della Carne a sud-est, il Gelo Silente a nord. Oltre i confini di Xandria, a Xandria le chiamano prove. Ai pellegrini che vi muoiono si dedica un breve canto la domenica.',
+    desc: 'Le Dune Nebbiose a ovest, la Palude della Carne a sud-est, il Gelo Silente a nord. Oltre i confini di Xandria, terre che nessuna mappa addomestica. Chi torna, torna con qualcosa che la capitale non sapeva.',
     asset: '/assets/art-cavern-edge.webp',
     cta: 'Prossimamente',
   },
@@ -67,7 +67,7 @@ const HUB_CARDS: HubCard[] = [
     variant: 'frammenti',
     eyebrow: 'Le Voci dei margini',
     title: 'Frammenti',
-    desc: 'Iscrizioni nei muri, ultime parole su lapidi cancellate, epitaffi che la Chiesa ha dimenticato di sigillare. Quello che il Dogma non ha avuto il tempo di riscrivere.',
+    desc: 'Iscrizioni nei muri, ultime parole su lapidi cancellate, epitaffi sfuggiti alle mani che cancellano. Quello che le versioni ufficiali non hanno avuto il tempo di riscrivere.',
     asset: '/assets/frammenti-preview.webp',
     cta: 'Prossimamente',
   },
@@ -102,8 +102,8 @@ const HUB_CARDS: HubCard[] = [
       <div class="mondo-hero-eyebrow"><span>Il Reame Sospeso</span></div>
       <h1 class="mondo-hero-title">Il Continente</h1>
       <p class="mondo-hero-deck">
-        Un disco di carne e roccia sospeso nel vuoto. Sette pilastri lo reggono.
-        Una Chiesa lo nomina.
+        Una terra immensa, di pietra e di Luce. Sette pilastri la reggono.
+        Una Luce sola la nomina.
       </p>
       <div class="mondo-hero-rule" aria-hidden="true">◆</div>
     </div>
@@ -116,27 +116,31 @@ const HUB_CARDS: HubCard[] = [
       <div class="mondo-intro-eyebrow">◆ Apertura</div>
 
       <p class="mondo-intro-lead">
-        <span class="mondo-intro-dropcap" aria-hidden="true">L</span><span class="mondo-intro-lead-rest">umina è un disco di carne e roccia sospeso nel vuoto, tenuto
-        insieme da una forza che la Chiesa chiama <em>Grazia</em>. Sette pilastri
-        colossali lo reggono: quattro vengono cantati ogni mattina, tre vengono
+        <span class="mondo-intro-dropcap" aria-hidden="true">L</span><span class="mondo-intro-lead-rest">umina è una terra immensa, di pietra e di Luce, tenuta insieme
+        da una forza che le liturgie chiamano <em>Grazia</em>. Nessuno ne ha
+        mai visto i confini per intero: troppo distanti, troppo ostili, troppo
+        silenziosi per chi vi si è spinto e non è tornato. Sette pilastri
+        colossali la reggono: quattro vengono cantati ogni mattina, tre vengono
         tenuti a bada con la preghiera. A Xandria si dice che basti crederlo.</span>
       </p>
 
       <p>
         Al centro siede <em>Xandria</em>, la sterminata capitale di marmo bianco,
-        dove riposa la Regina degli Integri. Dal centro si dipanano le terre
+        dove riposa la Regina Krys-Thea II. Dal centro si dipanano le terre
         selvagge: deserti ruba-memoria a ovest, paludi corrotte a sud-est, gelo
-        che non perdona a nord. A Xandria le chiamano prove, e ai pellegrini
-        che vi muoiono si dedica un breve canto la domenica.
+        che non perdona a nord. Oltre le mura della capitale, ognuno si arrangia
+        con quello che ha. Chi torna porta una storia. Chi non torna ne lascia
+        una più breve.
       </p>
 
       <div class="mondo-intro-rule" aria-hidden="true">◇&nbsp;◆&nbsp;◇</div>
 
       <p class="mondo-intro-coda">
         Tu sei appena nato. Aprirai gli occhi in un tempio della Prima Luce,
-        senza memoria di chi eri. I Custodi te ne porgeranno una nuova, e ti
-        spiegheranno che non c'è altra strada. Quello che troverai dipende da
-        quanto sei disposto a non smettere di chiedere il perché.
+        senza memoria di chi eri. I Custodi ti porgeranno un nome, e ti
+        indicheranno una direzione. Da lì in poi le strade sono tue: soldato,
+        cacciatore, ladro, mercante, regina. Il Reame non sceglie per te.
+        La Grazia ti riguarda quanto vorrai che ti riguardi.
       </p>
     </div>
   </section>
@@ -144,7 +148,7 @@ const HUB_CARDS: HubCard[] = [
   <section class="mondo-hub" data-screen-label="03 Sentieri">
     <header class="mondo-hub-head">
       <div class="mondo-hub-eyebrow">◆ I Sentieri</div>
-      <h2 class="mondo-hub-title">Dove cammina il pellegrino</h2>
+      <h2 class="mondo-hub-title">Dove portano i sentieri</h2>
       <p class="mondo-hub-deck">
         Il Reame si lascia leggere come si lascia attraversare: a tappe. Ogni
         sentiero porta a una verità diversa, e nessuna di esse è esattamente
@@ -192,7 +196,7 @@ const HUB_CARDS: HubCard[] = [
         Il Reame è già tuo da leggere. Non chiedere il permesso. I sentieri non
         rispondono.
       </blockquote>
-      <div class="mondo-closing-attr">Marginalia di un pellegrino senza nome</div>
+      <div class="mondo-closing-attr">Marginalia di un viandante senza nome</div>
     </div>
   </section>
 </BaseLayout>

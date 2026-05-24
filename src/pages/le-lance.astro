@@ -4,10 +4,10 @@ import '../styles/le-lance.css';
 
 const title = 'Le Sette Lance · Lumina · Quattro Custodi, tre Ombre, una sola Grazia';
 const description =
-  'Le Sette Lance reggono il continente di Lumina: quattro Custodi della Grazia, tre Ombre della Discordia. Il Dogma insegna quale sia quale, con una certezza che non invita repliche.';
+  'Le Sette Lance reggono il continente di Lumina: quattro Custodi della Grazia, tre Ombre della Discordia. Si insegna quale sia quale, con una certezza che non invita repliche.';
 const ogTitle = 'Le Sette Lance · Lumina';
 const ogDescription =
-  'Quattro Custodi, tre Ombre, una sola Grazia. Sette pilastri sacri reggono il continente di Lumina. Il Dogma ne distingue le voci. Forse non tutte vogliono essere distinte.';
+  'Quattro Custodi, tre Ombre, una sola Grazia. Sette pilastri sacri reggono il continente di Lumina. Si insegna a distinguerne le voci. Forse non tutte vogliono essere distinte.';
 
 interface Lancia {
   num: string;
@@ -58,7 +58,7 @@ const CUSTODI: Lancia[] = [
       'Quando la terra trema, la spiegazione ufficiale è chiara: non è Vhrant ad aver ceduto. È un villaggio che ha peccato troppo, una valle che si è dimenticata di pregare. La penitenza paga il danno, e la fede ricostruisce.',
     ],
     whisper:
-      'Le terre del Gelo Silente, dove la fede è povera, non tremano mai. I cartografi della Chiesa lo annotano come miracolo. Gli abitanti, quando esistono, dicono altro.',
+      'Le terre del Gelo Silente, dove la fede è povera, non tremano mai. I cartografi del Reame lo annotano come miracolo. Gli abitanti, quando esistono, dicono altro.',
   },
   {
     num: 'IV',
@@ -84,7 +84,7 @@ const OMBRE: Lancia[] = [
     epithet: 'La Ladra di Memorie',
     body: [
       'Si insegna che si nutre dei ricordi dei Risorti per pura invidia. Se ti svegli senza nome né passato, è perché la Ladra ha banchettato con la tua superbia precedente, lasciando solo la cenere su cui edificherai la nuova vita.',
-      "I Custodi della Prima Luce chiamano questo furto la Tabula Rasa, e ti spiegheranno che andrebbe ringraziata. Non sarà un errore di traduzione, ma il modo in cui la Chiesa usa due parole per la stessa cosa.",
+      "I Custodi della Prima Luce chiamano questo furto la Tabula Rasa, e ti spiegheranno che andrebbe ringraziata. Non sarà un errore di traduzione, ma il modo in cui le omelie usano due parole per la stessa cosa.",
     ],
     whisper:
       "Una verità per il sermone, l'altra per l'altare. La domanda di cosa accadrebbe se la Ladra smettesse di rubare non compare in nessun catechismo, e i Custodi non si offrono di rispondere.",
@@ -98,7 +98,7 @@ const OMBRE: Lancia[] = [
     name: 'Khor-Ael',
     epithet: "L'Apostata del Margine",
     body: [
-      "Un tempo fu guardiano di Auron, prima che voltasse le spalle alla Luce. Risiede agli estremi confini del mondo, là dove ogni notte tenta di sfilacciare il suolo per far entrare i demoni dell'Abisso. È il nemico giurato di ogni pellegrino, e la Chiesa non gli concede pietà.",
+      "Un tempo fu guardiano di Auron, prima che voltasse le spalle alla Luce. Risiede agli estremi confini del mondo, là dove ogni notte tenta di sfilacciare il suolo per far entrare i demoni dell'Abisso. È il nemico giurato di ogni viandante, e nessuna omelia gli concede pietà.",
       "I Mastini di Xandros pattugliano i margini più frequenti perché là la sua presenza pulsa, e occorre stroncarla. La sua sconfitta sarà la prova finale della Grazia, e la promessa che attendiamo ogni stagione.",
     ],
     whisper:
@@ -114,12 +114,12 @@ const OMBRE: Lancia[] = [
     epithet: 'La Silenziosa',
     body: [
       "Custode di un freddo che non andrebbe mai risvegliato. Il suo silenzio è presagio di sventura e d'inverno; la si prega solo per placarne la gelida indifferenza, mai per chiederle qualcosa.",
-      "Vive sotto il Gelo Silente, e fra le tre Ombre è la sola a cui la Chiesa non ha mai dato un nemico, una colpa, una funzione. Solo un nome da non pronunciare a voce alta dopo il tramonto.",
+      "Vive sotto il Gelo Silente, e fra le tre Ombre è la sola a cui le scritture non hanno mai dato un nemico, una colpa, una funzione. Solo un nome da non pronunciare a voce alta dopo il tramonto.",
     ],
     whisper:
       "Nelle case più antiche di Xandria si insegna che certi nomi vanno taciuti dopo il calare del sole. Non per timore di Aelonis. Per non svegliarla del tutto.",
     marginalia:
-      "Nel Gelo Silente la neve non si sporca mai. Gli abitanti, quando esistono, la chiamano per nome ogni inverno. Come l'abbiano imparato, il Dogma non lo registra.",
+      "Nel Gelo Silente la neve non si sporca mai. Gli abitanti, quando esistono, la chiamano per nome ogni inverno. Come l'abbiano imparato, i registri ufficiali non lo riportano.",
   },
 ];
 ---
@@ -151,7 +151,7 @@ const OMBRE: Lancia[] = [
       <div class="lance-hero-eyebrow"><span>I Pilastri del Mondo</span></div>
       <h1 class="lance-hero-title">Le Sette Lance</h1>
       <p class="lance-hero-deck">
-        Quattro sono pregate. Tre sono temute. Il Dogma insegna quale sia quale,
+        Quattro sono pregate. Tre sono temute. Si insegna quale sia quale,
         con una certezza che non invita repliche.
       </p>
       <div class="lance-hero-rule" aria-hidden="true">◆</div>
@@ -236,8 +236,8 @@ const OMBRE: Lancia[] = [
         <h2 class="lance-section-title">Custodi della Grazia</h2>
         <p class="lance-section-deck">
           A loro si erge ogni mattina la preghiera. A loro si attribuisce ogni
-          alba, ogni guarigione, ogni sentenza giusta. La Chiesa li nomina con
-          gratitudine e li dipinge a occhi aperti.
+          alba, ogni guarigione, ogni sentenza giusta. Si nominano con
+          gratitudine, si dipingono a occhi aperti.
         </p>
       </header>
 
@@ -330,7 +330,7 @@ const OMBRE: Lancia[] = [
       <h2 class="lance-onward-title">Oltre le Sette</h2>
 
       <div class="lance-onward-cards">
-        <article class="lance-onward-card lance-onward-card--soon lance-onward-card--xandria">
+        <a class="lance-onward-card lance-onward-card--xandria" href="/xandria.html">
           <div class="lance-onward-card-art"></div>
           <div class="lance-onward-card-body">
             <div class="lance-onward-card-eyebrow">La Capitale</div>
@@ -339,9 +339,12 @@ const OMBRE: Lancia[] = [
               Marmo bianco, oro, canto perpetuo di Syrax. La Regina si mostra
               raramente in pubblico. Si dice per devozione.
             </p>
-            <div class="lance-onward-card-cta">Prossimamente</div>
+            <div class="lance-onward-card-cta">
+              <span class="lance-onward-card-cta-text">Entra</span>
+              <span class="lance-onward-card-arrow" aria-hidden="true">→</span>
+            </div>
           </div>
-        </article>
+        </a>
 
         <article class="lance-onward-card lance-onward-card--soon lance-onward-card--frammenti">
           <div class="lance-onward-card-art"></div>

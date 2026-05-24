@@ -6,7 +6,7 @@ const description =
   'Lumina: un continente retto da sette lance, una capitale di marmo bianco, una religione che risponde a ogni domanda con una pazienza che non ammette repliche. Entra e scopri il mondo.';
 const ogTitle = 'Lumina · Il continente sospeso';
 const ogDescription =
-  'Sette lance reggono il mondo. Sette eterni lo vegliano. La Chiesa insegna che è un miracolo. Forse lo è.';
+  'Sette lance reggono il mondo. Sette eterni lo vegliano. Si insegna che è un miracolo. Forse lo è.';
 ---
 
 <BaseLayout
@@ -59,16 +59,16 @@ const ogDescription =
       <h1 class="hero-wordmark">LUMINA</h1>
       <div class="hero-tagline">Il continente sospeso</div>
 
-      <div class="rune-divider">◆</div>
+      <div class="rune-divider rune-divider--triple" aria-hidden="true">◇&nbsp;◆&nbsp;◇</div>
 
       <p class="hero-desc">
         Sette lance reggono il mondo. Sette eterni lo vegliano.
-        La Chiesa insegna che è un miracolo. Il popolo ringrazia.
+        Si insegna che è un miracolo. Il popolo ringrazia.
         Nessuno chiede perché tre di esse vengano chiamate malvage.
       </p>
 
       <div class="hero-ctas">
-        <a href="#" data-gate class="btn-primary">Entra nel regno</a>
+        <a href="#" data-gate class="btn-primary"><span class="btn-primary-label">Entra nel regno</span></a>
         <a href="/mondo.html" class="btn-secondary">Scopri il mondo</a>
       </div>
     </div>
@@ -79,6 +79,11 @@ const ogDescription =
 
   {/* ── PORTALI NARRATIVI ── */}
   <section class="section portali-section" id="portali">
+    <header class="portali-head">
+      <div class="portali-eyebrow">◆ I Sentieri</div>
+      <h2 class="portali-section-title">Tre Vie nel Reame</h2>
+    </header>
+
     <div class="portali-intro">
       <p class="portali-lead">
         Lumina è un mondo fatto di parole. Non ci sono mappe da seguire, né destini prestabiliti.
@@ -87,44 +92,54 @@ const ogDescription =
     </div>
 
     <div class="portali">
-      <a href="/mondo.html" class="portale">
-        <div class="portale-glyph">✦</div>
+      <a href="/mondo.html" class="portale portale--mondo">
+        <div class="portale-art" aria-hidden="true"></div>
         <div class="portale-body">
           <div class="portale-eyebrow">Il Continente</div>
-          <h2 class="portale-title">Il Mondo</h2>
+          <h3 class="portale-title">Il Mondo</h3>
           <p class="portale-desc">
-            Un disco di roccia e carne sospeso nel vuoto, tenuto insieme da una forza
-            che la Chiesa chiama Grazia. Le terre che lo abitano non perdonano.
+            Una terra immensa, di pietra e di Luce, tenuta insieme da una forza
+            che le liturgie chiamano Grazia. I suoi confini nessuno li ha mai
+            visti per intero.
           </p>
+          <div class="portale-cta">
+            <span>Entra</span>
+            <span class="portale-arrow" aria-hidden="true">→</span>
+          </div>
         </div>
-        <div class="portale-arrow">→</div>
       </a>
 
-      <a href="/le-lance.html" class="portale">
-        <div class="portale-glyph">◆</div>
+      <a href="/le-lance.html" class="portale portale--lance">
+        <div class="portale-art" aria-hidden="true"></div>
         <div class="portale-body">
           <div class="portale-eyebrow">I Pilastri del Mondo</div>
-          <h2 class="portale-title">Le Sette Lance</h2>
+          <h3 class="portale-title">Le Sette Lance</h3>
           <p class="portale-desc">
-            Quattro sono venerate. Tre sono maledette. Il Dogma insegna quale sia
-            quale, con una certezza che non invita repliche.
+            Quattro sono venerate. Tre sono maledette. La differenza, dicono,
+            è chiara come il giorno.
           </p>
+          <div class="portale-cta">
+            <span>Entra</span>
+            <span class="portale-arrow" aria-hidden="true">→</span>
+          </div>
         </div>
-        <div class="portale-arrow">→</div>
       </a>
 
-      <div class="portale portale--disabled">
-        <div class="portale-glyph">❦</div>
+      <a href="/xandria.html" class="portale portale--xandria">
+        <div class="portale-art" aria-hidden="true"></div>
         <div class="portale-body">
           <div class="portale-eyebrow">La Capitale</div>
-          <h2 class="portale-title">Xandria</h2>
+          <h3 class="portale-title">Xandria</h3>
           <p class="portale-desc">
-            Marmo bianco, oro, canto perpetuo di Syrax. La Regina si mostra raramente
-            in pubblico. Si dice per devozione.
+            Marmo bianco, oro, canto perpetuo di Syrax. La Regina si mostra
+            raramente in pubblico. Si dice per devozione.
           </p>
+          <div class="portale-cta">
+            <span>Entra</span>
+            <span class="portale-arrow" aria-hidden="true">→</span>
+          </div>
         </div>
-        <div class="portale-arrow portale-arrow--soon">Prossimamente</div>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -132,7 +147,9 @@ const ogDescription =
   <section class="pillars-section risveglio-section" id="risveglio">
     <div class="pillars-wrap">
       <div class="pillars-head">
-        <div class="eyebrow-block">Il Tuo Ingresso</div>
+        <div class="eyebrow-block eyebrow-block--ornate">
+          <span>Il Tuo Ingresso</span>
+        </div>
         <h2 class="section-title">Aprirai gli occhi senza memoria</h2>
         <p>
           Non è una maledizione. I Custodi della Prima Luce te lo spiegheranno,
@@ -143,16 +160,18 @@ const ogDescription =
       </div>
       <div class="pillars">
         <div class="pillar">
+          <div class="pillar-frame" aria-hidden="true"></div>
           <div class="pillar-num">I</div>
           <div class="pillar-glyph">◆</div>
           <h3>Pronuncia il Giuramento</h3>
           <p>
-            Ogni pellegrino si risveglia nei Templi della Prima Luce, senza nome
-            né passato. La Chiesa chiama questo dono. Il Giuramento sancisce il tuo
+            Ogni Risorto si risveglia nei Templi della Prima Luce, senza nome
+            né passato. Le liturgie lo chiamano dono. Il Giuramento sancisce il tuo
             ingresso nel mondo.
           </p>
         </div>
         <div class="pillar">
+          <div class="pillar-frame" aria-hidden="true"></div>
           <div class="pillar-num">II</div>
           <div class="pillar-glyph">✦</div>
           <h3>Scegli il tuo peso</h3>
@@ -163,6 +182,7 @@ const ogDescription =
           </p>
         </div>
         <div class="pillar">
+          <div class="pillar-frame" aria-hidden="true"></div>
           <div class="pillar-num">III</div>
           <div class="pillar-glyph">❦</div>
           <h3>Varca la soglia</h3>
@@ -176,20 +196,32 @@ const ogDescription =
     </div>
   </section>
 
-  {/* ── CTA FINALE ── */}
+  {/* ── CTA FINALE ──
+       bg image + vignette già gestiti dalle pseudo ::before/::after in
+       site.css. Quando arriva l'asset notturno, swap del url() nel
+       .final-cta::before. */}
   <section class="final-cta">
-    <img
-      src="/assets/logo-gold.svg?v=2"
-      class="final-cta-crystal"
-      alt=""
-      width="80"
-      height="80"
-    />
-    <h2>Accedi al regno?</h2>
-    <div class="tagline">
-      Quello che troverai dipende da quanto sei disposto a cercare.
+    <div class="final-cta-content">
+      <img
+        src="/assets/logo-gold.svg?v=2"
+        class="final-cta-crystal"
+        alt=""
+        width="80"
+        height="80"
+      />
+
+      <div class="final-cta-rune" aria-hidden="true">◇&nbsp;◆&nbsp;◇</div>
+
+      <h2>Accedi al regno?</h2>
+      <div class="tagline">
+        Quello che troverai dipende da quanto sei disposto a cercare.
+      </div>
+      <a href="#" data-gate class="btn-primary"><span class="btn-primary-label">Pronuncia il Giuramento</span></a>
+
+      <p class="final-cta-coda">
+        Le porte di bronzo non chiedono il tuo nome. Te ne porgono uno nuovo.
+      </p>
     </div>
-    <a href="#" data-gate class="btn-primary">Pronuncia il Giuramento</a>
   </section>
 </BaseLayout>
 
@@ -314,11 +346,14 @@ const ogDescription =
   .portali-lead {
     font-family: var(--font-serif);
     font-style: italic;
+    /* Allineato a `.mondo-hub-deck` / `.xandria-tryptich-deck`: prose
+       size standard del sito, line-height balanced, non over-tall. */
     font-size: var(--font-size-prose);
-    line-height: 1.8;
+    line-height: 1.75;
     color: var(--lumina-fg-muted);
     max-width: 680px;
     margin: 0 auto;
+    text-wrap: balance;
   }
 
   .portali {
@@ -327,54 +362,72 @@ const ogDescription =
     gap: 24px;
   }
 
+  /* Card portali — pattern allineato a `.mondo-card` / `.xandria-onward-card`
+     / `.risveglio-onward-card`. Image header con filter dimmed, body sotto
+     con eyebrow + title + desc + cta. Nessun wrapper interno, nessun fade
+     artificiale: il pattern del sito non lo prevede. */
   .portale {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 36px 28px 28px;
-    background: linear-gradient(180deg, rgba(18, 16, 14, 0.88) 0%, rgba(10, 9, 7, 0.94) 100%);
-    border: 1px solid rgba(90, 75, 45, 0.28);
+    background: linear-gradient(180deg, rgba(18, 16, 14, 0.92) 0%, rgba(8, 7, 6, 0.96) 100%);
+    border: 1px solid var(--lumina-border);
     border-radius: 6px;
+    overflow: hidden;
     text-decoration: none;
+    color: inherit;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      0 24px 48px -24px rgba(0, 0, 0, 0.8);
+      0 26px 52px -26px rgba(0, 0, 0, 0.85);
     transition:
       border-color 0.3s ease,
       transform 0.3s ease,
       box-shadow 0.3s ease;
-    position: relative;
   }
 
   a.portale:hover {
     border-color: var(--lumina-gold-dim);
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 32px 64px -24px rgba(0, 0, 0, 0.9),
-      0 0 48px -16px rgba(212, 168, 75, 0.2);
+      0 32px 60px -22px rgba(0, 0, 0, 0.9),
+      0 0 48px -16px rgba(212, 168, 75, 0.22);
   }
 
-  .portale--disabled {
-    opacity: 0.52;
-    cursor: default;
-    pointer-events: none;
+  .portale-art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid var(--lumina-border);
+    filter: brightness(0.9) saturate(0.95) contrast(1.02);
+    transition: filter 0.3s ease;
   }
-
-  .portale-glyph {
-    font-size: 22px;
-    color: var(--lumina-gold);
-    text-shadow: 0 0 16px rgba(212, 168, 75, 0.4);
-    line-height: 1;
+  .portale--mondo .portale-art {
+    background-image: url('/assets/home-card-mondo.webp');
+  }
+  .portale--lance .portale-art {
+    background-image: url('/assets/home-card-lance.webp');
+    background-position: center 38%;
+  }
+  .portale--xandria .portale-art {
+    background-image: url('/assets/home-card-xandria.webp');
+  }
+  a.portale:hover .portale-art {
+    filter: brightness(1) saturate(1) contrast(1.02);
   }
 
   .portale-body {
+    padding: 26px 26px 24px;
+    display: flex;
+    flex-direction: column;
     flex: 1;
   }
 
   .portale-eyebrow {
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.38em;
     text-transform: uppercase;
     color: var(--lumina-gold-dim);
@@ -383,11 +436,10 @@ const ogDescription =
 
   .portale-title {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 500;
+    font-size: clamp(20px, 1.8vw, 24px);
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--lumina-fg-gold);
     margin: 0 0 14px;
     background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
     -webkit-background-clip: text;
@@ -397,31 +449,33 @@ const ogDescription =
 
   .portale-desc {
     font-family: var(--font-serif);
-    font-size: var(--font-size-prose);
+    font-size: 17px;
     line-height: 1.75;
     color: var(--lumina-fg-muted);
-    margin: 0;
+    margin: 0 0 22px;
+    flex: 1;
+    text-wrap: pretty;
+  }
+
+  .portale-cta {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--lumina-gold-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
 
   .portale-arrow {
-    font-family: var(--font-display);
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--lumina-gold-dim);
-    transition: color 0.3s ease, transform 0.3s ease;
-    align-self: flex-start;
+    font-family: var(--font-body);
+    font-size: 16px;
+    transition: transform 0.3s ease;
   }
 
   a.portale:hover .portale-arrow {
-    color: var(--lumina-gold);
-    transform: translateX(6px);
-  }
-
-  .portale-arrow--soon {
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    opacity: 0.55;
+    transform: translateX(4px);
   }
 
   .hero-desc {
@@ -446,12 +500,169 @@ const ogDescription =
     font-style: italic;
   }
 
+  /* ============================================================
+   * ENRICHMENTS — eyebrow ornate, dividers tripartiti, corner
+   * brackets, vignette + coda sul final-cta. Stesso vocabolario
+   * decorativo delle pagine /xandria /risveglio /le-lance.
+   * ============================================================ */
+
+  /* ── Rune divider tripartito (override del singolo ◆ esistente) ── */
+  .rune-divider--triple {
+    font-family: var(--font-display);
+    color: var(--lumina-gold);
+    font-size: 14px;
+    letter-spacing: 0.4em;
+    line-height: 1;
+    text-shadow:
+      0 2px 12px rgba(0, 0, 0, 0.9),
+      0 0 18px rgba(212, 168, 75, 0.5);
+  }
+  .rune-divider--triple::before,
+  .rune-divider--triple::after {
+    width: 92px;
+    background: linear-gradient(90deg, transparent, var(--lumina-gold));
+  }
+  .rune-divider--triple::after {
+    background: linear-gradient(270deg, transparent, var(--lumina-gold));
+  }
+
+  /* ── Portali section head (eyebrow + h2) ── */
+  .portali-head {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .portali-eyebrow {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--lumina-gold-dim);
+    margin-bottom: 18px;
+  }
+  .portali-section-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 38px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.15;
+    background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Eyebrow-block ornata (sezione Risveglio) ── */
+  .eyebrow-block--ornate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+  .eyebrow-block--ornate::before {
+    content: none; /* reset eventuale ::before del base */
+  }
+  .eyebrow-block--ornate > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .eyebrow-block--ornate > span::before,
+  .eyebrow-block--ornate > span::after {
+    content: '';
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lumina-gold-dim));
+  }
+  .eyebrow-block--ornate > span::after {
+    background: linear-gradient(270deg, transparent, var(--lumina-gold-dim));
+  }
+
+  /* ── Corner brackets sui pillar risveglio ── */
+  .pillar {
+    position: relative;
+    isolation: isolate;
+  }
+  .pillar-frame {
+    position: absolute;
+    inset: 14px;
+    z-index: 0;
+    pointer-events: none;
+    border: 1px solid rgba(212, 168, 75, 0.14);
+    border-radius: 2px;
+  }
+  .pillar-frame::before,
+  .pillar-frame::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--lumina-gold-dim);
+  }
+  .pillar-frame::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .pillar-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+  .pillar > .pillar-num,
+  .pillar > .pillar-glyph,
+  .pillar > h3,
+  .pillar > p {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Final-CTA wrapping + nuovi elementi (rune + coda) ── */
+  .final-cta-content {
+    position: relative;
+    z-index: 2;
+  }
+  .final-cta-rune {
+    font-family: var(--font-display);
+    color: var(--lumina-gold);
+    font-size: 13px;
+    letter-spacing: 0.5em;
+    margin: 8px 0 22px;
+    line-height: 1;
+    text-shadow:
+      0 2px 12px rgba(0, 0, 0, 0.9),
+      0 0 18px rgba(212, 168, 75, 0.4);
+  }
+  .final-cta-coda {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.65;
+    color: var(--lumina-fg-muted);
+    margin: 36px auto 0;
+    max-width: 520px;
+    text-wrap: balance;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  }
+
   @media (max-width: 900px) {
     .portali-section {
       padding: 80px 24px;
     }
     .portali {
       grid-template-columns: 1fr;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      width: 36px;
     }
   }
 </style>

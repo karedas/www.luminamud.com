@@ -1,0 +1,539 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import '../styles/xandria.css';
+
+const title = 'Xandria · Lumina · La Capitale di marmo e oro, il Coro del Velo, la Corte degli Integri';
+const description =
+  "Al centro del Reame siede Xandria, capitale di marmo bianco e oro filato. Tre volti, una sola voce: le Guglie del Velo, la Cattedrale del Coro, il Trono della Luce. Sotto la bellezza, una corte di vipere intessuta d'oro.";
+const ogTitle = 'Xandria · Lumina';
+const ogDescription =
+  "Marmo bianco, oro, canto perpetuo di Syrax. Sotto la bellezza accecante, una corte di vipere intessuta d'oro. La Regina si mostra raramente in pubblico. Si dice per devozione.";
+
+interface Volto {
+  num: string;
+  glyph: string;
+  eyebrow: string;
+  name: string;
+  cap: string;
+}
+
+const VOLTI: Volto[] = [
+  {
+    num: 'I',
+    glyph: '✦',
+    eyebrow: 'Il marmo',
+    name: 'Le Guglie',
+    cap: 'Marmo bianco che si arrampica fino al velo del cielo, e oro che lo trattiene.',
+  },
+  {
+    num: 'II',
+    glyph: '☉',
+    eyebrow: 'Il canto',
+    name: 'Il Coro',
+    cap: 'La Cattedrale dove il canto di Syrax non smette mai, neanche quando i Cantori cadono.',
+  },
+  {
+    num: 'III',
+    glyph: '✠',
+    eyebrow: 'L\'oro',
+    name: 'Il Trono',
+    cap: 'La Regina Krys-Thea II, da cui scende l\'Icore, e a cui torna ogni sentenza.',
+  },
+];
+
+interface Maschera {
+  glyph: string;
+  name: string;
+  role: string;
+  line: string;
+}
+
+const MASCHERE: Maschera[] = [
+  {
+    glyph: '✠',
+    name: 'I Mastini',
+    role: 'gli Inquisitori di Xandros',
+    line: 'Vestono di nero e oro. Bussano sempre tre volte. Chi apre alla terza non viene mai dichiarato innocente.',
+  },
+  {
+    glyph: '☉',
+    name: 'I Cantori del Velo',
+    role: 'i monaci di Syrax',
+    line: 'Si danno il cambio ogni quattro ore. Se la luce vacilla, è perché qualcuno fra loro ha respirato fuori tempo.',
+  },
+  {
+    glyph: '✤',
+    name: 'I Custodi della Prima Luce',
+    role: 'i sacerdoti del Risveglio',
+    line: 'Conoscono il tuo nome prima di te. Non te lo chiedono. Te lo dicono, e tu non hai modo di verificare.',
+  },
+  {
+    glyph: '⬡',
+    name: 'I Cancellieri d\'Oro',
+    role: 'la mano amministrativa del Trono',
+    line: 'Ogni Risorto che entra in città passa fra le loro penne. Quello che scrivono di te non lo leggerai mai.',
+  },
+  {
+    glyph: '◈',
+    name: 'Gli Integri',
+    role: 'i cittadini di sangue dorato',
+    line: 'L\'Icore stilla dal Trono e scorre nelle loro vene. Quando il bagliore si spegne, e di tanto in tanto accade, gli si chiede di tacere.',
+  },
+];
+---
+
+<BaseLayout
+  current="xandria"
+  bodyClass="xandria-page"
+  footerScreenLabel="12 Footer"
+  title={title}
+  description={description}
+  ogType="article"
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  twitterTitle={ogTitle}
+  twitterDescription={ogDescription}
+  ogImage="https://www.luminamud.com/assets/xandria-hero-day.webp"
+  ogImageWidth={1024}
+  ogImageHeight={576}
+  ogImageAlt="Xandria, capitale di Lumina, vista panoramica diurna con le Sette Lance svettanti all'orizzonte"
+  ogUrl="https://www.luminamud.com/xandria.html"
+  preloadImages={[{ href: '/assets/xandria-hero-day.webp', fetchpriority: 'high' }]}
+>
+  {/* ===== HERO — pan diurno/notturno con toggle giorno/notte =====
+       Due layer bg sovrapposti (day + night) con cross-fade via opacity.
+       Toggle btn in alto-destra con icone luna/sole; auto-switch ogni
+       15s finché l'utente non interagisce. */}
+  <section class="xandria-hero" data-screen-label="01 Hero" data-hero-mode="day">
+    <div class="xandria-hero-bg xandria-hero-bg--day" aria-hidden="true"></div>
+    <div class="xandria-hero-bg xandria-hero-bg--night" aria-hidden="true"></div>
+    <div class="xandria-hero-fade" aria-hidden="true"></div>
+
+    <div class="xandria-hero-content">
+      <div class="xandria-hero-eyebrow"><span>La Capitale</span></div>
+      <h1 class="xandria-hero-title">Xandria</h1>
+      <p class="xandria-hero-deck">
+        Marmo bianco. Oro filato. Il canto perpetuo di Syrax che non si interrompe
+        mai, neanche quando i Cantori cadono. La città che il Reame chiama il
+        proprio centro, e che si dichiara tale a ogni alba.
+      </p>
+      <div class="xandria-hero-rule" aria-hidden="true">◆</div>
+
+      <button
+        type="button"
+        class="xandria-hero-toggle"
+        data-xandria-hero-toggle
+        aria-label="Cambia tra giorno e notte"
+      >
+        <span class="xandria-hero-toggle-icon xandria-hero-toggle-icon--moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.2A8 8 0 0 1 9.8 3.5 8 8 0 1 0 20.5 14.2Z"/>
+          </svg>
+        </span>
+        <span class="xandria-hero-toggle-icon xandria-hero-toggle-icon--sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="xandria-hero-bottom-fade" aria-hidden="true"></div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const hero = document.querySelector('.xandria-hero[data-hero-mode]');
+      const btn = hero?.querySelector('[data-xandria-hero-toggle]');
+      if (!hero || !btn) return;
+      /* Guard contro doppio binding: Astro is:inline può essere eseguito
+         più volte se la pagina viene re-renderata via prefetch/view
+         transitions, e raddoppierebbe l'handler → ogni click toglierebbe
+         e rimetterebbe lo stato. */
+      if (btn.dataset.heroToggleWired === '1') return;
+      btn.dataset.heroToggleWired = '1';
+
+      const AUTO_MS = 15000;
+      let autoTimer = window.setInterval(autoSwitch, AUTO_MS);
+
+      function setMode(mode) {
+        hero.dataset.heroMode = mode;
+      }
+      function toggleMode() {
+        const next = hero.dataset.heroMode === 'day' ? 'night' : 'day';
+        setMode(next);
+      }
+      function autoSwitch() {
+        toggleMode();
+      }
+      function stopAuto() {
+        if (autoTimer !== null) {
+          window.clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      btn.addEventListener('click', () => {
+        toggleMode();
+        stopAuto();
+      });
+    })();
+  </script>
+
+  {/* ===== INTRO — prologue + drop-cap ===== */}
+  <section class="xandria-intro" data-screen-label="02 Introduzione">
+    <div class="xandria-intro-wrap">
+      <div class="xandria-intro-eyebrow">◆ Apertura</div>
+
+      <p class="xandria-intro-lead">
+        <span class="xandria-intro-dropcap" aria-hidden="true">N</span><span class="xandria-intro-lead-rest">el cuore esatto del Reame, sospesa fra quattro Lance e attraversata da
+        sette fiumi, sorge <em>Xandria</em>. Le sue guglie si vedono da ogni
+        provincia, e ogni Risorto, dovunque apra gli occhi, è già stato indirizzato
+        qui prima ancora di pronunciare il proprio nome.</span>
+      </p>
+
+      <p>
+        È la città di marmo bianco e oro che si addita come la prova
+        terrena della Grazia. Le sue cupole catturano il sole di <em>Syrax</em>,
+        i suoi acquedotti trasportano un'acqua che si dice non si guasti mai, e
+        nessun Mastino di <em>Xandros</em> ha mai dichiarato un suo abitante
+        manifestamente innocente: la simmetria è perfetta.
+      </p>
+
+      <div class="xandria-intro-rule" aria-hidden="true">◇&nbsp;◆&nbsp;◇</div>
+
+      <p class="xandria-intro-coda">
+        Quando entrerai per la prima volta dalle sue porte, ti accorgerai di
+        avere già fatto un inchino prima di decidere di farlo. È una città che
+        si ricorda meglio di quanto tu ricordi te stesso.
+      </p>
+    </div>
+  </section>
+
+  {/* ===== TRYPTICH — i tre volti, banda iconografica ===== */}
+  <section class="xandria-tryptich" id="volti" data-screen-label="03 Tre Volti">
+    <header class="xandria-tryptich-head">
+      <div class="xandria-tryptich-eyebrow">◆ Tre Volti</div>
+      <h2 class="xandria-tryptich-title">Una sola voce, tre maschere d'oro</h2>
+      <p class="xandria-tryptich-deck">
+        La capitale si lascia leggere come un trittico d'altare: l'altezza che
+        canta il cielo, la voce che lo trattiene, la mano che ne firma la
+        sentenza. Sono volti diversi della stessa luce. Così almeno si predica.
+      </p>
+    </header>
+
+    <div class="xandria-tryptich-panels">
+      {VOLTI.map((v, i) => (
+        <article class={`xandria-tryptich-panel xandria-tryptich-panel--${i + 1}`}>
+          <div class="xandria-tryptich-panel-art" aria-hidden="true"></div>
+          <div class="xandria-tryptich-panel-frame" aria-hidden="true"></div>
+          <div class="xandria-tryptich-panel-body">
+            <div class="xandria-tryptich-panel-num" aria-hidden="true">{v.num}</div>
+            <div class="xandria-tryptich-panel-glyph" aria-hidden="true">{v.glyph}</div>
+            <div class="xandria-tryptich-panel-eyebrow">{v.eyebrow}</div>
+            <h3 class="xandria-tryptich-panel-name">{v.name}</h3>
+            <p class="xandria-tryptich-panel-cap">{v.cap}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {/* ===== VOLTO I — Le Guglie (immagine sx, testo dx) ===== */}
+  <section class="xandria-volto xandria-volto--alpha" id="volto-guglie" data-screen-label="04 Volto I · Guglie">
+    <div class="xandria-volto-wrap">
+      <figure class="xandria-volto-art xandria-volto-art--guglie">
+        <div class="xandria-volto-art-frame"></div>
+        <figcaption class="xandria-volto-art-caption">
+          ◆ Le Guglie del Velo, viste dal Foro delle Sentenze
+        </figcaption>
+      </figure>
+
+      <div class="xandria-volto-text">
+        <div class="xandria-volto-eyebrow">
+          <span class="xandria-volto-num" aria-hidden="true">I</span>
+          <span class="xandria-volto-eyebrow-sep" aria-hidden="true">·</span>
+          Il marmo
+        </div>
+        <h3 class="xandria-volto-title">Le Guglie del Velo</h3>
+        <p class="xandria-volto-epi">Dove il marmo finisce, comincia l'oro.</p>
+
+        <p>
+          Le guglie di Xandria si arrampicano fino al velo del cielo. Sono di
+          marmo bianco e di un oro che non si ossida mai, e ognuna porta in
+          cima una statua dorata di un Integro illustre: cavalieri di
+          <em>Xandros</em>, Cantori di Syrax, Cancellieri d'Oro a cui i Re del
+          passato hanno concesso la posa eterna.
+        </p>
+        <p>
+          Le scalinate che le congiungono non finiscono mai del tutto. Si dice
+          che <em>Auron</em> stesso ne abbia disegnato la pianta, e che a chi le
+          percorra in preghiera scenda dal cielo una sapienza che a parole non
+          si trasmette. Non risulta che a nessuno sia mai stato chiesto di
+          dimostrarla.
+        </p>
+
+        <blockquote class="xandria-volto-whisper">
+          <span class="xandria-volto-whisper-mark" aria-hidden="true">◇</span>
+          <p>
+            I capomastri che ne hanno guidato gli ultimi restauri non firmano
+            mai i registri di cantiere. È un'usanza, dicono. Si pensa per
+            umiltà. Si è smesso di domandare chi ne abbia tenuto memoria.
+          </p>
+        </blockquote>
+
+        <div class="xandria-volto-marginalia">
+          <span class="xandria-volto-marginalia-prefix">Si annota a margine</span>
+          <p class="xandria-volto-marginalia-text">
+            Da certi piani del Quartiere Alto, di notte, si sente cigolare il
+            marmo. Gli architetti di corte parlano di assestamento. È un
+            cigolio molto regolare.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ===== VOLTO II — Il Coro (full-bleed bg cattedrale, testo centrato) ===== */}
+  <section class="xandria-volto xandria-volto--beta" id="volto-coro" data-screen-label="05 Volto II · Coro">
+    <div class="xandria-volto-beta-bg" aria-hidden="true"></div>
+    <div class="xandria-volto-beta-shaft" aria-hidden="true"></div>
+
+    <div class="xandria-volto-beta-wrap">
+      <div class="xandria-volto-beta-head">
+        <div class="xandria-volto-eyebrow">
+          <span class="xandria-volto-num" aria-hidden="true">II</span>
+          <span class="xandria-volto-eyebrow-sep" aria-hidden="true">·</span>
+          Il canto
+        </div>
+        <h3 class="xandria-volto-title">La Cattedrale del Coro</h3>
+        <p class="xandria-volto-epi">Il canto che tiene in vita il sole.</p>
+      </div>
+
+      <div class="xandria-volto-beta-cols">
+        <p>
+          Sotto la cupola maggiore della <em>Cattedrale del Coro</em> i monaci di
+          Syrax si danno il cambio ogni quattro ore, e da prima che il Reame avesse
+          un nome non hanno mai lasciato cadere il canto. Finché la nota tiene,
+          la luce tiene. Quando una notte dura tre giorni, e accade, si
+          ringraziano i Cantori che l'hanno sopportata, e si ricordano i loro
+          nomi nei santi.
+        </p>
+        <p>
+          Di chi non torna dal turno, non si parla. È una cortesia liturgica,
+          spiegano i prefetti. Forse anche una precauzione amministrativa.
+        </p>
+      </div>
+
+      <blockquote class="xandria-volto-whisper xandria-volto-whisper--center">
+        <span class="xandria-volto-whisper-mark" aria-hidden="true">◇</span>
+        <p>
+          I bambini di Xandria, dormendo, cantano una variazione del Coro che
+          gli adulti non sanno riconoscere. Al risveglio non se la ricordano.
+          Anche loro, dunque, partecipano al turno.
+        </p>
+      </blockquote>
+
+      <div class="xandria-volto-marginalia xandria-volto-marginalia--center">
+        <span class="xandria-volto-marginalia-prefix">Si annota a margine</span>
+        <p class="xandria-volto-marginalia-text">
+          La cupola è stata restaurata sette volte. Le travi originali non si
+          sono mai trovate. Il canto, ufficialmente, non si è mai interrotto.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* ===== VOLTO III — Il Trono (testo sx, immagine dx) ===== */}
+  <section class="xandria-volto xandria-volto--gamma" id="volto-trono" data-screen-label="06 Volto III · Trono">
+    <div class="xandria-volto-wrap xandria-volto-wrap--mirror">
+      <div class="xandria-volto-text">
+        <div class="xandria-volto-eyebrow">
+          <span class="xandria-volto-num" aria-hidden="true">III</span>
+          <span class="xandria-volto-eyebrow-sep" aria-hidden="true">·</span>
+          L'oro
+        </div>
+        <h3 class="xandria-volto-title">Il Trono della Luce</h3>
+        <p class="xandria-volto-epi">L'Icore stilla, e ogni sentenza torna.</p>
+
+        <p>
+          In cima al <em>Palazzo della Sentenza</em> siede la <em>Regina
+          Krys-Thea II</em>. Dal suo trono stilla l'Icore dorato che scorre
+          nelle vene dei cittadini di sangue puro. Lei lo dona, lei lo
+          riconosce, lei, per voce dei Mastini, lo ritira a chi smette di
+          meritarlo.
+        </p>
+        <p>
+          Si mostra raramente in pubblico. Si dice per devozione. Quando appare,
+          due file di Cancellieri d'Oro la precedono fendendo la folla, e a chi
+          la incrocia di lato è insegnato di non sollevare lo sguardo. Per
+          rispetto, certo. Per molte altre ragioni, presumibilmente.
+        </p>
+
+        <blockquote class="xandria-volto-whisper">
+          <span class="xandria-volto-whisper-mark" aria-hidden="true">◇</span>
+          <p>
+            Nessun ritratto coevo della Regina è mai uscito dalle mura del
+            Palazzo. Le sue monete recano un profilo, ma quel profilo cambia
+            leggermente ogni quattro o cinque conii. La zecca non risponde
+            alle domande, e nessuno è autorizzato a porle due volte.
+          </p>
+        </blockquote>
+
+        <div class="xandria-volto-marginalia">
+          <span class="xandria-volto-marginalia-prefix">Si annota a margine</span>
+          <p class="xandria-volto-marginalia-text">
+            Le scale che salgono al Trono sono di marmo nero. È l'unico marmo
+            nero di Xandria. Nessun Mastino sa dire da quale cava provenga.
+          </p>
+        </div>
+      </div>
+
+      <figure class="xandria-volto-art xandria-volto-art--trono">
+        <div class="xandria-volto-art-frame"></div>
+        <figcaption class="xandria-volto-art-caption">
+          ◆ La Regina Krys-Thea II sulla scala del Palazzo della Sentenza
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ===== LA CORTE — iconografia pura, 5 maschere d'oro ===== */}
+  <section class="xandria-corte" id="corte" data-screen-label="07 La Corte">
+    <header class="xandria-corte-head">
+      <div class="xandria-corte-eyebrow">◆ Le Cinque Colonne</div>
+      <h2 class="xandria-corte-title">Le cinque maschere d'oro</h2>
+      <p class="xandria-corte-deck">
+        Sotto la Regina, cinque ordini intessuti l'uno nell'altro reggono la
+        capitale. Si chiamano colonne. A chi le abita di sguincio viene
+        un'altra parola in mente, e si tiene per sé.
+      </p>
+    </header>
+
+    <ul class="xandria-corte-grid" role="list">
+      {MASCHERE.map((m) => (
+        <li class="xandria-corte-maschera">
+          <div class="xandria-corte-glyph-wrap" aria-hidden="true">
+            <span class="xandria-corte-glyph">{m.glyph}</span>
+            <span class="xandria-corte-glyph-ring"></span>
+          </div>
+          <h3 class="xandria-corte-name">{m.name}</h3>
+          <p class="xandria-corte-role">{m.role}</p>
+          <p class="xandria-corte-line">{m.line}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* ===== DIPTYCH GIORNO / NOTTE ===== */}
+  <section class="xandria-diptych" aria-labelledby="xandria-diptych-quote" data-screen-label="08 Giorno e Notte">
+    <header class="xandria-diptych-head">
+      <div class="xandria-diptych-eyebrow">◆ La stessa città, due luci</div>
+      <h2 id="xandria-diptych-quote" class="xandria-diptych-title">
+        Di giorno canta. Di notte ascolta.
+      </h2>
+    </header>
+
+    <div class="xandria-diptych-pair">
+      <figure class="xandria-diptych-half xandria-diptych-half--day">
+        <div class="xandria-diptych-art" aria-hidden="true"></div>
+        <figcaption class="xandria-diptych-caption">
+          <span class="xandria-diptych-caption-tag">Giorno</span>
+          <span class="xandria-diptych-caption-text">
+            Le guglie raccolgono il sole di Syrax e lo restituiscono alle
+            province. Ogni Risorto che cammina lungo il fiume si sente,
+            anche solo per un istante, all'altezza della Grazia.
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="xandria-diptych-half xandria-diptych-half--night">
+        <div class="xandria-diptych-art" aria-hidden="true"></div>
+        <figcaption class="xandria-diptych-caption">
+          <span class="xandria-diptych-caption-tag">Notte</span>
+          <span class="xandria-diptych-caption-text">
+            Le finestre si accendono una a una, dal basso verso il Palazzo.
+            I Mastini camminano in coppie. Le porte degli Integri si chiudono
+            con un suono che a Xandria si chiama silenzio.
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ===== INTERLUDIO ===== */}
+  <section class="xandria-interlude" aria-labelledby="xandria-interlude-quote" data-screen-label="09 Interludio">
+    <div class="xandria-interlude-bg" aria-hidden="true"></div>
+    <div class="xandria-interlude-overlay" aria-hidden="true"></div>
+    <div class="xandria-interlude-content">
+      <div class="xandria-interlude-ornament" aria-hidden="true">◇ ◆ ◇</div>
+      <blockquote id="xandria-interlude-quote" class="xandria-interlude-quote">
+        A Xandria nessuno mente.<br />
+        Si confeziona la verità con lo stesso oro con cui si fondono le monete.
+      </blockquote>
+      <div class="xandria-interlude-attr">Iscrizione sulla volta del Foro delle Sentenze</div>
+    </div>
+  </section>
+
+  {/* ===== ONWARD ===== */}
+  <section class="xandria-onward" data-screen-label="10 Continua">
+    <div class="xandria-onward-wrap">
+      <div class="xandria-onward-eyebrow">◆ Continua il viaggio</div>
+      <h2 class="xandria-onward-title">Oltre le mura</h2>
+
+      <div class="xandria-onward-cards">
+        <a class="xandria-onward-card xandria-onward-card--lance" href="/le-lance.html">
+          <div class="xandria-onward-card-art"></div>
+          <div class="xandria-onward-card-body">
+            <div class="xandria-onward-card-eyebrow">I Pilastri del Mondo</div>
+            <h3 class="xandria-onward-card-name">Le Sette Lance</h3>
+            <p class="xandria-onward-card-desc">
+              Quattro Custodi della Grazia, tre Ombre della Discordia. Quattro
+              guardano Xandria. Tre, si dice, le voltano le spalle.
+            </p>
+            <div class="xandria-onward-card-cta">
+              <span class="xandria-onward-card-cta-text">Entra</span>
+              <span class="xandria-onward-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="xandria-onward-card xandria-onward-card--risveglio" href="/risveglio.html">
+          <div class="xandria-onward-card-art"></div>
+          <div class="xandria-onward-card-body">
+            <div class="xandria-onward-card-eyebrow">Il Tuo Ingresso</div>
+            <h3 class="xandria-onward-card-name">Il Risveglio</h3>
+            <p class="xandria-onward-card-desc">
+              Tre soglie nei Templi della Prima Luce, prima ancora di mettere
+              piede a Xandria. Il luogo, il dono, il patto. La porta di bronzo,
+              poi, si apre da sola.
+            </p>
+            <div class="xandria-onward-card-cta">
+              <span class="xandria-onward-card-cta-text">Entra</span>
+              <span class="xandria-onward-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* ===== CHIUSA ===== */}
+  <section class="xandria-closing" data-screen-label="11 Chiusa">
+    <div class="xandria-closing-wrap">
+      <div class="xandria-closing-ornament" aria-hidden="true">◆</div>
+      <blockquote class="xandria-closing-quote">
+        È la più bella città del Reame. Se non ti convince, ripetilo finché
+        non lo fa. È così che si entra a Xandria. È così che si è imparato a
+        viverci.
+      </blockquote>
+      <div class="xandria-closing-attr">Marginalia di un Integro, scritta sul retro di una moneta cancellata</div>
+
+      <div class="xandria-closing-actions">
+        <a href="/mondo.html" class="btn-secondary">Torna al Reame</a>
+        <a href="/" class="btn-secondary xandria-closing-home">Torna all'inizio</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
