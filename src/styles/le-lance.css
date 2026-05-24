@@ -5,14 +5,16 @@
  * (shadow-tinted accents), and the closing pull-quote band.
  */
 
-/* ===== HERO ===== */
+/* ===== HERO =====
+   min-height aumentata per coerenza con /risveglio: l'immagine
+   respira di più prima del fade verso ink. */
 .lance-page .lance-hero {
   position: relative;
-  min-height: clamp(420px, 62vh, 640px);
+  min-height: clamp(520px, 78vh, 820px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(120px, 18vh, 200px) clamp(24px, 6vw, 80px) clamp(80px, 12vh, 140px);
+  padding: clamp(72px, 10vh, 120px) clamp(24px, 6vw, 80px) clamp(80px, 12vh, 140px);
   overflow: hidden;
 }
 
@@ -20,8 +22,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background:
-    url('/assets/hero-lance.webp') center 38% / cover no-repeat;
+  background: url('/assets/hero-lance.webp') center 38% / cover no-repeat;
   filter: brightness(0.92) saturate(1) contrast(1.02);
   transform: translateZ(0);
   will-change: transform;
@@ -47,11 +48,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 60% 50% at 50% 45%,
-    transparent 0%,
-    rgba(5, 6, 11, 0.45) 90%
-  );
+  background: radial-gradient(ellipse 60% 50% at 50% 45%, transparent 0%, rgba(5, 6, 11, 0.45) 90%);
 }
 
 /*
@@ -68,13 +65,27 @@
 }
 
 @keyframes lanceHeroSunBreath {
-  0%   { opacity: 0; }
-  18%  { opacity: 0.35; }
-  38%  { opacity: 0.88; }
-  52%  { opacity: 0.6; }
-  68%  { opacity: 0.95; }
-  85%  { opacity: 0.42; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.35;
+  }
+  38% {
+    opacity: 0.88;
+  }
+  52% {
+    opacity: 0.6;
+  }
+  68% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -89,14 +100,16 @@
   bottom: 0;
   left: 0;
   right: 0;
-  height: 260px;
+  /* fade molto ridotto: solo ~110px finali, curva trasparente fino al
+     70%, dim verso ink confinato negli ultimi pixel. */
+  height: 110px;
   z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(5, 6, 11, 0.4) 40%,
-    rgba(5, 6, 11, 0.85) 75%,
+    rgba(5, 6, 11, 0.18) 70%,
+    rgba(5, 6, 11, 0.68) 92%,
     var(--lumina-ink) 100%
   );
 }
@@ -133,18 +146,21 @@
   background: linear-gradient(270deg, transparent, var(--lumina-gold-dim));
 }
 
+/* Titolo pagina interna: ~25% più piccolo e leggero del wordmark
+   "LUMINA" della home (Cinzel 700 / 68px max). Sta sotto, non in
+   competizione. Più letter-spacing per dare maestosità senza peso. */
 .lance-page .lance-hero-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(40px, 6vw, 76px);
-  letter-spacing: 0.16em;
-  line-height: 1;
+  font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 54px);
+  letter-spacing: 0.22em;
+  line-height: 1.05;
   margin: 0 0 22px;
-  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 20%, #f5d27a 60%, #fbe8b3 100%);
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 25%, #f5d27a 65%, #fbe8b3 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 16px rgba(212, 168, 75, 0.18));
+  filter: drop-shadow(0 2px 14px rgba(212, 168, 75, 0.15));
 }
 
 .lance-page .lance-hero-deck {
@@ -158,23 +174,59 @@
   text-wrap: balance;
 }
 
+/* Divider ornato: due linee dorate con un glifo centrale. Eredita il
+   pattern di .rune-divider della home ma resta page-scoped. */
 .lance-page .lance-hero-rule {
-  width: 96px;
-  height: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
   margin: 0 auto;
-  background: linear-gradient(90deg, transparent, var(--lumina-gold-dim), transparent);
+  color: var(--lumina-gold);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.9),
+    0 0 18px rgba(212, 168, 75, 0.55);
 }
 
-/* ===== INTRODUZIONE ===== */
+.lance-page .lance-hero-rule::before,
+.lance-page .lance-hero-rule::after {
+  content: '';
+  height: 1px;
+  width: 88px;
+  background: linear-gradient(90deg, transparent, var(--lumina-gold));
+}
+
+.lance-page .lance-hero-rule::after {
+  background: linear-gradient(270deg, transparent, var(--lumina-gold));
+}
+
+/* ===== INTRODUZIONE =====
+   Invocazione scandita: eyebrow → lead con drop-cap manuscript →
+   secondo paragrafo → divider tripartito → coda italics. Stesso
+   pattern di /risveglio e /mondo per coerenza letteraria. */
 .lance-page .lance-intro {
   position: relative;
-  padding: clamp(72px, 9vh, 120px) clamp(24px, 6vw, 80px);
+  /* padding-top ridotto: il bottom-fade dell'hero finisce vicino al
+     prologo, niente più "buco nero" prima dell'eyebrow. */
+  padding: clamp(40px, 6vh, 72px) clamp(24px, 6vw, 80px) clamp(72px, 9vh, 120px);
 }
 
 .lance-page .lance-intro-wrap {
   max-width: 760px;
   margin: 0 auto;
   text-align: center;
+}
+
+.lance-page .lance-intro-eyebrow {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--lumina-gold-dim);
+  margin-bottom: 28px;
 }
 
 .lance-page .lance-intro p {
@@ -186,14 +238,46 @@
   text-wrap: pretty;
 }
 
-.lance-page .lance-intro p:last-child {
-  margin-bottom: 0;
-  color: var(--lumina-fg-muted);
+.lance-page .lance-intro p em {
+  color: var(--lumina-fg-gold);
   font-style: italic;
 }
 
-.lance-page .lance-intro p em {
-  color: var(--lumina-fg-gold);
+.lance-page .lance-intro-lead {
+  text-align: left;
+  overflow: hidden;
+}
+
+.lance-page .lance-intro-dropcap {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(64px, 7vw, 92px);
+  line-height: 0.85;
+  letter-spacing: 0;
+  margin: 8px 18px 0 0;
+  background: linear-gradient(180deg, #8a6520 0%, #d4a84b 25%, #f5d27a 65%, #fbe8b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(212, 168, 75, 0.18));
+}
+
+.lance-page .lance-intro-rule {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.4em;
+  color: var(--lumina-gold);
+  margin: 36px 0;
+  line-height: 1;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(212, 168, 75, 0.5);
+}
+
+.lance-page .lance-intro-coda {
+  margin-bottom: 0;
+  color: var(--lumina-fg-muted);
   font-style: italic;
 }
 
@@ -240,8 +324,11 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 80% at 50% 50%, transparent 60%, rgba(5, 6, 11, 0.45) 100%);
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    transparent 60%,
+    rgba(5, 6, 11, 0.45) 100%
+  );
 }
 
 .lance-page .lance-auron-art-caption {
@@ -256,7 +343,7 @@
 
 .lance-page .lance-auron-eyebrow {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--lumina-gold-dim);
@@ -310,7 +397,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--lumina-gold-dim);
   background: var(--lumina-ink);
   border-radius: 50%;
@@ -372,11 +459,7 @@
 }
 
 .lance-page .lance-section--ombre::before {
-  background: radial-gradient(
-    ellipse 80% 55% at 50% 50%,
-    rgba(170, 80, 70, 0.1),
-    transparent 75%
-  );
+  background: radial-gradient(ellipse 80% 55% at 50% 50%, rgba(170, 80, 70, 0.1), transparent 75%);
 }
 
 .lance-page .lance-section-wrap {
@@ -392,15 +475,15 @@
 
 .lance-page .lance-section-eyebrow {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: var(--lumina-gold-dim);
+  color: var(--lumina-gold);
   margin-bottom: 18px;
 }
 
 .lance-page .lance-section--ombre .lance-section-eyebrow {
-  color: var(--lumina-shadow-lo);
+  color: var(--lumina-shadow);
 }
 
 .lance-page .lance-section-title {
@@ -461,7 +544,10 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 26px 52px -26px rgba(0, 0, 0, 0.85);
-  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .lance-page .lancia--custode:hover {
@@ -515,15 +601,15 @@
 
 .lance-page .lancia-eyebrow {
   font-family: var(--font-display);
-  font-size: 11px;
-  letter-spacing: 0.36em;
+  font-size: 13px;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--lumina-gold-dim);
-  margin-bottom: 2px;
+  color: var(--lumina-gold);
+  margin-bottom: 4px;
 }
 
 .lance-page .lancia--ombra .lancia-eyebrow {
-  color: var(--lumina-shadow-lo);
+  color: var(--lumina-shadow);
 }
 
 .lance-page .lancia-name {
@@ -603,7 +689,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--lumina-gold-dim);
   background: var(--lumina-ink);
   border-radius: 50%;
@@ -635,21 +721,19 @@
 
 .lance-page .lancia-marginalia-prefix {
   font-family: var(--font-display);
-  font-size: 9.5px;
-  letter-spacing: 0.42em;
+  font-size: 13px;
+  letter-spacing: 0.38em;
   text-transform: uppercase;
-  color: #8a3a30;
-  opacity: 0.85;
+  color: #a44d40;
 }
 
 .lance-page .lancia-marginalia-text {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #b89c92;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #cdb3a8;
   margin: 0;
-  opacity: 0.82;
 }
 
 /* ===== INTERLUDIO ===== */
@@ -717,7 +801,7 @@
 
 .lance-page .lance-interlude-attr {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--lumina-gold-dim);
@@ -737,7 +821,7 @@
 
 .lance-page .lance-onward-eyebrow {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--lumina-gold-dim);
@@ -814,7 +898,7 @@
 
 .lance-page .lance-onward-card-eyebrow {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.38em;
   text-transform: uppercase;
   color: var(--lumina-gold-dim);
@@ -847,7 +931,7 @@
 
 .lance-page .lance-onward-card-cta {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--lumina-gold-dim);
@@ -931,7 +1015,7 @@
 
 .lance-page .lance-closing-attr {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--lumina-gold-dim);
@@ -969,8 +1053,7 @@
 
 @media (max-width: 720px) {
   .lance-page .lance-hero {
-    min-height: 380px;
-    padding-top: clamp(96px, 16vh, 140px);
+    padding-top: clamp(80px, 12vh, 120px);
   }
   .lance-page .lance-grid--four,
   .lance-page .lance-grid--three {
@@ -992,7 +1075,7 @@
     font-size: clamp(24px, 6vw, 36px);
   }
   .lance-page .lance-interlude-ornament {
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.5em;
     margin-bottom: 24px;
   }

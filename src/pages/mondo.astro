@@ -42,14 +42,14 @@ const HUB_CARDS: HubCard[] = [
     cta: 'Prossimamente',
   },
   {
-    href: null,
-    active: false,
+    href: '/risveglio.html',
+    active: true,
     variant: 'risveglio',
     eyebrow: 'Il Tuo Ingresso',
     title: 'Il Risveglio',
     desc: 'Apri gli occhi nei Templi della Prima Luce, senza memoria di chi eri. I Custodi te lo spiegheranno con pazienza: la Tabula Rasa non è una maledizione, è il più grande dei doni divini.',
     asset: '/assets/xandria-cathedral.webp',
-    cta: 'Prossimamente',
+    cta: 'Entra',
   },
   {
     href: null,
@@ -94,7 +94,9 @@ const HUB_CARDS: HubCard[] = [
 >
   <section class="mondo-hero" data-screen-label="01 Hero">
     <div class="mondo-hero-bg" aria-hidden="true"></div>
+    <div class="mondo-hero-bg mondo-hero-bg--bright" aria-hidden="true"></div>
     <div class="mondo-hero-fade" aria-hidden="true"></div>
+    <div class="mondo-hero-sun-pulse" aria-hidden="true"></div>
 
     <div class="mondo-hero-content">
       <div class="mondo-hero-eyebrow"><span>Il Reame Sospeso</span></div>
@@ -103,7 +105,7 @@ const HUB_CARDS: HubCard[] = [
         Un disco di carne e roccia sospeso nel vuoto. Sette pilastri lo reggono.
         Una Chiesa lo nomina.
       </p>
-      <div class="mondo-hero-rule" aria-hidden="true"></div>
+      <div class="mondo-hero-rule" aria-hidden="true">◆</div>
     </div>
 
     <div class="mondo-hero-bottom-fade" aria-hidden="true"></div>
@@ -111,12 +113,15 @@ const HUB_CARDS: HubCard[] = [
 
   <section class="mondo-intro" data-screen-label="02 Introduzione">
     <div class="mondo-intro-wrap">
-      <p>
-        Lumina è un disco di carne e roccia sospeso nel vuoto, tenuto insieme da
-        una forza che la Chiesa chiama <em>Grazia</em>. Sette pilastri colossali
-        lo reggono: quattro vengono cantati ogni mattina, tre vengono tenuti a
-        bada con la preghiera. Il Dogma dice che basta crederlo.
+      <div class="mondo-intro-eyebrow">◆ Apertura</div>
+
+      <p class="mondo-intro-lead">
+        <span class="mondo-intro-dropcap" aria-hidden="true">L</span><span class="mondo-intro-lead-rest">umina è un disco di carne e roccia sospeso nel vuoto, tenuto
+        insieme da una forza che la Chiesa chiama <em>Grazia</em>. Sette pilastri
+        colossali lo reggono: quattro vengono cantati ogni mattina, tre vengono
+        tenuti a bada con la preghiera. Il Dogma dice che basta crederlo.</span>
       </p>
+
       <p>
         Al centro siede <em>Xandria</em>, la sterminata capitale di marmo bianco,
         dove riposa la Regina degli Integri. Dal centro si dipanano le terre
@@ -124,7 +129,10 @@ const HUB_CARDS: HubCard[] = [
         che non perdona a nord. Il Dogma le chiama prove, e ai pellegrini che vi
         muoiono dedica un breve canto la domenica.
       </p>
-      <p>
+
+      <div class="mondo-intro-rule" aria-hidden="true">◇&nbsp;◆&nbsp;◇</div>
+
+      <p class="mondo-intro-coda">
         Tu sei appena nato. Aprirai gli occhi in un tempio della Prima Luce,
         senza memoria di chi eri. I Custodi te ne porgeranno una nuova, e ti
         spiegheranno che non c'è altra strada. Quello che troverai dipende da

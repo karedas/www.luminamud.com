@@ -1,5 +1,5 @@
 ---
-export type CurrentPage = 'home' | 'mondo' | 'lance' | 'xandria' | 'frammenti';
+export type CurrentPage = 'home' | 'mondo' | 'lance' | 'risveglio' | 'xandria' | 'frammenti';
 
 interface Props {
   current: CurrentPage;
@@ -7,7 +7,7 @@ interface Props {
 
 const { current } = Astro.props;
 
-type WorldPage = 'mondo' | 'lance' | 'xandria' | 'frammenti';
+type WorldPage = 'mondo' | 'lance' | 'risveglio' | 'xandria' | 'frammenti';
 
 interface NavEntry {
   kind: 'home' | 'link' | 'disabled' | 'dropdown';
@@ -26,6 +26,7 @@ const ENTRIES: NavEntry[] = [
     children: [
       { href: '/mondo.html', label: 'Il Continente', page: 'mondo' },
       { href: '/le-lance.html', label: 'Le Lance', page: 'lance' },
+      { href: '/risveglio.html', label: 'Il Risveglio', page: 'risveglio' },
       { label: 'Xandria', disabled: true },
       { label: 'Frammenti', disabled: true },
     ],
