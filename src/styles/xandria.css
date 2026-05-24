@@ -431,18 +431,17 @@
 }
 
 .xandria-page .xandria-tryptich-panel--2 .xandria-tryptich-panel-art {
-  background-image: url('/assets/xandria-coro.webp');
-  /* Asset has the gilded dome + procession of Cantori on the right side,
-     dawn-lit Xandria spread to the lower-left. In the 3:4 portrait crop
-     of the trittico we bias right so the dome + monks are the dominant
-     subject; the lower-city haze fades naturally into the bottom black
-     gradient. */
-  background-position: 72% 45%;
+  /* Volto II = Il Trono (era Coro) — pannello stairs centrale per la
+     Regina + monaci ai lati. */
+  background-image: url('/assets/xandria-stairs.webp');
+  background-position: center 30%;
 }
 
 .xandria-page .xandria-tryptich-panel--3 .xandria-tryptich-panel-art {
-  background-image: url('/assets/xandria-stairs.webp');
-  background-position: center 30%;
+  /* Volto III = Il Coro (era Trono) — cupola dorata + processione di
+     Cantori sulla loggia. Bias right per portrait 3:4. */
+  background-image: url('/assets/xandria-coro.webp');
+  background-position: 72% 45%;
 }
 
 /* Stacked vignette so caption text sits on near-black AND the four corners

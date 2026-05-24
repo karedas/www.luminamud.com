@@ -27,17 +27,17 @@ const VOLTI: Volto[] = [
   },
   {
     num: 'II',
-    glyph: '☉',
-    eyebrow: 'Il canto',
-    name: 'Il Coro',
-    cap: 'La Cattedrale dove il canto di Syrax non smette mai, neanche quando i Cantori cadono.',
-  },
-  {
-    num: 'III',
     glyph: '✠',
     eyebrow: 'L\'oro',
     name: 'Il Trono',
     cap: 'La Regina Krys-Thea II, da cui scende l\'Icore, e a cui torna ogni sentenza.',
+  },
+  {
+    num: 'III',
+    glyph: '☉',
+    eyebrow: 'Il canto',
+    name: 'Il Coro',
+    cap: 'La Cattedrale dove il canto di Syrax non smette mai, neanche quando i Cantori cadono.',
   },
 ];
 
@@ -296,15 +296,70 @@ const MASCHERE: Maschera[] = [
     </div>
   </section>
 
-  {/* ===== VOLTO II — Il Coro (full-bleed bg cattedrale, testo centrato) ===== */}
-  <section class="xandria-volto xandria-volto--beta" id="volto-coro" data-screen-label="05 Volto II · Coro">
+  {/* ===== VOLTO II — Il Trono (testo sx, immagine dx) ===== */}
+  <section class="xandria-volto xandria-volto--gamma" id="volto-trono" data-screen-label="05 Volto II · Trono">
+    <div class="xandria-volto-wrap xandria-volto-wrap--mirror">
+      <div class="xandria-volto-text">
+        <div class="xandria-volto-eyebrow">
+          <span class="xandria-volto-num" aria-hidden="true">II</span>
+          <span class="xandria-volto-eyebrow-sep" aria-hidden="true">·</span>
+          L'oro
+        </div>
+        <h3 class="xandria-volto-title">Il Trono della Luce</h3>
+        <p class="xandria-volto-epi">L'Icore stilla, e ogni sentenza torna.</p>
+
+        <p>
+          In cima al <em>Palazzo della Sentenza</em> siede la <em>Regina
+          Krys-Thea II</em>. Dal suo trono stilla l'Icore dorato che scorre
+          nelle vene dei cittadini di sangue puro. Lei lo dona, lei lo
+          riconosce, lei, per voce dei Mastini, lo ritira a chi smette di
+          meritarlo.
+        </p>
+        <p>
+          Si mostra raramente in pubblico. Si dice per devozione. Quando appare,
+          due file di Cancellieri d'Oro la precedono fendendo la folla, e a chi
+          la incrocia di lato è insegnato di non sollevare lo sguardo, per
+          rispetto.
+        </p>
+
+        <blockquote class="xandria-volto-whisper">
+          <span class="xandria-volto-whisper-mark" aria-hidden="true">◇</span>
+          <p>
+            Nessun ritratto coevo della Regina è mai uscito dalle mura del
+            Palazzo. Le sue monete recano un profilo, ma quel profilo cambia
+            leggermente ogni quattro o cinque conii. La zecca conserva i conii
+            in una cassa di ferro, e la chiave la tiene un solo Cancelliere
+            alla volta.
+          </p>
+        </blockquote>
+
+        <div class="xandria-volto-marginalia">
+          <span class="xandria-volto-marginalia-prefix">Si annota a margine</span>
+          <p class="xandria-volto-marginalia-text">
+            Le scale che salgono al Trono sono di marmo nero. È l'unico marmo
+            nero di Xandria. Nessun Mastino sa dire da quale cava provenga.
+          </p>
+        </div>
+      </div>
+
+      <figure class="xandria-volto-art xandria-volto-art--trono">
+        <div class="xandria-volto-art-frame"></div>
+        <figcaption class="xandria-volto-art-caption">
+          ◆ La Regina Krys-Thea II sulla scala del Palazzo della Sentenza
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ===== VOLTO III — Il Coro (full-bleed bg cattedrale, testo centrato) ===== */}
+  <section class="xandria-volto xandria-volto--beta" id="volto-coro" data-screen-label="06 Volto III · Coro">
     <div class="xandria-volto-beta-bg" aria-hidden="true"></div>
     <div class="xandria-volto-beta-shaft" aria-hidden="true"></div>
 
     <div class="xandria-volto-beta-wrap">
       <div class="xandria-volto-beta-head">
         <div class="xandria-volto-eyebrow">
-          <span class="xandria-volto-num" aria-hidden="true">II</span>
+          <span class="xandria-volto-num" aria-hidden="true">III</span>
           <span class="xandria-volto-eyebrow-sep" aria-hidden="true">·</span>
           Il canto
         </div>
@@ -344,61 +399,6 @@ const MASCHERE: Maschera[] = [
           sono mai trovate. Il canto, ufficialmente, non si è mai interrotto.
         </p>
       </div>
-    </div>
-  </section>
-
-  {/* ===== VOLTO III — Il Trono (testo sx, immagine dx) ===== */}
-  <section class="xandria-volto xandria-volto--gamma" id="volto-trono" data-screen-label="06 Volto III · Trono">
-    <div class="xandria-volto-wrap xandria-volto-wrap--mirror">
-      <div class="xandria-volto-text">
-        <div class="xandria-volto-eyebrow">
-          <span class="xandria-volto-num" aria-hidden="true">III</span>
-          <span class="xandria-volto-eyebrow-sep" aria-hidden="true">·</span>
-          L'oro
-        </div>
-        <h3 class="xandria-volto-title">Il Trono della Luce</h3>
-        <p class="xandria-volto-epi">L'Icore stilla, e ogni sentenza torna.</p>
-
-        <p>
-          In cima al <em>Palazzo della Sentenza</em> siede la <em>Regina
-          Krys-Thea II</em>. Dal suo trono stilla l'Icore dorato che scorre
-          nelle vene dei cittadini di sangue puro. Lei lo dona, lei lo
-          riconosce, lei, per voce dei Mastini, lo ritira a chi smette di
-          meritarlo.
-        </p>
-        <p>
-          Si mostra raramente in pubblico. Si dice per devozione. Quando appare,
-          due file di Cancellieri d'Oro la precedono fendendo la folla, e a chi
-          la incrocia di lato è insegnato di non sollevare lo sguardo. Per
-          rispetto, certo. Per molte altre ragioni, presumibilmente.
-        </p>
-
-        <blockquote class="xandria-volto-whisper">
-          <span class="xandria-volto-whisper-mark" aria-hidden="true">◇</span>
-          <p>
-            Nessun ritratto coevo della Regina è mai uscito dalle mura del
-            Palazzo. Le sue monete recano un profilo, ma quel profilo cambia
-            leggermente ogni quattro o cinque conii. La zecca conserva i conii
-            in una cassa di ferro, e la chiave la tiene un solo Cancelliere
-            alla volta.
-          </p>
-        </blockquote>
-
-        <div class="xandria-volto-marginalia">
-          <span class="xandria-volto-marginalia-prefix">Si annota a margine</span>
-          <p class="xandria-volto-marginalia-text">
-            Le scale che salgono al Trono sono di marmo nero. È l'unico marmo
-            nero di Xandria. Nessun Mastino sa dire da quale cava provenga.
-          </p>
-        </div>
-      </div>
-
-      <figure class="xandria-volto-art xandria-volto-art--trono">
-        <div class="xandria-volto-art-frame"></div>
-        <figcaption class="xandria-volto-art-caption">
-          ◆ La Regina Krys-Thea II sulla scala del Palazzo della Sentenza
-        </figcaption>
-      </figure>
     </div>
   </section>
 
