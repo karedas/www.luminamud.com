@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+
+const title = 'Privacy & Cookie · Lumina';
+const description = 'Cosa raccoglie il sito di Lumina, perché, e come revocare il consenso.';
+---
+
+<BaseLayout
+  current="home"
+  title={title}
+  description={description}
+  ogImage="https://www.luminamud.com/assets/hero-home.webp"
+  ogImageWidth={2528}
+  ogImageHeight={1411}
+  ogImageAlt="Lumina MUD"
+  ogUrl="https://www.luminamud.com/privacy"
+  bodyClass="page-privacy"
+>
+  <article class="privacy">
+    <header class="privacy__head">
+      <p class="privacy__eyebrow">Lumina</p>
+      <h1 class="privacy__title">Privacy &amp; Cookie</h1>
+      <p class="privacy__sub">Cosa raccogliamo, perché, e come dirci di smettere.</p>
+    </header>
+
+    <section class="privacy__section">
+      <h2>In sintesi</h2>
+      <p>
+        Lumina è un mondo in fase beta. Il sito è una vetrina: non chiede registrazione,
+        non vende nulla, non profila a fini pubblicitari. Raccogliamo solo i dati minimi
+        necessari per capire se il sito funziona e quante persone lo esplorano.
+      </p>
+    </section>
+
+    <section class="privacy__section">
+      <h2>Cookie e strumenti di misurazione</h2>
+      <p>
+        Se accetti dal banner che compare al primo accesso, il sito carica
+        <strong>Google Analytics 4</strong> (identificatore <code>G-ZN8VQQN2RN</code>).
+        Serve a misurare in forma aggregata pagine visitate, tempo di permanenza e
+        provenienza geografica a livello di Paese.
+      </p>
+      <p>
+        Analytics installa due cookie tecnici (<code>_ga</code>, <code>_ga_*</code>) con
+        scadenza fino a due anni. Non vengono usati per pubblicità, non sono incrociati
+        con account Google, e l'IP è anonimizzato lato Google. Il trasferimento dei dati
+        avviene verso server Google (UE / Stati Uniti) sulla base delle Clausole
+        Contrattuali Standard.
+      </p>
+      <p>
+        Se rifiuti, lo script non viene caricato e nessun cookie di misurazione
+        viene scritto. La scelta è ricordata localmente nel tuo browser
+        (<code>localStorage</code>, chiave <code>lumina-consent-v1</code>) e non
+        viene mai trasmessa altrove.
+      </p>
+    </section>
+
+    <section class="privacy__section">
+      <h2>Font e risorse</h2>
+      <p>
+        Tutti i font (Cinzel, Crimson Text, Inter) sono ospitati direttamente sul
+        nostro dominio: nessuna chiamata a CDN di terzi durante il caricamento delle
+        pagine. Niente font Google, niente embed social, niente pixel pubblicitari.
+      </p>
+    </section>
+
+    <section class="privacy__section">
+      <h2>Cambia idea</h2>
+      <p>
+        Puoi rivedere il consenso in qualsiasi momento. Usando il pulsante qui sotto
+        cancelli la scelta attuale: al prossimo caricamento il banner ricomparirà e
+        potrai accettare o rifiutare di nuovo.
+      </p>
+      <button type="button" class="privacy__btn" data-privacy-reset>
+        Reimposta preferenze cookie
+      </button>
+      <p class="privacy__reset-feedback" data-privacy-reset-feedback hidden>
+        Preferenze cancellate. Ricarica la pagina per rivedere il banner.
+      </p>
+    </section>
+
+    <section class="privacy__section">
+      <h2>Contatti</h2>
+      <p>
+        Per richieste relative a questi dati (accesso, cancellazione, opposizione)
+        puoi aprire un thread sul
+        <a href="https://forum.luminamud.com" target="_blank" rel="noopener">forum</a>
+        o passare dal Discord linkato in fondo a ogni pagina.
+      </p>
+    </section>
+  </article>
+
+  <script>
+    import { clearConsent } from '../lib/consent';
+
+    const btn = document.querySelector<HTMLButtonElement>('[data-privacy-reset]');
+    const feedback = document.querySelector<HTMLElement>('[data-privacy-reset-feedback]');
+    btn?.addEventListener('click', () => {
+      clearConsent();
+      if (feedback) feedback.hidden = false;
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .privacy {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+    color: var(--lumina-fg);
+    font-family: var(--font-serif);
+    font-size: var(--font-size-prose);
+    line-height: 1.7;
+  }
+  .privacy__head {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--lumina-border);
+  }
+  .privacy__eyebrow {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--lumina-gold);
+    margin: 0 0 0.75rem;
+  }
+  .privacy__title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--lumina-gold-hi);
+    margin: 0 0 0.6rem;
+    line-height: 1.1;
+  }
+  .privacy__sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--lumina-fg-muted);
+    font-size: clamp(18px, 2vw, 22px);
+    margin: 0;
+  }
+  .privacy__section {
+    margin-bottom: 2.5rem;
+  }
+  .privacy__section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--lumina-gold-hi);
+    margin: 0 0 0.85rem;
+  }
+  .privacy__section p {
+    margin: 0 0 0.9rem;
+  }
+  .privacy__section code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0.05em 0.4em;
+    background: rgba(212, 168, 75, 0.08);
+    border: 1px solid rgba(212, 168, 75, 0.18);
+    border-radius: 3px;
+    color: var(--lumina-gold-hi);
+  }
+  .privacy__section a {
+    color: var(--lumina-gold-hi);
+    text-decoration: underline;
+    text-decoration-color: rgba(212, 168, 75, 0.4);
+    text-underline-offset: 3px;
+  }
+  .privacy__section a:hover {
+    text-decoration-color: var(--lumina-gold);
+  }
+  .privacy__btn {
+    display: inline-block;
+    margin: 0.25rem 0 0.5rem;
+    padding: 0.7rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--lumina-gold-hi);
+    background: transparent;
+    border: 1px solid var(--lumina-gold-lo);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .privacy__btn:hover {
+    background: rgba(212, 168, 75, 0.08);
+    border-color: var(--lumina-gold);
+    box-shadow: var(--shadow-gold);
+  }
+  .privacy__reset-feedback {
+    margin-top: 0.75rem;
+    font-style: italic;
+    color: var(--lumina-fg-muted);
+    font-size: 0.95em;
+  }
+</style>

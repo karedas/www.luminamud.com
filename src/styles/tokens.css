@@ -1,4 +1,4 @@
-/* Font fetch via <link> in base-layout (avoid CSS-import waterfall + FOUT). */
+/* Fonts self-hosted via fonts.css → @fontsource (no Google CDN). */
 
 :root {
   --lumina-ink: #05060b;

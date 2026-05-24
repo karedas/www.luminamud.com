@@ -1,0 +1,169 @@
+---
+/**
+ * Consent banner — bottom-right sticky card.
+ * Visible only when no choice has been recorded; Accetta/Rifiuta dismiss it.
+ * Footer link opens /privacy where the choice can be revised.
+ *
+ * Visual state is driven inline by a tiny script that reads localStorage and
+ * toggles `data-state`. Rendered hidden by default to avoid FOUC on first
+ * paint, even when consent already exists.
+ */
+---
+
+<div class="consent-banner" data-state="hidden" role="dialog" aria-live="polite" aria-label="Cookie & Privacy">
+  <h2 class="consent-banner__title">Cookie & Privacy</h2>
+  <p class="consent-banner__body">
+    Usiamo alcuni cookie per misurare e migliorare l'esperienza su Lumina.
+  </p>
+  <div class="consent-banner__actions">
+    <button type="button" class="consent-banner__btn consent-banner__btn--primary" data-consent-action="accept">
+      Accetta
+    </button>
+    <button type="button" class="consent-banner__btn" data-consent-action="reject">
+      Rifiuta
+    </button>
+  </div>
+  <a href="/privacy.html" class="consent-banner__link">Dettagli nella Privacy →</a>
+</div>
+
+<script>
+  import { getConsent, setConsent, onConsentChange } from '../lib/consent';
+
+  const banner = document.querySelector<HTMLElement>('.consent-banner');
+  if (banner) {
+    const render = () => {
+      banner.dataset.state = getConsent() === null ? 'visible' : 'hidden';
+    };
+    render();
+
+    banner.querySelector<HTMLButtonElement>('[data-consent-action="accept"]')?.addEventListener(
+      'click',
+      () => setConsent('accepted'),
+    );
+    banner.querySelector<HTMLButtonElement>('[data-consent-action="reject"]')?.addEventListener(
+      'click',
+      () => setConsent('rejected'),
+    );
+
+    onConsentChange(render);
+  }
+</script>
+
+<style>
+  .consent-banner {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 9000;
+    width: min(340px, calc(100vw - 2.5rem));
+    padding: 1rem 1.1rem 1rem;
+    background: #111427;
+    border: 1px solid var(--lumina-gold, #d4a84b);
+    border-radius: 6px;
+    box-shadow:
+      0 0 0 1px rgba(212, 168, 75, 0.08) inset,
+      0 18px 40px -16px rgba(0, 0, 0, 0.7),
+      0 4px 12px -4px rgba(212, 168, 75, 0.18);
+    color: #e8e3d4;
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    transform: translateY(120%);
+    opacity: 0;
+    transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.24s ease;
+    pointer-events: none;
+  }
+
+  .consent-banner[data-state='visible'] {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .consent-banner__title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display, 'Cinzel', serif);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lumina-gold-hi, #f5d27a);
+  }
+
+  .consent-banner__body {
+    margin: 0 0 0.85rem;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #cfc8b5;
+  }
+
+  .consent-banner__actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .consent-banner__btn {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #e8e3d4;
+    background: transparent;
+    border: 1px solid var(--lumina-border, #221e18);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .consent-banner__btn:hover {
+    border-color: var(--lumina-gold, #d4a84b);
+    color: var(--lumina-gold-hi, #f5d27a);
+  }
+
+  .consent-banner__btn--primary {
+    background: var(--lumina-gold, #d4a84b);
+    border-color: var(--lumina-gold, #d4a84b);
+    color: #0a0c17;
+  }
+
+  .consent-banner__btn--primary:hover {
+    background: var(--lumina-gold-hi, #f5d27a);
+    border-color: var(--lumina-gold-hi, #f5d27a);
+    color: #0a0c17;
+  }
+
+  .consent-banner__btn:focus-visible {
+    outline: 2px solid var(--lumina-gold-hi, #f5d27a);
+    outline-offset: 2px;
+  }
+
+  .consent-banner__link {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--lumina-fg-dim, #7a735e);
+    text-decoration: none;
+    border-bottom: 1px dashed transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .consent-banner__link:hover {
+    color: var(--lumina-gold-hi, #f5d27a);
+    border-bottom-color: var(--lumina-gold, #d4a84b);
+  }
+
+  @media (max-width: 480px) {
+    .consent-banner {
+      right: 0.75rem;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      width: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .consent-banner {
+      transition: opacity 0.2s ease;
+      transform: none;
+    }
+  }
+</style>
