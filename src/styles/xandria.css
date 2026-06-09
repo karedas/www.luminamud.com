@@ -33,7 +33,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-position: center 56%;
+  background-position: center 28%;
   background-size: cover;
   background-repeat: no-repeat;
   filter: brightness(0.82) saturate(0.95) contrast(1.05);
@@ -144,7 +144,15 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse 62% 52% at 50% 48%, transparent 0%, rgba(5, 6, 11, 0.5) 90%);
+  /* Soft central wash behind the centred title block (the panorama is bright
+     here, so a gentle even scrim keeps the muted deck legible) easing out to a
+     darker rim — coherent with the scrim used on the other pages. */
+  background: radial-gradient(
+    ellipse 72% 58% at 50% 46%,
+    rgba(5, 6, 11, 0.34) 0%,
+    rgba(5, 6, 11, 0.16) 38%,
+    rgba(5, 6, 11, 0.55) 90%
+  );
 }
 
 .xandria-page .xandria-hero-bottom-fade {
@@ -1254,7 +1262,7 @@
   inset: 0;
   z-index: 0;
   background-size: cover;
-  background-position: center 56%;
+  background-position: center 28%;
   background-repeat: no-repeat;
   transition: transform 0.6s ease;
 }
