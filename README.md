@@ -39,8 +39,3 @@ src/
     base.css           # base typography
     site.css           # layout and components
 ```
-
-## Design system
-
-The brand (colors, type, imagery rules, voice and tone) comes from
-`D:\vhrazul\Lumina MUD Design System\`. Keep visual decisions consistent with that source.
