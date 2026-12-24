@@ -78,14 +78,14 @@ function mountDirection({signal,reduced,preference,sprites}){
  drawTracery(on,reduced);
 }
 function mountGallery(home,{on,signal,reduced,preference,sprites}){
- const slides=[
-  ['Il Reame delle Sette Lance','Ti svegli senza un nome. I Custodi lo chiamano un dono. A Xandria, ricordare è un’eresia.','Entra a Xandria','xandria','trono'],
-  ['Il Gelo Silente','Ti fermi. Sotto il ghiaccio, la serpe si ferma con te. Mancano ancora cento passi alla riva.','Attraversa il lago','gelo',''],
-  ['La Torre Capovolta','Tuo fratello è vivo. Per raggiungerlo devi attraversare la tela della Filatrice, cento metri sopra Xandria.','Sali sulla tela','sarti',''],
-  ['Sotto il marmo','Il fabbro lascia cadere un chiodo sulle scale. Due mandibole si chiudono sul gradino e spezzano il marmo.','Scendi nel buio','xandria','abisso']
- ];
  const thumbs=all('[data-scene]'),stage=$('.stage'),photo=stage.querySelector('.back');
  const bar=$('.sceneNav'),caption=$('.currentScene'),sub=$('.intro .subline'),copy=$('.intro p'),cta=$('.intro .gold');
+ const slides=[
+  {chapter:sub.textContent,line:copy.textContent,name:cta.textContent,target:'le-lance',scene:'xandria',anchor:'trono'},
+  {chapter:'Le terre selvagge',line:'Le guide del nord attraversano il Gelo Silente al buio. Sotto il ghiaccio, la serpe del lago segue la luce delle lanterne.',name:'Esplora il Gelo Silente',target:'gelo'},
+  {chapter:'La magia di Xandria',line:'Quando piove, sopra i tetti appare la tela che sorregge la Torre Capovolta. La Filatrice sente ogni passo sui suoi fili.',name:'Scopri la torre',target:'sarti'},
+  {chapter:'Giocare con le parole',line:'Scrivi le azioni del tuo personaggio. Esplora il Reame da solo o unisciti ad altri giocatori per una spedizione.',name:'Come si gioca',target:'gioco',scene:'xandria',anchor:'abisso'}
+ ];
  const duration=8500;
  const icon=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
  const left=icon('M15 5l-7 7 7 7'),right=icon('M9 5l7 7-7 7'),pause=icon('M9 6v12m6-12v12'),play=icon('M7 5l11 7-11 7Z');
@@ -128,10 +128,10 @@ function mountGallery(home,{on,signal,reduced,preference,sprites}){
   if(!frame&&!signal.aborted&&!stopped()&&onscreen&&!document.hidden&&!waiting)frame=requestAnimationFrame(tick);
  }
  function applyText(i,animated){
-  const [chapter,line,name,target,anchor]=slides[i];
+  const {chapter,line,name,target,scene=target,anchor}=slides[i];
   sub.textContent=chapter;copy.textContent=line;cta.textContent=name;
-  cta.setAttribute('href',url(target,i===0?'':anchor));
-  caption.setAttribute('href',url(target,anchor));caption.textContent=thumbs[i].title;
+  cta.setAttribute('href',url(target));
+  caption.setAttribute('href',url(scene,anchor));caption.textContent=thumbs[i].title;
   if(animated){
    for(const [j,el] of [sub,copy,cta].entries()){
     el.getAnimations().forEach(anim=>anim.cancel());
