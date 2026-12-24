@@ -972,4 +972,5 @@ body:has(.travelGrid) .toTop{right:calc(clamp(294px,23vw,370px) + 18px)}
 
 @media(max-width:1120px){header{translate:none}}
 body[data-page=gelo] .voicePhoto img{object-position:75% 48%}
+body[data-page=sarti] .voicePhoto img,.stage[data-art=sarti] img{object-position:78% 30%}
 .placeRows em{display:block;color:#b8c8d6;font:italic 15px/1.15 'Crimson Text',Georgia,serif;margin-top:3px}

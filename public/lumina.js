@@ -81,8 +81,8 @@ function mountGallery(home,{on,signal,reduced,preference,sprites}){
  const slides=[
   ['Il Reame delle Sette Lance','Ti svegli senza un nome. I Custodi lo chiamano un dono. A Xandria, ricordare è un’eresia.','Entra a Xandria','xandria','trono'],
   ['Il Gelo Silente','Ti fermi. Sotto il ghiaccio, la serpe si ferma con te. Mancano ancora cento passi alla riva.','Attraversa il lago','gelo',''],
-  ['La via delle Sete','Una tessitrice ti afferra il polso. «Copriti il volto. La Regina ti ha già fatto impiccare una volta.»','Segui la tessitrice','sarti',''],
-  ['Sotto il marmo','Sotto il palazzo della Regina, sei persone aspettano che tu torni. Qualcosa striscia sulla volta della galleria.','Scendi nel buio','xandria','abisso']
+  ['La Torre Capovolta','Tuo fratello è vivo. Per raggiungerlo devi attraversare la tela della Filatrice, cento metri sopra Xandria.','Sali sulla tela','sarti',''],
+  ['Sotto il marmo','Il fabbro lascia cadere un chiodo sulle scale. Due mandibole si chiudono sul gradino e spezzano il marmo.','Scendi nel buio','xandria','abisso']
  ];
  const thumbs=all('[data-scene]'),stage=$('.stage'),photo=stage.querySelector('.back');
  const bar=$('.sceneNav'),caption=$('.currentScene'),sub=$('.intro .subline'),copy=$('.intro p'),cta=$('.intro .gold');
