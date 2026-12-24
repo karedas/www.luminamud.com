@@ -8,13 +8,25 @@
 
 [[redirects]]
   from = "/reame.html"
-  to = "/mondo.html"
+  to = "/atlante.html"
   status = 301
   force = true
 
 [[redirects]]
   from = "/reame"
-  to = "/mondo"
+  to = "/atlante"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mondo.html"
+  to = "/atlante.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mondo"
+  to = "/atlante"
   status = 301
   force = true
 
