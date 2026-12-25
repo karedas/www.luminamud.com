@@ -79,12 +79,12 @@ function mountDirection({signal,reduced,preference,sprites}){
 }
 function mountGallery(home,{on,signal,reduced,preference,sprites}){
  const thumbs=all('[data-scene]'),stage=$('.stage'),photo=stage.querySelector('.back');
- const bar=$('.sceneNav'),caption=$('.currentScene'),sub=$('.intro .subline'),copy=$('.intro p'),cta=$('.intro .gold');
+ const bar=$('.sceneNav'),caption=$('.currentScene'),sub=$('.intro .subline'),copy=$('.intro p');
  const slides=[
-  {chapter:sub.textContent,line:copy.textContent,name:cta.textContent,target:'introduzione',scene:'xandria',anchor:'trono'},
-  {chapter:'Le terre selvagge',line:'Le guide del nord attraversano il Gelo Silente al buio. Sotto il ghiaccio, la serpe del lago segue la luce delle lanterne.',name:'Esplora il Gelo Silente',target:'gelo'},
-  {chapter:'La magia di Xandria',line:'Quando piove, sopra i tetti appare la tela che sorregge la Torre Capovolta. La Filatrice sente ogni passo sui suoi fili.',name:'Scopri la torre',target:'sarti'},
-  {chapter:'Giocare con le parole',line:'Scrivi le azioni del tuo personaggio. Esplora il Reame da solo o unisciti ad altri giocatori per una spedizione.',name:'Come si gioca',target:'gioco',scene:'xandria',anchor:'abisso'}
+  {chapter:sub.textContent,line:copy.textContent,scene:'xandria',anchor:'trono'},
+  {chapter:'Le terre selvagge',line:'Le guide del nord attraversano il Gelo Silente al buio. Sotto il ghiaccio, la serpe del lago segue la luce delle lanterne.',scene:'gelo'},
+  {chapter:'La magia di Xandria',line:'Quando piove, sopra i tetti appare la tela che sorregge la Torre Capovolta. La Filatrice sente ogni passo sui suoi fili.',scene:'sarti'},
+  {chapter:'Giocare con le parole',line:'Scrivi le azioni del tuo personaggio. Esplora il Reame da solo o unisciti ad altri giocatori per una spedizione.',scene:'xandria',anchor:'abisso'}
  ];
  const duration=8500;
  const icon=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
@@ -128,12 +128,11 @@ function mountGallery(home,{on,signal,reduced,preference,sprites}){
   if(!frame&&!signal.aborted&&!stopped()&&onscreen&&!document.hidden&&!waiting)frame=requestAnimationFrame(tick);
  }
  function applyText(i,animated){
-  const {chapter,line,name,target,scene=target,anchor}=slides[i];
-  sub.textContent=chapter;copy.textContent=line;cta.textContent=name;
-  cta.setAttribute('href',url(target));
+  const {chapter,line,scene,anchor}=slides[i];
+  sub.textContent=chapter;copy.textContent=line;
   caption.setAttribute('href',url(scene,anchor));caption.textContent=thumbs[i].title;
   if(animated){
-   for(const [j,el] of [sub,copy,cta].entries()){
+   for(const [j,el] of [sub,copy].entries()){
     el.getAnimations().forEach(anim=>anim.cancel());
     el.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:560,delay:j*70,fill:'backwards',easing:'cubic-bezier(.15,.64,.2,1)'});
    }
@@ -576,6 +575,7 @@ function stagecraft(){
  });
  releaseScene=()=>{scope.abort();lightObserver.disconnect();reveals.disconnect();resize.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame)};
  mountClientGallery({signal,reduced});
+ mountCommandPreview({signal});
  mountDirection({signal,reduced,preference,sprites});
 }
 
@@ -814,6 +814,99 @@ function mountClientGallery({signal,reduced}){
  observer.observe(stage);
  signal.addEventListener('abort',()=>observer.disconnect());
 }
+// Small, self-contained example. No network session or saved character.
+function mountCommandPreview({signal}){
+ const panel=$('.commandPreview');
+ if(!panel)return;
+ const observer=new IntersectionObserver(([entry])=>panel.classList.toggle('inView',entry.isIntersecting));
+ observer.observe($('.practiceScene'));
+ signal.addEventListener('abort',()=>observer.disconnect());
+ const log=$('.practiceLog'),field=$('#try-command'),tip=$('#command-tip');
+ const maps=all('.practiceMap img'),initial=log.cloneNode(true),openingTip=tip.innerHTML;
+ let beside=false,quest=false;
+ function line(message,kind=''){
+  const p=document.createElement('p');
+  p.className=kind;
+  p.textContent=message;
+  log.append(p);
+  if(log.childElementCount>40)log.firstElementChild.remove();
+ }
+ function hint(cmd,note){
+  const example=document.createElement('code');
+  example.textContent=cmd;
+  tip.replaceChildren('Scrivi ',example,' '+note);
+ }
+ function move(north){
+  beside=north;
+  maps[0].hidden=north;maps[1].hidden=!north;
+  line(north?'Ti sposti verso nord. Ora sei accanto ad Ariel.':'Ti sposti verso sud. Ariel è una casella a nord.');
+  if(north)hint('guarda Ariel','per osservare la sentinella.');
+  else hint('nord','per tornare da Ariel.');
+ }
+ function respond(cmd){
+  if(cmd==='aiuto'||cmd==='?'){
+   line('Comandi di questa scena · guarda, guarda nord, nord, sud, guarda Ariel, di Ariel: …, sussurra Ariel: …');
+  }else if(['nord','n','sud','s'].includes(cmd)){
+   const north=cmd.startsWith('n');
+   if(north!==beside)move(north);
+   else line('Qui finisce il tratto di cortile della prova. Puoi tornare a '+(beside?'sud.':'nord.'));
+  }else if(cmd==='guarda'){
+   line(initial.firstElementChild.textContent);
+   line(beside?'Ariel è accanto a te.':'Sei solo in questa casella.');
+  }else if(/^guarda (a )?(nord|sud|est|ovest)$/.test(cmd)){
+   if(!beside&&cmd.endsWith('nord')){
+    line('Verso nord vedi Ariel nel cortile della guardia.');
+    hint('nord','per avvicinarti.');
+   }else line('Non vedi nessuno in quella direzione.');
+  }else if(cmd==='guarda ariel'){
+   if(!beside){
+    line('Devi essere nella stessa casella per guardare quella persona.');
+    hint('nord','per avvicinarti.');
+   }else{
+    line('La sentinella della Porta del Falco. Un falco dorato risplende sul suo mantello.');
+    hint('di Ariel: posso attraversare il ponte?','o formula la tua domanda.');
+   }
+  }else if(/^(di|dici|sussurra) (?:ad? )?ariel\s*:\s*\S/.test(cmd)){
+   const whisper=cmd.startsWith('sussurra'),speech=cmd.slice(cmd.indexOf(':')+1);
+   const answer=speech.includes('ponte')?'Il ponte a ovest è praticabile. Tieni d’occhio le tracce sull’altra sponda.':
+    speech.includes('xandria')?'Da questa porta si entra nella parte settentrionale di Xandria.':
+    speech.includes('casermetta')?'Kael è nella casermetta a est. Bussa o apri la porta quando sei vicino.':
+    'Non ne so molto. Posso parlarti di Xandria, del ponte o della casermetta.';
+   line((whisper?'Ariel sussurra':'Ariel dice')+' «'+answer+'»','voiceLine');
+   if(!quest&&!whisper){
+    quest=true;
+    line('«Abbiamo trovato impronte sulla riva occidentale. Attraversa il ponte e guarda le tracce, poi torna da me.»','voiceLine');
+    line('Nuovo incarico · Tracce al torrente','questLine');
+   }
+   if(quest)tip.textContent='Nel gioco potrai seguire le impronte. Qui puoi ancora parlare con Ariel o ricominciare.';
+   else hint('di Ariel: cosa succede al ponte?','per parlarle a voce alta.');
+  }else{
+   line('Questo comando non è disponibile nella prova. Scrivi aiuto per vedere i comandi che puoi usare.');
+  }
+ }
+ $('.practiceInput').onsubmit=e=>{
+  e.preventDefault();
+  const raw=field.value.trim();
+  if(raw){
+   line('› '+raw,'written');
+   const echo=log.lastElementChild;
+   respond(raw.toLowerCase().replace(/\s+/g,' '));
+   field.value='';
+   // Keep the start of a long reply visible on small screens.
+   const reply=echo.nextElementSibling;
+   log.scrollTop+=reply.getBoundingClientRect().top-log.getBoundingClientRect().top;
+  }
+  field.focus({preventScroll:true});
+ };
+ panel.querySelector('[data-restart]').onclick=()=>{
+  beside=quest=false;
+  maps[0].hidden=false;maps[1].hidden=true;
+  log.replaceChildren(...initial.cloneNode(true).children);
+  tip.innerHTML=openingTip;
+  field.value='';
+  field.focus({preventScroll:true});
+ };
+}
 function activate(){
  const header=$('header'),menu=$('.menu'),toggle=$('.drop button');
  const drop=toggle.closest('.drop'),sub=$('#sub');
@@ -849,9 +942,6 @@ function activate(){
   const dialog=$('dialog');dialog.querySelector('img').src=source.src;dialog.querySelector('img').alt=source.alt;dialog.showModal();
  });
  $('dialog').onclick=e=>{if(e.target.closest('button')||e.target===$('dialog'))$('dialog').close()};
- all('[data-sample]').forEach(btn=>btn.onclick=()=>{
-  all('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',b===btn));$('.reply').textContent=btn.dataset.reply;
- });
  all('[data-next]').forEach(btn=>btn.onclick=()=>{
   all('[data-part]').forEach(x=>x.hidden=x.dataset.part!==btn.dataset.next);
   $('.tale section:not([hidden]) h1').focus({preventScroll:true});window.scrollTo(0,0);
