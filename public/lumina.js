@@ -81,7 +81,7 @@ function mountGallery(home,{on,signal,reduced,preference,sprites}){
  const thumbs=all('[data-scene]'),stage=$('.stage'),photo=stage.querySelector('.back');
  const bar=$('.sceneNav'),caption=$('.currentScene'),sub=$('.intro .subline'),copy=$('.intro p'),cta=$('.intro .gold');
  const slides=[
-  {chapter:sub.textContent,line:copy.textContent,name:cta.textContent,target:'le-lance',scene:'xandria',anchor:'trono'},
+  {chapter:sub.textContent,line:copy.textContent,name:cta.textContent,target:'introduzione',scene:'xandria',anchor:'trono'},
   {chapter:'Le terre selvagge',line:'Le guide del nord attraversano il Gelo Silente al buio. Sotto il ghiaccio, la serpe del lago segue la luce delle lanterne.',name:'Esplora il Gelo Silente',target:'gelo'},
   {chapter:'La magia di Xandria',line:'Quando piove, sopra i tetti appare la tela che sorregge la Torre Capovolta. La Filatrice sente ogni passo sui suoi fili.',name:'Scopri la torre',target:'sarti'},
   {chapter:'Giocare con le parole',line:'Scrivi le azioni del tuo personaggio. Esplora il Reame da solo o unisciti ad altri giocatori per una spedizione.',name:'Come si gioca',target:'gioco',scene:'xandria',anchor:'abisso'}
