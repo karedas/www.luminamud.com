@@ -575,6 +575,7 @@ function stagecraft(){
   if(panel&&!reduced.matches)panel.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600});
  });
  releaseScene=()=>{scope.abort();lightObserver.disconnect();reveals.disconnect();resize.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame)};
+ mountClientGallery({signal,reduced,preference});
  mountDirection({signal,reduced,preference,sprites});
 }
 
@@ -736,6 +737,64 @@ function mountPhotos(){
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const offline=typeof embedded!=='undefined';
 const asset=p=>offline?embedded[p]:p;
+function mountClientGallery({signal,reduced,preference}){
+ const gallery=$('.clientGallery');
+ if(!gallery)return;
+ const stage=gallery.querySelector('.clientStage'),toggle=gallery.querySelector('.clientToggle');
+ const choices=all('.clientChoices button'),slides=all('.clientStage figure');
+ let current=0,playing=!reduced.matches,visible=false,frame=0,last=0,elapsed=0;
+ function select(index){
+  current=(index+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{
+   slide.inert=i!==current;
+   choices[i].setAttribute('aria-pressed',String(i===current));
+  });
+  last=elapsed=0;
+  gallery.style.setProperty('--progress',0);
+ }
+ function tick(now){
+  if(!$('dialog[open],header.open')&&!stage.querySelector(':focus-visible')){
+   if(last)elapsed+=Math.min(100,now-last);
+   if(elapsed>=5500)select(current+1);
+   gallery.style.setProperty('--progress',elapsed/5500);
+  }
+  last=now;
+  frame=requestAnimationFrame(tick);
+ }
+ function refresh(){
+  cancelAnimationFrame(frame);
+  last=0;
+  toggle.textContent=playing?'Pausa':'Riprendi';
+  toggle.setAttribute('aria-label',toggle.textContent+' scorrimento automatico');
+  stage.setAttribute('aria-live',playing?'off':'polite');
+  if(visible&&playing&&!document.hidden)frame=requestAnimationFrame(tick);
+ }
+ const observer=new IntersectionObserver(([entry])=>{
+  visible=entry.intersectionRatio>=.3;
+  gallery.classList.toggle('inView',visible);
+  refresh();
+ },{threshold:.3});
+ observer.observe(stage);
+ signal.addEventListener('abort',()=>{observer.disconnect();cancelAnimationFrame(frame)});
+ const reset=()=>{playing=!reduced.matches;refresh()};
+ preference.addEventListener('change',reset,{signal});
+ window.addEventListener('lumina-motion',reset,{signal});
+ document.addEventListener('visibilitychange',refresh,{signal});
+ toggle.onclick=()=>{playing=!playing;refresh()};
+ gallery.querySelector('.clientPrev').onclick=()=>select(current-1);
+ gallery.querySelector('.clientNext').onclick=()=>select(current+1);
+ choices.forEach((button,i)=>{
+  button.onclick=()=>select(i);
+  button.onkeydown=e=>{
+   const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:choices.length-1}[e.key];
+   if(next===undefined)return;
+   e.preventDefault();
+   select(next);
+   choices[current].focus({preventScroll:true});
+  };
+ });
+ refresh();
+}
 function activate(){
  const header=$('header'),menu=$('.menu'),toggle=$('.drop button');
  const drop=toggle.closest('.drop'),sub=$('#sub');
