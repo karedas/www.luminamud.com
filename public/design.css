@@ -892,7 +892,7 @@ body:has(.clientGallery.inView) .toTop{visibility:hidden}
 .clientStrip{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:var(--gap);margin-top:var(--gap)}
 .clientArrow{display:grid;place-items:center;color:#eed5a6;background:#0d1d30;border:1px solid var(--line);min-height:44px}
 .clientArrow:hover{background:#1b3047;color:#fff4db;border-color:var(--gold)}
-.clientChoices{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:max(86px,calc((100% - 7 * var(--gap))/8));gap:var(--gap);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#776644 #091625;overscroll-behavior-x:contain}
+.clientChoices{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(86px,1fr);gap:var(--gap);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#776644 #091625;overscroll-behavior-x:contain}
 .clientChoices button{position:relative;opacity:.65;aspect-ratio:5/3;min-width:0}
 .clientChoices img{width:100%;height:100%}
 .clientChoices button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1}
