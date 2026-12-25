@@ -245,6 +245,9 @@ dialog button{position:absolute;top:0;right:0;background:#061120}
  .splash h1{font-size:clamp(2rem,8vw,3rem);margin:16px 0 9px}
  .splash p{font-size:1.09rem;line-height:1.49}
  .splash img{object-position:57% center}
+ [data-page=gioco] .splash img{object-position:83% center}
+ [data-page=comunita] .splash img{object-position:72% center}
+ [data-page=introduzione] .wide img{object-position:35% center}
  [data-page=mondo] .splash img{object-position:66% center}
  .chapters{gap:16px 24px;font-size:.78rem;padding:21px 5vw}
  .prose,.note,.example,.split,.social{width:88%;margin:60px auto}
