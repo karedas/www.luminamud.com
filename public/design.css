@@ -981,3 +981,24 @@ body[data-page=sarti] .voicePhoto img{object-position:97% top}
  body[data-page=sarti] .travelGrid .voicePhoto{min-height:min(40svh,85vw)}
 }
 .placeRows em{display:block;color:#b8c8d6;font:italic 15px/1.15 'Crimson Text',Georgia,serif;margin-top:3px}
+/* Introduzione */
+.house .founder{color:var(--gold);border-bottom:1px solid #c69e68a8}
+.house .founder:hover{color:var(--snow)}
+[data-page=introduzione] .splash{min-height:clamp(455px,39vw,780px);padding-bottom:clamp(44px,5vw,95px)}
+[data-page=introduzione] .splash .back{object-position:68% 32%}
+[data-page=introduzione] .splash h1{font-size:clamp(2rem,4.2vw,5rem)}
+[data-page=introduzione] .splash p{max-width:min(38ch,40vw)}
+[data-page=introduzione] .prose{width:min(87%,650px);margin:clamp(46px,5vw,78px) auto}
+[data-page=introduzione] .prose p{max-width:none}
+[data-page=introduzione] .prose+.prose{border-top:1px solid var(--line);padding-top:clamp(38px,4vw,64px)}
+[data-page=introduzione] .wide{width:min(100%,1080px);margin:0 auto}
+[data-page=introduzione] #giuramento p:last-child{font-style:italic;font-size:1.35em;color:var(--gold)}
+@media(max-width:760px){
+ [data-page=introduzione] .splash{min-height:clamp(510px,76svh,650px);padding-bottom:34px}
+ [data-page=introduzione] .splash .back{height:76%;object-position:70% 40%}
+ [data-page=introduzione] .splash:after{background:linear-gradient(0deg,#030c19 25%,#030c19b8 42%,transparent 66%),linear-gradient(180deg,#031123a8,transparent 35%)}
+ [data-page=introduzione] .splash p{max-width:38ch}
+ [data-page=introduzione] .chapters{display:grid;grid-template-columns:repeat(2,1fr);text-align:center;gap:0;padding:4px 3vw}
+ [data-page=introduzione] .chapters a{padding:13px 0}
+ [data-page=introduzione] .wide img{aspect-ratio:1.7}
+}
