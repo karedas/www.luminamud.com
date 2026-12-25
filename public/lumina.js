@@ -737,6 +737,38 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const offline=typeof embedded!=='undefined';
 const asset=p=>offline?embedded[p]:p;
 function activate(){
+ const gallery=$('.clientGallery');
+ if(gallery){
+  const choices=all('.clientChoices button'),movie=gallery.querySelector('video');
+  if(offline){
+   movie.poster=asset(movie.getAttribute('poster'));
+   movie.src=asset(movie.dataset.file);
+  }
+  const select=button=>{
+   const selected=document.getElementById(button.getAttribute('aria-controls'));
+   if(!selected.contains(movie))movie.pause();
+   for(const option of choices)option.setAttribute('aria-pressed',String(option===button));
+   gallery.querySelectorAll('figure').forEach(panel=>panel.hidden=panel!==selected);
+  };
+  choices.forEach((button,i)=>{
+   button.onclick=()=>{
+    select(button);
+    if(!movie.closest('figure').hidden){
+     const bounds=movie.getBoundingClientRect();
+     if(bounds.bottom>innerHeight||bounds.top<header.offsetHeight)movie.scrollIntoView({block:'center',behavior:'instant'});
+     movie.play().catch(()=>{});
+    }
+   };
+   button.onkeydown=e=>{
+    const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:choices.length-1}[e.key];
+    if(next===undefined)return;
+    e.preventDefault();
+    const target=choices[(next+choices.length)%choices.length];
+    target.focus({preventScroll:true});
+    select(target);
+   };
+  });
+ }
  const header=$('header'),menu=$('.menu'),toggle=$('.drop button');
  const drop=toggle.closest('.drop'),sub=$('#sub');
  let closeTimer;
