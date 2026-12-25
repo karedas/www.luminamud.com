@@ -6,40 +6,31 @@
  <section class="clientGallery" id="client" aria-labelledby="client-title" aria-roledescription="galleria">
   <h2 id="client-title">Dentro il client <small>Alpha</small></h2>
   <p>Il client è ancora in alpha. Qui vedi solo una parte del gioco. L’interfaccia, le mappe e le meccaniche potranno cambiare.</p>
-  <div class="clientControls">
-   <button type="button" class="clientPrev" aria-label="Schermata precedente">←</button>
-   <button type="button" class="clientToggle">Pausa</button>
-   <button type="button" class="clientNext" aria-label="Schermata successiva">→</button>
-  </div>
-  <div class="clientChoices" role="group" aria-label="Schermate di gioco">
-   <button type="button" aria-controls="scena-piazza" aria-pressed="true" aria-label="Client · Porta del Falco"><img src="mini-piazza.jpg" alt="" loading="lazy"><span>Client</span></button><button type="button" aria-controls="scena-fiume" aria-pressed="false" aria-label="Fiume · Il guado"><img src="mini-fiume.jpg" alt="" loading="lazy"><span>Fiume</span></button><button type="button" aria-controls="scena-valico" aria-pressed="false" aria-label="Valico · Il passo innevato"><img src="mini-valico.jpg" alt="" loading="lazy"><span>Valico</span></button><button type="button" aria-controls="scena-ponte" aria-pressed="false" aria-label="Ponte · La Valle delle torri"><img src="mini-ponte.jpg" alt="" loading="lazy"><span>Ponte</span></button><button type="button" aria-controls="scena-torcia" aria-pressed="false" aria-label="Torcia · Al calare del buio"><img src="mini-torcia.jpg" alt="" loading="lazy"><span>Torcia</span></button><button type="button" aria-controls="scena-locanda" aria-pressed="false" aria-label="Locanda · La sala della locanda"><img src="mini-locanda.jpg" alt="" loading="lazy"><span>Locanda</span></button><button type="button" aria-controls="scena-cantina" aria-pressed="false" aria-label="Cantina · Sotto la locanda"><img src="mini-cantina.jpg" alt="" loading="lazy"><span>Cantina</span></button><button type="button" aria-controls="scena-terra" aria-pressed="false" aria-label="A terra · La torcia a terra"><img src="mini-terra.jpg" alt="" loading="lazy"><span>A terra</span></button>
-  </div>
-  <div class="clientStage">
+  <div class="clientStage" aria-live="polite">
    <figure id="scena-piazza">
-    <button type="button" class="enlarge" aria-label="Ingrandisci · Porta del Falco"><img width="1536" height="938" loading="lazy" src="client-piazza.png" alt="Mentre esplori il cortile, puoi leggere le parole di Ariel e controllare l’equipaggiamento di Neris."><span>Ingrandisci ↗</span></button>
-    <figcaption><strong>Porta del Falco</strong> Mentre esplori il cortile, puoi leggere le parole di Ariel e controllare l’equipaggiamento di Neris.</figcaption>
+    <button type="button" class="clientZoom" aria-label="Ingrandisci · Porta del Falco" aria-haspopup="dialog"><img draggable="false" width="1536" height="938" loading="lazy" src="client-piazza.png" alt="Mentre esplori il cortile, puoi leggere le parole di Ariel e controllare l’equipaggiamento di Neris."></button>
    </figure><figure id="scena-fiume" inert>
-    <button type="button" class="enlarge" aria-label="Ingrandisci · Il guado"><img width="1560" height="936" loading="lazy" src="client-fiume.jpg" alt="Il sentiero si interrompe sulla riva. Una fila di massi affiora dalla corrente."><span>Ingrandisci ↗</span></button>
-    <figcaption><strong>Il guado</strong> Il sentiero si interrompe sulla riva. Una fila di massi affiora dalla corrente.</figcaption>
+    <button type="button" class="clientZoom" aria-label="Ingrandisci · Il guado" aria-haspopup="dialog"><img draggable="false" width="1560" height="936" loading="lazy" src="client-fiume.jpg" alt="Il sentiero si interrompe sulla riva. Una fila di massi affiora dalla corrente."></button>
    </figure><figure id="scena-valico" inert>
-    <button type="button" class="enlarge" aria-label="Ingrandisci · Il passo innevato"><img width="1240" height="744" loading="lazy" src="client-valico.jpg" alt="Oltre gli ultimi abeti, il sentiero sale fra le pareti di roccia coperte di neve."><span>Ingrandisci ↗</span></button>
-    <figcaption><strong>Il passo innevato</strong> Oltre gli ultimi abeti, il sentiero sale fra le pareti di roccia coperte di neve.</figcaption>
+    <button type="button" class="clientZoom" aria-label="Ingrandisci · Il passo innevato" aria-haspopup="dialog"><img draggable="false" width="1240" height="744" loading="lazy" src="client-valico.jpg" alt="Oltre gli ultimi abeti, il sentiero sale fra le pareti di roccia coperte di neve."></button>
    </figure><figure id="scena-ponte" inert>
-    <button type="button" class="enlarge" aria-label="Ingrandisci · La Valle delle torri"><img width="1560" height="936" loading="lazy" src="client-ponte.jpg" alt="Dal ponte di pietra si vedono le torri di guardia e la locanda sull’altra sponda."><span>Ingrandisci ↗</span></button>
-    <figcaption><strong>La Valle delle torri</strong> Dal ponte di pietra si vedono le torri di guardia e la locanda sull’altra sponda.</figcaption>
+    <button type="button" class="clientZoom" aria-label="Ingrandisci · La Valle delle torri" aria-haspopup="dialog"><img draggable="false" width="1560" height="936" loading="lazy" src="client-ponte.jpg" alt="Dal ponte di pietra si vedono le torri di guardia e la locanda sull’altra sponda."></button>
    </figure><figure id="scena-torcia" inert>
-    <button type="button" class="enlarge" aria-label="Ingrandisci · Al calare del buio"><img width="1560" height="936" loading="lazy" src="client-torcia.jpg" alt="Impugni la torcia e attraversi il ponte. Il cerchio di luce si sposta con te."><span>Ingrandisci ↗</span></button>
-    <figcaption><strong>Al calare del buio</strong> Impugni la torcia e attraversi il ponte. Il cerchio di luce si sposta con te.</figcaption>
+    <button type="button" class="clientZoom" aria-label="Ingrandisci · Sul ponte al crepuscolo" aria-haspopup="dialog"><img draggable="false" width="1560" height="936" loading="lazy" src="client-torcia.jpg" alt="Impugni la torcia e attraversi il ponte. Il cerchio di luce si sposta con te."></button>
    </figure><figure id="scena-locanda" inert>
-    <button type="button" class="enlarge" aria-label="Ingrandisci · La sala della locanda"><img width="1560" height="936" loading="lazy" src="client-locanda.jpg" alt="Tra le panche e i tavoli di quercia, una botola nel pavimento conduce in cantina."><span>Ingrandisci ↗</span></button>
-    <figcaption><strong>La sala della locanda</strong> Tra le panche e i tavoli di quercia, una botola nel pavimento conduce in cantina.</figcaption>
+    <button type="button" class="clientZoom" aria-label="Ingrandisci · La sala della locanda" aria-haspopup="dialog"><img draggable="false" width="1560" height="936" loading="lazy" src="client-locanda.jpg" alt="Tra le panche e i tavoli di quercia, una botola nel pavimento conduce in cantina."></button>
    </figure><figure id="scena-cantina" inert>
-    <button type="button" class="enlarge" aria-label="Ingrandisci · Sotto la locanda"><img width="1560" height="936" loading="lazy" src="client-cantina.jpg" alt="Scendi la scala con la torcia in mano. Alla luce della fiamma distingui le botti lungo le pareti."><span>Ingrandisci ↗</span></button>
-    <figcaption><strong>Sotto la locanda</strong> Scendi la scala con la torcia in mano. Alla luce della fiamma distingui le botti lungo le pareti.</figcaption>
+    <button type="button" class="clientZoom" aria-label="Ingrandisci · Torcia in mano nella cantina" aria-haspopup="dialog"><img draggable="false" width="1560" height="936" loading="lazy" src="client-cantina.jpg" alt="Scendi la scala con la torcia in mano. Alla luce della fiamma distingui le botti lungo le pareti."></button>
    </figure><figure id="scena-terra" inert>
-    <button type="button" class="enlarge" aria-label="Ingrandisci · La torcia a terra"><img width="1560" height="936" loading="lazy" src="client-terra.jpg" alt="Posi la torcia e fai qualche passo. La fiamma resta alle tue spalle."><span>Ingrandisci ↗</span></button>
-    <figcaption><strong>La torcia a terra</strong> Posi la torcia e fai qualche passo. La fiamma resta alle tue spalle.</figcaption>
+    <button type="button" class="clientZoom" aria-label="Ingrandisci · Torcia posata" aria-haspopup="dialog"><img draggable="false" width="1560" height="936" loading="lazy" src="client-terra.jpg" alt="Posi la torcia e fai qualche passo. La fiamma resta alle tue spalle."></button>
    </figure>
+  </div>
+  <div class="clientStrip">
+   <button type="button" class="clientArrow clientPrev" aria-label="Schermata precedente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 4 8 12l8 8"/></svg></button>
+   <div class="clientChoices" role="group" aria-label="Schermate di gioco">
+    <button type="button" aria-controls="scena-piazza" aria-pressed="true" aria-label="Porta del Falco" title="Porta del Falco"><img src="mini-piazza.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-controls="scena-fiume" aria-pressed="false" aria-label="Il guado" title="Il guado"><img src="mini-fiume.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-controls="scena-valico" aria-pressed="false" aria-label="Il passo innevato" title="Il passo innevato"><img src="mini-valico.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-controls="scena-ponte" aria-pressed="false" aria-label="La Valle delle torri" title="La Valle delle torri"><img src="mini-ponte.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-controls="scena-torcia" aria-pressed="false" aria-label="Sul ponte al crepuscolo" title="Sul ponte al crepuscolo"><img src="mini-torcia.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-controls="scena-locanda" aria-pressed="false" aria-label="La sala della locanda" title="La sala della locanda"><img src="mini-locanda.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-controls="scena-cantina" aria-pressed="false" aria-label="Torcia in mano nella cantina" title="Torcia in mano nella cantina"><img src="mini-cantina.jpg" alt="" loading="lazy" draggable="false"></button><button type="button" aria-controls="scena-terra" aria-pressed="false" aria-label="Torcia posata" title="Torcia posata"><img src="mini-terra.jpg" alt="" loading="lazy" draggable="false"></button>
+   </div>
+   <button type="button" class="clientArrow clientNext" aria-label="Schermata successiva"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></button>
   </div>
  </section>
  <h2>Le idee e gli strumenti</h2><p>Il mondo, i personaggi e le regole di Lumina nascono da idee originali. Nel lavoro creativo usiamo anche l’intelligenza artificiale per esplorare scene e produrre immagini, come quelle che accompagnano queste pagine.</p>
