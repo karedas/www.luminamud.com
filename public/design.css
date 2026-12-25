@@ -20,7 +20,7 @@ em{color:#f3dec2}
 img{display:block;width:100%;height:auto;object-fit:cover}
 .icon{display:inline-block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
 .star{stroke-width:.52}
-header,footer,.brand,#mainnav,.drop,.btn,.quiet,.actions,.kicker,.sceneNav,.thumbs,.caption,.chapters,.light,.light button,.options,.social,.tale button{display:flex;align-items:center}
+header,footer,.brand,#mainnav,.drop,.btn,.quiet,.actions,.kicker,.sceneNav,.thumbs,.caption,.chapters,.light,.light button,.social,.tale button{display:flex;align-items:center}
 header{height:var(--head);position:fixed;top:0;left:0;right:0;z-index:10;padding:0 4.7vw;justify-content:space-between;background:linear-gradient(180deg,#030d1bf0,#030d1b80 65%,transparent);transition:background .3s}
 header.solid,header.open,[data-page=prologo] header{background:#061223f7;backdrop-filter:blur(16px)}
 header:after{content:'';position:absolute;inset:auto 4.7vw 0;height:1px;background:linear-gradient(90deg,transparent,#e6cca04d 15%,#e6cca04d 85%,transparent)}
@@ -29,7 +29,7 @@ header:after{content:'';position:absolute;inset:auto 4.7vw 0;height:1px;backgrou
 .brand .star{width:42px;height:42px;filter:drop-shadow(0 0 7px #c7994244)}
 .brand sup{font:400 .78rem var(--display);letter-spacing:.06em;margin:-.65rem 0 0 -.5rem}
 #mainnav{gap:clamp(22px,2.4vw,48px)}
-#mainnav a,.btn,.kicker,.quiet,.reading,.chapters,.light,.caption,small,cite,.options button{font:600 .85rem/1.4 var(--display);letter-spacing:.075em}
+#mainnav a,.btn,.kicker,.quiet,.reading,.chapters,.light,.caption,small,cite{font:600 .85rem/1.4 var(--display);letter-spacing:.075em}
 #mainnav a,.kicker,.btn,.quiet,.caption,.reading,cite,.tile small{text-transform:uppercase}
 #mainnav>a,.drop>a{color:#fffaed;position:relative;text-shadow:0 1px 5px #020a15}
 #mainnav a[aria-current],#mainnav a:hover,#mainnav .active>a{color:var(--gold)}
@@ -82,7 +82,7 @@ header>.btn{min-height:42px;font-size:.8rem;padding:0 19px}
 .caption{gap:18px;font-size:.76rem;letter-spacing:.16em;color:#f8e7c7;text-shadow:0 1px 4px #000}
 .caption button,figure svg.zoom,dialog button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #edcd925e;background:#07132182}
 .discover{padding:clamp(70px,8vw,140px) var(--pad) 10vw;max-width:1730px;margin:auto}
-.discover h2,.split h2,.social h2,.example h2{margin:16px 0 32px}
+.discover h2,.split h2,.social h2{margin:16px 0 32px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.1vw,40px);margin-top:42px}
 .tile{position:relative;display:flex;aspect-ratio:1.02;isolation:isolate;overflow:hidden;align-items:flex-end;padding:clamp(20px,2.5vw,45px);border-bottom:1px solid #d5b27988}
 .tile img,.tile:after,.continue img,.continue:after,.splash img,.splash:after{z-index:-1}
@@ -103,12 +103,12 @@ header>.btn{min-height:42px;font-size:.8rem;padding:0 19px}
 .splash p{font-size:1.18rem;line-height:1.5;color:#e3e8ed;max-width:46ch}
 .splash .btn,.light{margin-top:27px;width:max-content}
 .light{border:1px solid var(--line);background:#0711209c}
-.light button,.options button{padding:10px 18px;gap:9px}
+.light button{padding:10px 18px;gap:9px}
 .light svg{width:17px}
-[aria-pressed=true]:is(.light button,.options button){color:#f9dc9d;background:#ca9d5529}
+[aria-pressed=true]:is(.light button){color:#f9dc9d;background:#ca9d5529}
 .chapters{margin:auto;justify-content:center;padding:24px 6vw;gap:clamp(17px,4vw,69px);border-block:1px solid var(--line);flex-wrap:wrap;color:var(--gold);font-weight:400;letter-spacing:.045em}
 .chapters a:hover{color:white}
-.prose,.example,.note{width:min(90%,690px);margin:clamp(72px,7vw,122px) auto}
+.prose,.note{width:min(90%,690px);margin:clamp(72px,7vw,122px) auto}
 .prose h2{margin:0 0 30px}
 .prose .kicker{margin-bottom:20px}
 .prose p,.split p{margin:0 0 1.28em}
@@ -140,10 +140,10 @@ details[open] summary:after{content:'−'}
 .gods em{display:block;font:italic 1.06rem Crimson;color:#b5c3d4;margin-top:4px}
 .gods small{color:var(--gold);font-size:.78rem;letter-spacing:.07em}
 .whisper{color:#bfcedc;font-style:italic;border-left:1px solid var(--gold);padding-left:22px}
-.example{background:linear-gradient(140deg,#10263f,#08182b);padding:clamp(22px,4vw,52px);width:min(90%,790px);border-block:1px solid var(--line)}
-.options{gap:8px;margin:26px 0 20px;flex-wrap:wrap}
-.options button{border:1px solid var(--line);font-size:.85rem;letter-spacing:.03em}
-.reply{color:#e9cf9d;font-style:italic;min-height:3.4em}
+[data-page=gioco] .prose code{font:500 .82em/1.6 ui-monospace,Consolas,monospace;color:#f1ce96;overflow-wrap:anywhere}
+[data-page=gioco] .prose+.prose{margin-top:0}
+[data-page=gioco] .prose{margin-block:clamp(44px,5vw,76px)}
+[data-page=gioco] .prose h2{margin-bottom:20px}
 .social{width:min(86%,1030px);gap:9vw;margin:100px auto;align-items:stretch}
 .social>div{flex:1;display:flex;flex-direction:column;align-items:flex-start}
 .social p{margin-bottom:28px}.social .btn{margin-top:auto}
@@ -197,7 +197,7 @@ dialog button{position:absolute;top:0;right:0;background:#061120}
  .caption{font-size:.7rem;letter-spacing:.08em}
  .split{gap:5vw;width:89%}
  .split img{aspect-ratio:.84}
- .split h2,.discover h2,.prose h2,.social h2,.example h2{font-size:1.85rem}
+ .split h2,.discover h2,.prose h2,.social h2{font-size:1.85rem}
  footer{flex-wrap:wrap;justify-content:center;gap:24px 48px}
 }
 @media(min-width:761px) and (max-width:940px){
@@ -257,20 +257,19 @@ dialog button{position:absolute;top:0;right:0;background:#061120}
  [data-page=introduzione] .wide img{object-position:35% center}
  [data-page=mondo] .splash img{object-position:66% center}
  .chapters{gap:16px 24px;font-size:.78rem;padding:21px 5vw}
- .prose,.note,.example,.split,.social{width:88%;margin:60px auto}
+ .prose,.note,.split,.social{width:88%;margin:60px auto}
  .center{margin:0 0 55px}
  .prose+.center,.wide+.center{margin-top:-32px}
  .split{gap:33px}
  .split img,.wide img{aspect-ratio:1.46}
  .wide{width:100%;margin:56px auto}
  figcaption{padding:0 6vw}
- .split h2,.discover h2,.prose h2,.social h2,.example h2{font-size:1.68rem;margin-bottom:20px}
+ .split h2,.discover h2,.prose h2,.social h2{font-size:1.68rem;margin-bottom:20px}
  .note p{font-size:1.18rem}
  dl>div{gap:8px}
  .gods summary{gap:12px}
  .gods summary span{font-size:1.05rem}
  .gods small{font-size:.67rem}
- .options button{padding:10px 12px}
  .social{flex-direction:column;gap:60px}
  .continue{margin-top:76px;min-height:242px;padding:28px}
  .continue h2{font-size:1.8rem}
@@ -330,7 +329,7 @@ header .brand{color:#f3d9a6}
 .continue{min-height:clamp(320px,47vh,600px);margin-top:76px}
 .discover+.continue,.descentBook+.continue{margin-top:0}
 .continue:after{background:linear-gradient(0deg,#020b19ce,transparent 48%,#030c19cc),#020a1861}
-.discover h2,.split h2,.prose h2,.social h2,.example h2{font-size:clamp(1.7rem,2.1vw,2.25rem)}
+.discover h2,.split h2,.prose h2,.social h2{font-size:clamp(1.7rem,2.1vw,2.25rem)}
 .prose,.chronicle,.note{font-size:1.12rem;line-height:1.78}
 .chronicle p,.prose p,.split p{color:#ced8e2}
 .wide,figure button{position:relative}
@@ -1033,13 +1032,17 @@ body[data-page=sarti] .voicePhoto img{object-position:97% top}
 [data-page=introduzione] .prose p{max-width:none}
 [data-page=introduzione] .prose+.prose{border-top:1px solid var(--line);padding-top:clamp(38px,4vw,64px)}
 [data-page=introduzione] .wide{width:min(100%,1080px);margin:0 auto}
-[data-page=introduzione] #giuramento p:last-child{font-style:italic;font-size:1.35em;color:var(--gold)}
+[data-page=introduzione] #giuramento p:last-child{font-style:italic;font-size:1.28em;color:var(--gold)}
+[data-page=introduzione] .note{width:min(87%,650px);margin:48px auto}
+[data-page=introduzione] .note p{font-size:1.05em;line-height:1.6;color:var(--ink);margin-bottom:12px}
+[data-page=introduzione] .continue{margin-top:54px}
+[data-page=gioco] .split{scroll-margin-top:12px}
 @media(max-width:760px){
  [data-page=introduzione] .splash{min-height:clamp(510px,76svh,650px);padding-bottom:34px}
  [data-page=introduzione] .splash .back{height:69%;object-position:70% top}
  [data-page=introduzione] .splash:after{background:linear-gradient(0deg,#030c19 25%,#030c19b8 42%,transparent 66%),linear-gradient(180deg,#031123a8,transparent 35%)}
  [data-page=introduzione] .splash p{max-width:38ch}
- [data-page=introduzione] .chapters{display:grid;grid-template-columns:repeat(2,1fr);text-align:center;gap:0;padding:4px 3vw}
- [data-page=introduzione] .chapters a{padding:13px 0}
+ :is([data-page=introduzione],[data-page=gioco]) .chapters{display:grid;grid-template-columns:repeat(2,1fr);text-align:center;gap:0;padding:4px 3vw}
+ :is([data-page=introduzione],[data-page=gioco]) .chapters a{padding:13px 0}
  [data-page=introduzione] .wide img{aspect-ratio:1.7}
 }

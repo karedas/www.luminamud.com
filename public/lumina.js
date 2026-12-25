@@ -849,9 +849,6 @@ function activate(){
   const dialog=$('dialog');dialog.querySelector('img').src=source.src;dialog.querySelector('img').alt=source.alt;dialog.showModal();
  });
  $('dialog').onclick=e=>{if(e.target.closest('button')||e.target===$('dialog'))$('dialog').close()};
- all('[data-sample]').forEach(btn=>btn.onclick=()=>{
-  all('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',b===btn));$('.reply').textContent=btn.dataset.reply;
- });
  all('[data-next]').forEach(btn=>btn.onclick=()=>{
   all('[data-part]').forEach(x=>x.hidden=x.dataset.part!==btn.dataset.next);
   $('.tale section:not([hidden]) h1').focus({preventScroll:true});window.scrollTo(0,0);
