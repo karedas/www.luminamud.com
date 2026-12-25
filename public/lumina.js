@@ -778,9 +778,11 @@ function mountClientGallery({signal,reduced}){
  }
  gallery.addEventListener('keydown',navigate,{signal});
  dialog.addEventListener('keydown',navigate,{signal});
- dialog.addEventListener('close',()=>slides[current].querySelector('button').focus({preventScroll:true}),{signal});
+ const focusPhoto=()=>slides[current].querySelector('button').focus({preventScroll:true});
+ dialog.addEventListener('close',focusPhoto,{signal});
  function enlarge(){
   if(dialog.open)return;
+  focusPhoto();
   zoomPhoto();
   dialog.showModal();
  }
