@@ -435,8 +435,21 @@ function stagecraft(){
  const scope=new AbortController(), signal=scope.signal;
  const listen=(target,type,fn)=>target.addEventListener(type,fn,{signal,passive:true});
  const photos=all('.hero,.splash,.vista');
- const story=all('.folio');
- const tabs=all('.trail a');
+ const guide=$('.guideIndex');
+ const story=all('.folio,.guideText>section');
+ const tabs=all('.trail a,.guideIndex a');
+ const toggle=guide?.querySelector('button');
+ if(toggle){
+  guide.classList.add('enhanced');
+  const close=()=>toggle.setAttribute('aria-expanded','false');
+  listen(toggle,'click',()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true')));
+  listen(document,'click',e=>{if(!toggle.contains(e.target))close()});
+  listen(document,'focusin',e=>{if(!guide.contains(e.target))close()});
+  listen(guide,'keydown',e=>{
+   if(e.key==='Escape'){close();toggle.focus({preventScroll:true})}
+  });
+  listen(window,'resize',readingPosition);
+ }
  const sprites=new Map();
  let frame=0,then=0,activeLink='',pointerX=.5,pointerY=.4,scrollFrame=0;
  function readingPosition(){
@@ -444,12 +457,15 @@ function stagecraft(){
   let active=story[0]?.id;
   for(const section of story){
    const b=section.getBoundingClientRect();
-   if(b.top<innerHeight*.45)active=section.id;
+   if(b.top<(guide?Math.max(164,innerHeight*.32):innerHeight*.45))active=section.id;
   }
   if(active!==activeLink){
    activeLink=active;
    for(const a of tabs){
-    if(a.dataset.placeLink===active)a.setAttribute('aria-current','location');
+    if(a.dataset.placeLink===active){
+     a.setAttribute('aria-current','location');
+     if(toggle)toggle.querySelector('span').textContent=a.textContent;
+    }
     else a.removeAttribute('aria-current');
    }
   }
@@ -569,11 +585,7 @@ function stagecraft(){
    }
   }
  },{threshold:.035});
- all('.chronicle>div,.folio:not(:first-of-type) .inscription,.discover h2,.split>div,.prose h2,.note,.tale section:not([hidden])>div,.portrait,.witness,.canticle>aside,.routes>div,.seeAlso').forEach(el=>reveals.observe(el));
- for(const b of all('[data-next]'))listen(b,'click',()=>{
-  const panel=$('.tale section:not([hidden])>div');
-  if(panel&&!reduced.matches)panel.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600});
- });
+ all('.chronicle>div,.folio:not(:first-of-type) .inscription,.discover h2,.split>div,.prose h2,.note,.portrait,.witness,.canticle>aside,.routes>div,.seeAlso').forEach(el=>reveals.observe(el));
  releaseScene=()=>{scope.abort();lightObserver.disconnect();reveals.disconnect();resize.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame)};
  mountClientGallery({signal,reduced});
  mountDirection({signal,reduced,preference,sprites});
@@ -734,6 +746,64 @@ function mountPhotos(){
  for(const type of ['pointerover','focusin','touchstart'])document.addEventListener(type,prepare,{passive:true});
 })();
 
+function mountPrologue(){
+ const book=$('.prologue');
+ if(!book)return;
+ const parts=new Map(all('.prologue [data-part]').map(el=>[el.dataset.part,el]));
+ const ending=book.querySelector('.afterword');
+ const path=['start'];
+ function read(part){
+  const title=part.querySelector('h1,h2');
+  title.focus({preventScroll:true});
+  if(path.length===1)window.scrollTo({top:0,behavior:'instant'});
+ }
+ function reopen(part){
+  const choices=part.querySelector('.decisions');
+  const spoken=part.querySelector('.spoken');
+  for(const id of path.splice(path.indexOf(part.dataset.part)+1)){
+   const discarded=parts.get(id);
+   discarded.hidden=true;
+   discarded.querySelector('[data-picked]')?.removeAttribute('data-picked');
+   discarded.querySelector('.decisions')?.removeAttribute('hidden');
+   discarded.querySelector('.spoken')?.setAttribute('hidden','');
+  }
+  ending.hidden=true;
+  choices.hidden=false;
+  spoken.hidden=true;
+  const previous=choices.querySelector('[data-picked]')||choices.querySelector('button');
+  previous.removeAttribute('data-picked');
+  previous.focus({preventScroll:true});
+  choices.scrollIntoView({block:'center',behavior:'instant'});
+ }
+ book.onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  const part=button.closest('[data-part]');
+  if(button.hasAttribute('data-restart')){
+   reopen(parts.get('start'));
+   read(parts.get('start'));
+   return;
+  }
+  if(button.hasAttribute('data-revise'))return reopen(part);
+  const next=parts.get(button.dataset.next);
+  if(!next||part.dataset.part!==path.at(-1))return;
+  button.setAttribute('data-picked','');
+  part.querySelector('.decisions').hidden=true;
+  const spoken=part.querySelector('.spoken');
+  spoken.querySelector('em').textContent=button.querySelector('span').textContent;
+  spoken.hidden=false;
+  path.push(next.dataset.part);
+  for(const line of next.querySelectorAll('[data-after]'))line.hidden=!path.includes(line.dataset.after);
+  next.hidden=false;
+  ending.hidden=!!next.querySelector('.decisions');
+  if(!ending.hidden){
+   for(const example of ending.querySelectorAll('[data-after]'))example.hidden=example.dataset.after!==next.dataset.part;
+  }
+  read(next);
+  spoken.scrollIntoView({block:'start'});
+ };
+}
+
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const offline=typeof embedded!=='undefined';
 const asset=p=>offline?embedded[p]:p;
@@ -849,10 +919,7 @@ function activate(){
   const dialog=$('dialog');dialog.querySelector('img').src=source.src;dialog.querySelector('img').alt=source.alt;dialog.showModal();
  });
  $('dialog').onclick=e=>{if(e.target.closest('button')||e.target===$('dialog'))$('dialog').close()};
- all('[data-next]').forEach(btn=>btn.onclick=()=>{
-  all('[data-part]').forEach(x=>x.hidden=x.dataset.part!==btn.dataset.next);
-  $('.tale section:not([hidden]) h1').focus({preventScroll:true});window.scrollTo(0,0);
- });
+ mountPrologue();
  window.onscroll=()=>{
   header.classList.toggle('solid',scrollY>35);
   const height=document.documentElement.scrollHeight-innerHeight;
