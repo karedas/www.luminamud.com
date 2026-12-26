@@ -1047,6 +1047,64 @@ body[data-page=sarti] .voicePhoto img{object-position:97% top}
  [data-page=introduzione] .wide img{aspect-ratio:1.7}
 }
 
+body[data-page=gioco] header{translate:none}
+.guideLayout{display:grid;grid-template-columns:244px minmax(0,680px);gap:clamp(54px,7vw,100px);justify-content:center;width:min(90%,1080px);margin:clamp(32px,4vw,70px) auto 90px}
+.guideIndex{position:sticky;align-self:start;top:calc(var(--head) + 32px);max-height:calc(100dvh - var(--head) - 48px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.guideIndex h2{color:var(--gold);font-size:1.04rem;letter-spacing:.07em;padding:6px 0 20px}
+.guideIndex button{display:none}
+.guideIndex a{display:block;position:relative;padding:7px 4px 7px 20px;line-height:1.35;font-size:1.05rem;border-left:1px solid var(--line);color:#bfccda}
+.guideIndex a:hover,.guideIndex a:focus-visible{color:var(--snow)}
+.guideIndex a[aria-current]{color:var(--gold);border-left-color:var(--gold);background:linear-gradient(90deg,#e5c28a12,transparent)}
+.guideIndex a[aria-current]:before{content:'';position:absolute;left:0;top:calc(50% - 4px);border:4px solid transparent;border-left-color:var(--gold)}
+[data-page=gioco] .guideText .prose{width:100%;margin:0;padding:0 0 clamp(32px,4vw,54px);scroll-margin-top:0}
+[data-page=gioco] .guideText .prose+.prose{border-top:1px solid var(--line);padding-top:clamp(32px,4vw,54px)}
+.guideText h2 span{display:block;font:400 .85rem/1.5 var(--display);letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+.guideText h2 span:after{content:'';display:inline-block;width:42px;height:1px;vertical-align:middle;background:var(--line);margin-left:12px}
+.guideText .prose p{max-width:none}
+.guideText .prose p:last-child{margin-bottom:0}
+.guideText strong{color:var(--snow);font-weight:600}
+.guideText blockquote,.guideText #interpretare p:first-of-type{font-style:italic;color:var(--gold);font-size:1.3em;line-height:1.45;margin:1.1em 0}
+.guideText figure{margin:2em 0}
+.guideNotes{display:grid;grid-template-columns:8em 1fr;border-block:1px solid var(--line);margin:1.6em 0}
+.guideNotes:last-child{margin-bottom:0}
+.guideNotes dt,.guideNotes dd{padding:1em 0;line-height:1.55}
+.guideNotes dt{color:var(--gold)}
+.guideNotes dt:not(:first-child),.guideNotes dd~dd{border-top:1px solid #cfa67226}
+.guideCommands code{display:inline-block;max-width:100%;margin-right:1em}
+@media(max-width:1340px){
+ [data-page=gioco] .toTop{padding:0;width:44px;min-height:44px;font-size:19px;right:5px}
+ [data-page=gioco] .toTop span{display:none}
+}
+@media(min-width:941px) and (max-width:1100px){
+ .guideLayout{width:calc(100% - 120px)}
+}
+@media(max-width:940px){
+ [data-page=gioco] .toTop{top:calc(var(--head) + 4px);bottom:auto;right:max(4vw,calc(50vw - 340px))}
+ .guideIndex.enhanced button{padding-right:52px}
+ .guideIndex button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .guideIndex button:after{flex-shrink:0}
+ .guideLayout{display:block;width:min(88%,680px);margin:12px auto 50px}
+ .guideIndex{background:var(--navy);margin-bottom:34px}
+ .guideIndex.enhanced{z-index:5;top:var(--head);max-height:none;overflow:visible}
+ .guideIndex.enhanced h2{display:none}
+ .guideIndex.enhanced button{display:flex;align-items:center;width:100%;height:52px;color:var(--gold);border-block:1px solid var(--line);gap:12px;font-size:1rem}
+ .guideIndex button span{margin-left:auto;color:var(--snow)}
+ .guideIndex button:after{content:'';width:7px;height:7px;border:solid var(--gold);border-width:0 1px 1px 0;rotate:45deg;margin:-4px 4px 0 0}
+ .guideIndex button[aria-expanded=true]:after{rotate:225deg;margin-top:3px}
+ .guideIndex.enhanced #guideLinks{position:absolute;inset:100% 0 auto;background:var(--navy);max-height:calc(100dvh - var(--head) - 68px);overflow:auto;overscroll-behavior:contain;border-bottom:1px solid var(--line);box-shadow:0 18px 26px #0007}
+ .guideIndex.enhanced button[aria-expanded=false]+#guideLinks{display:none}
+ .guideIndex a{padding:11px 16px}
+ [data-page=gioco] .guideText .prose{scroll-margin-top:48px}
+}
+@media(max-width:580px){
+ .guideNotes{display:block}
+ .guideNotes dt{padding:14px 0 3px}
+ .guideNotes dd{padding:0 0 14px}
+ .guideNotes dd~dd{border:0}
+ .guideText .prose h2{font-size:1.5rem}
+ .guideText .prose{font-size:1.09rem;line-height:1.68}
+}
+
 .cookieChoice{position:fixed;inset:auto 0 0;z-index:60;display:flex;justify-content:center;align-items:center;gap:16px 36px;background:#051221fa;border-top:1px solid #bc9e6d88;padding:16px 5vw max(16px,env(safe-area-inset-bottom));box-shadow:0 -10px 24px #02091348}
 .cookieChoice p{font-size:17px;line-height:1.35;color:#e3eaf1;max-width:76ch}
 .cookieChoice a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}

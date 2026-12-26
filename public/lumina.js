@@ -435,8 +435,21 @@ function stagecraft(){
  const scope=new AbortController(), signal=scope.signal;
  const listen=(target,type,fn)=>target.addEventListener(type,fn,{signal,passive:true});
  const photos=all('.hero,.splash,.vista');
- const story=all('.folio');
- const tabs=all('.trail a');
+ const guide=$('.guideIndex');
+ const story=all('.folio,.guideText>section');
+ const tabs=all('.trail a,.guideIndex a');
+ const toggle=guide?.querySelector('button');
+ if(toggle){
+  guide.classList.add('enhanced');
+  const close=()=>toggle.setAttribute('aria-expanded','false');
+  listen(toggle,'click',()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true')));
+  listen(document,'click',e=>{if(!toggle.contains(e.target))close()});
+  listen(document,'focusin',e=>{if(!guide.contains(e.target))close()});
+  listen(guide,'keydown',e=>{
+   if(e.key==='Escape'){close();toggle.focus({preventScroll:true})}
+  });
+  listen(window,'resize',readingPosition);
+ }
  const sprites=new Map();
  let frame=0,then=0,activeLink='',pointerX=.5,pointerY=.4,scrollFrame=0;
  function readingPosition(){
@@ -444,12 +457,15 @@ function stagecraft(){
   let active=story[0]?.id;
   for(const section of story){
    const b=section.getBoundingClientRect();
-   if(b.top<innerHeight*.45)active=section.id;
+   if(b.top<(guide?Math.max(164,innerHeight*.32):innerHeight*.45))active=section.id;
   }
   if(active!==activeLink){
    activeLink=active;
    for(const a of tabs){
-    if(a.dataset.placeLink===active)a.setAttribute('aria-current','location');
+    if(a.dataset.placeLink===active){
+     a.setAttribute('aria-current','location');
+     if(toggle)toggle.querySelector('span').textContent=a.textContent;
+    }
     else a.removeAttribute('aria-current');
    }
   }
