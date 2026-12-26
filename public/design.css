@@ -1046,3 +1046,21 @@ body[data-page=sarti] .voicePhoto img{object-position:97% top}
  :is([data-page=introduzione],[data-page=gioco]) .chapters a{padding:13px 0}
  [data-page=introduzione] .wide img{aspect-ratio:1.7}
 }
+
+.cookieChoice{position:fixed;inset:auto 0 0;z-index:60;display:flex;justify-content:center;align-items:center;gap:16px 36px;background:#051221fa;border-top:1px solid #bc9e6d88;padding:16px 5vw max(16px,env(safe-area-inset-bottom));box-shadow:0 -10px 24px #02091348}
+.cookieChoice p{font-size:17px;line-height:1.35;color:#e3eaf1;max-width:76ch}
+.cookieChoice a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.cookieChoice div{display:flex;gap:12px}
+.cookieChoice button{font:600 14px var(--display);color:var(--gold);border:1px solid #b89a6a99;min-height:44px;min-width:106px}
+.cookieChoice button:hover,.cookieChoice button:focus-visible{background:#193149;color:var(--snow)}
+body:has(.cookieChoice:not([hidden])) .toTop{visibility:hidden}
+body:has(.cookieChoice:not([hidden])){padding-bottom:100px}
+footer:has([aria-controls=cookie-choice]){flex-wrap:wrap}
+footer div:has([aria-controls=cookie-choice]){flex-wrap:wrap;justify-content:center;gap:10px 22px}
+@media(max-width:820px){
+ .cookieChoice{flex-direction:column;align-items:stretch;gap:12px;padding:12px 5vw max(12px,env(safe-area-inset-bottom))}
+ .cookieChoice p{font-size:16px}
+ .cookieChoice button{flex:1}
+ body:has(.cookieChoice:not([hidden])){padding-bottom:185px}
+}
+@media(max-height:460px){.cookieChoice{max-height:58dvh;overflow:auto;justify-content:start}}
