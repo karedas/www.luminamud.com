@@ -873,6 +873,8 @@ body:has(.clientGallery.inView) .toTop{visibility:hidden}
 .clientStage figure[inert]{opacity:0;pointer-events:none}
 .clientZoom{display:block;width:100%;aspect-ratio:1536/938;cursor:zoom-in}
 .clientZoom img{height:100%;object-fit:contain}
+.workshop .clientStage figcaption{padding:9px 12px;font-size:15px;line-height:1.35;color:#e3d4b8;text-align:left;background:#0a1624;border-top:1px solid var(--line)}
+.clientStage figcaption span{color:#a7b5c5;font-size:13px}
 .clientStage,.clientStrip img,body[data-page=progetto] dialog img{user-select:none;-webkit-user-select:none}
 .clientStage,body[data-page=progetto] dialog img{touch-action:pan-y pinch-zoom}
 .clientStrip{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:var(--gap);margin-top:var(--gap)}
