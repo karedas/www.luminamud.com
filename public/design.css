@@ -29,18 +29,20 @@ header:after{content:'';position:absolute;inset:auto 4.7vw 0;height:1px;backgrou
 .brand .star{width:42px;height:42px;filter:drop-shadow(0 0 7px #c7994244)}
 .brand sup{font:400 .78rem var(--display);letter-spacing:.06em;margin:-.65rem 0 0 -.5rem}
 #mainnav{gap:clamp(22px,2.4vw,48px)}
-#mainnav a,.btn,.kicker,.quiet,.reading,.chapters,.light,.caption,small,cite{font:600 .85rem/1.4 var(--display);letter-spacing:.075em}
-#mainnav a,.kicker,.btn,.quiet,.caption,.reading,cite,.tile small{text-transform:uppercase}
-#mainnav>a,.drop>a{color:#fffaed;position:relative;text-shadow:0 1px 5px #020a15}
-#mainnav a[aria-current],#mainnav a:hover,#mainnav .active>a{color:var(--gold)}
-#mainnav a[aria-current]:after,.active>a:after{position:absolute;content:'';width:5px;height:5px;bottom:-12px;left:calc(50% - 3px);background:var(--gold);transform:rotate(45deg);box-shadow:0 0 8px #f4cf88}
+#mainnav a,#mainnav .navTrigger,.btn,.kicker,.quiet,.reading,.chapters,.light,.caption,small,cite{font:600 .85rem/1.4 var(--display);letter-spacing:.075em}
+#mainnav a,#mainnav .navTrigger,.kicker,.btn,.quiet,.caption,.reading,cite,.tile small{text-transform:uppercase}
+#mainnav>a,#mainnav .navTrigger{color:#fffaed;position:relative;text-shadow:0 1px 5px #020a15}
+#mainnav a[aria-current],#mainnav a:hover,#mainnav .navTrigger:hover,#mainnav .active>.navTrigger,#mainnav .navTrigger[aria-expanded=true]{color:var(--gold)}
+#mainnav>a[aria-current]:after,#mainnav .active>.navTrigger:after{position:absolute;content:'';width:5px;height:5px;bottom:-12px;left:calc(50% - 3px);background:var(--gold);transform:rotate(45deg);box-shadow:0 0 8px #f4cf88}
 .drop{position:relative}
-.drop button{color:var(--gold);padding:5px 0 5px 5px}
-.open.icon{width:16px;height:16px}
+.drop .navTrigger{display:flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}
+.open.icon{width:16px;height:16px;color:var(--gold)}
 .drop button[aria-expanded=true] svg{transform:rotate(180deg)}
-#sub{position:absolute;top:calc(100% + 13px);left:-24px;width:245px;padding:12px 0;background:#071627fa;border:1px solid var(--line);box-shadow:0 12px 56px #0006}
-#sub a{display:block;padding:11px 22px;text-transform:none;font-weight:400;font-size:.95rem;letter-spacing:.035em}
-#sub a:hover{background:#ffffff08}
+header:has(.navTrigger[aria-expanded=true]){background:#061223;backdrop-filter:none}
+#sub{position:absolute;top:calc(100% + 13px);left:-24px;width:250px;padding:8px 0;background:#071627;border:1px solid var(--line);box-shadow:0 12px 40px #0009}
+#sub a{display:block;padding:12px 22px;text-transform:none;font-weight:400;font-size:.95rem;letter-spacing:.035em}
+#sub a:hover,#sub a:focus-visible,#sub a[aria-current]{background:#152b40}
+#sub a[aria-current]{box-shadow:inset 2px 0 var(--gold)}
 .menu{display:none}
 .btn,.quiet{justify-content:center;gap:11px;min-height:49px;white-space:nowrap;position:relative}
 .btn{padding:0 25px}
@@ -169,13 +171,12 @@ dialog button{position:absolute;top:0;right:0;background:#061120}
  .menu{display:grid;place-items:center;min-height:44px;width:42px}
  .menu svg{width:25px;height:25px}
  #mainnav{display:none}
- header.open #mainnav{display:flex;position:absolute;inset:100% 0 auto;align-items:stretch;flex-direction:column;gap:0;max-height:calc(100dvh - var(--head));overflow:auto;padding:12px 6vw 25px;background:#061223fc;box-shadow:0 40px 70px #0006;border-bottom:1px solid var(--line)}
- #mainnav>a,.drop>a{padding:15px 0}
+ header.open #mainnav{display:flex;position:absolute;inset:100% 0 auto;align-items:stretch;flex-direction:column;gap:0;max-height:calc(100dvh - var(--head));overflow:auto;padding:12px 6vw 25px;background:#061223;box-shadow:0 40px 70px #0006;border-bottom:1px solid var(--line)}
+ #mainnav>a{padding:15px 0}
  .drop{flex-wrap:wrap}
- .drop>a{flex:1}
- .drop button{width:52px;height:46px}
- #sub{position:static;width:100%;border:0;border-left:1px solid var(--line);box-shadow:none;padding:0}
- #mainnav a[aria-current]:after,.active>a:after{display:none}
+ .drop .navTrigger{width:100%;height:auto;min-height:48px;padding:15px 0;justify-content:space-between}
+ #sub{position:static;width:100%;border:0;border-left:1px solid var(--line);box-shadow:none;padding:0 0 4px;margin-bottom:8px}
+ #mainnav>a[aria-current]:after,#mainnav .active>.navTrigger:after{display:none}
  .intro{width:49vw;margin-left:6vw}
  .intro p{max-width:90%}
  .intro h1{font-size:8.7vw}
@@ -459,8 +460,8 @@ header .brand{color:#f3d9a6}
 @keyframes arrive{from{opacity:0;filter:brightness(.63)}to{opacity:1;filter:none}}
 :root{--filo:#d5b27850;--pale:#f8e4ba}
 #mainnav{gap:clamp(17px,2.1vw,42px)}
-#mainnav a{font-size:clamp(.75rem,.89vw,.87rem);letter-spacing:.065em}
-#mainnav>a,#mainnav .drop>a{white-space:nowrap}
+#mainnav a,#mainnav .navTrigger{font-size:clamp(.75rem,.89vw,.87rem);letter-spacing:.065em}
+#mainnav>a,#mainnav .navTrigger{white-space:nowrap}
 header{padding-inline:4vw}
 footer{flex-wrap:wrap;gap:26px}
 .motionControl{color:#c6baaa;font:400 .9rem Crimson,serif;border-bottom:1px dotted var(--filo);padding:7px 0}
@@ -597,12 +598,12 @@ footer{flex-wrap:wrap;gap:26px}
 @media(min-width:1121px) and (max-width:1260px){
  header{padding:0 3vw}
  #mainnav{gap:17px}
- #mainnav a{font-size:.72rem;letter-spacing:.05em}
+ #mainnav a,#mainnav .navTrigger{font-size:.72rem;letter-spacing:.05em}
  header>.btn{padding:0 13px}
 }
 @media(max-width:1120px){
  header.open #mainnav{gap:0}
- #mainnav a{font-size:.85rem}
+ #mainnav a,#mainnav .navTrigger{font-size:.85rem}
  .hTitle{bottom:12%;width:30%;left:4.7vw}
  .hTitle .kicker:before{display:none}
  .hTitle h1{font-size:4.65vw}
@@ -901,7 +902,7 @@ html[data-still=yes] .clientStage figure{transition:none}
 .workshop strong{color:#e6ca94;margin-right:8px}
 [data-turning] main *{animation-play-state:paused!important}
 html[data-still=yes] :is(.pin:after,.haze:before,.haze:after){animation:none!important}
-@media(min-width:1121px) and (max-width:1340px){#mainnav{gap:16px}#mainnav a{font-size:11px;letter-spacing:.06em}}
+@media(min-width:1121px) and (max-width:1340px){#mainnav{gap:16px}#mainnav a,#mainnav .navTrigger{font-size:11px;letter-spacing:.06em}}
 @media(max-width:1000px){
 
 .atlasTitle{display:block}.atlasTitle p{margin-top:12px;max-width:none}

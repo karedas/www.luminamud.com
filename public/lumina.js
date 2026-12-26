@@ -46,7 +46,7 @@ function mountDirection({signal,reduced,preference,sprites}){
   const h=innerHeight,y=Math.max(scrollY,0),delta=y-y0;
   y0=y;
   const height=header.offsetHeight;
-  const locked=reduced.matches||header.classList.contains('open')||header.matches(':focus-within')||document.body.dataset.page==='prologo';
+  const locked=reduced.matches||header.classList.contains('open')||header.matches(':focus-within')||!!$('#sub:not([hidden])')||document.body.dataset.page==='prologo';
   offset=headerRetreat(offset,delta,y,height,locked);
   header.style.setProperty('--retreat',-offset+'px');
   if(trail)trail.style.setProperty('--line',Math.min(1,Math.max(0,(y+h*.24)/Math.max(1,$('.descentBook').offsetHeight-h*.5))));
