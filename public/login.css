@@ -478,3 +478,15 @@ button[value="cancel"] {
     opacity: 0.5;
   }
 }
+
+.computer-note {
+  display: none;
+}
+@media (max-width: 760px), (max-width: 1024px) and (max-height: 540px) and (pointer: coarse) {
+  #closed .computer-note {
+    display: block;
+  }
+  #closed .enter {
+    display: none;
+  }
+}
