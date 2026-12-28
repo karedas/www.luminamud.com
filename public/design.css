@@ -1170,3 +1170,20 @@ footer div:has([aria-controls=cookie-choice]){flex-wrap:wrap;justify-content:cen
  body:has(.cookieChoice:not([hidden])){padding-bottom:185px}
 }
 @media(max-height:460px){.cookieChoice{max-height:58dvh;overflow:auto;justify-content:start}}
+
+/* Accesso al gioco */
+@media(min-width:1121px){
+ header #mainnav,header>.outline{margin-left:auto}
+}
+@media(min-width:1121px) and (max-width:1420px){
+ header #mainnav{gap:16px}
+}
+header>.btn.entryLink{margin-left:clamp(12px,1.2vw,24px);padding-inline:clamp(18px,1.65vw,32px);font-size:.875rem;letter-spacing:.1em;gap:9px}
+header>.entryLink .icon{stroke-width:1.75}
+header>.entryLink:focus-visible{outline:2px solid #fff2ca;outline-offset:4px}
+@media(max-width:1120px){
+ header>.btn.entryLink{margin-left:0}
+}
+@media (max-width: 760px), (max-width: 1024px) and (max-height: 540px) and (pointer: coarse){
+ header>.btn.entryLink,.entryLink.inkLink{display:none}
+}
