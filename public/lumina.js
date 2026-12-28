@@ -957,7 +957,30 @@ if(offline){
   if(a && a.hash && a.hash===location.hash && !e.ctrlKey && !e.metaKey){e.preventDefault();render()}
  });
  render();
-}else activate();
+}else {
+ activate();
+ // Long chapters reflow when the reading fonts replace the fallback.
+ const chapter = document.getElementById(location.hash.slice(1));
+ if (chapter?.matches('.guideText > section') && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  const root = document.documentElement;
+  root.style.scrollBehavior = 'auto';
+  const intent = new AbortController();
+  const cancel = () => {
+   root.style.removeProperty('scroll-behavior');
+   intent.abort();
+  };
+  for (const event of ['wheel','touchstart','pointerdown','keydown','hashchange']) {
+   window.addEventListener(event, cancel, {signal:intent.signal, passive:true});
+  }
+  window.addEventListener('load', async () => {
+   await document.fonts.ready;
+   if (!intent.signal.aborted && location.hash === '#' + chapter.id) {
+    chapter.scrollIntoView({behavior:'instant', block:'start'});
+   }
+   cancel();
+  }, {once:true, signal:intent.signal});
+ }
+}
 
 // The existing Privacy page shares this preference with the public pages.
 ;(() => {
