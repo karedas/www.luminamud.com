@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+
+const title = 'Copyright e proprietà intellettuale · Lumina';
+const description = 'Diritti sui contenuti di Lumina MUD, uso dei materiali e intelligenza artificiale generativa.';
+---
+
+<BaseLayout
+  current="home"
+  title={title}
+  description={description}
+  ogImage="https://www.luminamud.com/assets/hero-home.webp"
+  ogImageWidth={2528}
+  ogImageHeight={1411}
+  ogImageAlt="Lumina MUD"
+  ogUrl="https://luminamud.com/copyright"
+  bodyClass="page-copyright"
+>
+  <article class="copyright">
+    <header class="copyright__head">
+      <p class="copyright__eyebrow">Lumina</p>
+      <h1 class="copyright__title">Copyright e proprietà intellettuale</h1>
+      <p class="copyright__sub">© 2026 Lumina MUD. Tutti i diritti riservati.</p>
+    </header>
+
+    <section class="copyright__section">
+      <h2>Il mondo di Xandria</h2>
+      <p>
+        Lumina MUD si riserva tutti i diritti sui contenuti originali del sito e del gioco nei
+        limiti previsti dalla legge. L’avviso riguarda i racconti e le descrizioni di Xandria, i
+        suoi personaggi e luoghi, le mappe, le illustrazioni, la grafica, le musiche, gli effetti
+        sonori e il codice sorgente.
+      </p>
+    </section>
+
+    <section class="copyright__section">
+      <h2>Creazione dei contenuti</h2>
+      <p>
+        Per creare i materiali di Lumina usiamo l’intelligenza artificiale generativa. Riserviamo
+        i diritti sulle scelte creative umane che si riflettono nell’opera finale, anche nella
+        selezione, nella rielaborazione e nella disposizione dei materiali. Non rivendichiamo
+        un’esclusiva sui singoli risultati generati automaticamente che la legge non
+        protegge.
+      </p>
+    </section>
+
+    <section class="copyright__section">
+      <h2>Uso dei materiali</h2>
+      <p>
+        Per riprodurre, modificare, distribuire o pubblicare i materiali protetti, anche in
+        parte, occorre l’autorizzazione scritta dei titolari dei diritti, salvo gli usi
+        consentiti dalla legge o da una licenza applicabile. I contenuti e i componenti di terzi
+        restano soggetti ai diritti e alle licenze dei rispettivi titolari.
+      </p>
+    </section>
+    <a href="/">Torna a Lumina</a>
+  </article>
+</BaseLayout>
+
+<style>
+  .copyright {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+    color: var(--lumina-fg);
+    font-family: var(--font-serif);
+    font-size: var(--font-size-prose);
+    line-height: 1.7;
+  }
+  .copyright__head {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--lumina-border);
+  }
+  .copyright__eyebrow {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--lumina-gold);
+    margin: 0 0 0.75rem;
+  }
+  .copyright__title {
+    font-family: var(--font-display);
+    font-size: clamp(25px, 6vw, 46px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--lumina-gold-hi);
+    margin: 0 0 0.6rem;
+    line-height: 1.1;
+  }
+  .copyright__sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--lumina-fg-muted);
+    font-size: clamp(18px, 2vw, 22px);
+    margin: 0;
+  }
+  .copyright__section {
+    margin-bottom: 2.5rem;
+  }
+  .copyright__section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--lumina-gold-hi);
+    margin: 0 0 0.85rem;
+  }
+  .copyright__section p {
+    margin: 0 0 0.9rem;
+  }
+  .copyright a {
+    color: var(--lumina-gold-hi);
+    text-underline-offset: 3px;
+  }
+</style>
