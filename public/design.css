@@ -161,7 +161,7 @@ dialog{padding:0;border:0;background:none;max-width:none;overflow:visible}
 dialog::backdrop{background:#020811f7}
 body:has(dialog[open]){overflow:hidden}
 dialog img{width:96vw;height:91svh;object-fit:contain}
-dialog button{position:absolute;top:0;right:0;background:#061120}
+dialog button{position:absolute;z-index:1;top:0;right:0;background:#061120}
 
 @media(min-width:1700px){.hero{max-height:62vw}.intro{width:39vw}}
 @media(max-width:1120px){
