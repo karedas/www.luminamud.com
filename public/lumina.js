@@ -960,16 +960,21 @@ if(offline){
 }else {
  activate();
  // Long chapters reflow when the reading fonts replace the fallback.
- const chapter = location.hash && document.querySelector('.guideText > section:target');
- if (chapter && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+ const chapter = document.getElementById(location.hash.slice(1));
+ if (chapter?.matches('.guideText > section') && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  const root = document.documentElement;
+  root.style.scrollBehavior = 'auto';
   const intent = new AbortController();
-  const cancel = () => intent.abort();
+  const cancel = () => {
+   root.style.removeProperty('scroll-behavior');
+   intent.abort();
+  };
   for (const event of ['wheel','touchstart','pointerdown','keydown','hashchange']) {
    window.addEventListener(event, cancel, {signal:intent.signal, passive:true});
   }
   window.addEventListener('load', async () => {
    await document.fonts.ready;
-   if (!intent.signal.aborted && chapter.matches(':target')) {
+   if (!intent.signal.aborted && location.hash === '#' + chapter.id) {
     chapter.scrollIntoView({behavior:'instant', block:'start'});
    }
    cancel();
