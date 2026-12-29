@@ -1191,11 +1191,8 @@ header>.entryLink:focus-visible{outline:2px solid #fff2ca;outline-offset:4px}
 /* Capitoli autonomi */
 .loreChapter{--chapter-accent:#c7c7bd}
 .loreChapter[data-chapter=zul]{--chapter-accent:#cbb6ac}
-.loreChapter .voicePhoto{display:block;min-height:0}
-.loreChapter .voicePhoto>img{position:static;inset:auto;display:block;width:100%;height:auto;object-fit:contain;z-index:auto}
-.loreChapter .voicePhoto:after{display:none}
-.loreChapter .voicePhoto>div{padding:42px 7vw 0}
-.chapterSubtitle{font:400 clamp(18px,2vw,27px)/1.4 'Crimson Text',Georgia,serif;color:#e8dfd0;margin:0 0 12px}
+.loreChapter[data-chapter=vhra] .voicePhoto>img{object-position:35% 75%}
+.loreChapter[data-chapter=zul] .voicePhoto>img{object-position:70% 85%}
 .chapterLayout{display:grid;grid-template-columns:220px minmax(0,720px);gap:clamp(32px,5vw,88px);max-width:1120px;padding:70px 28px 100px;margin:auto;align-items:start}
 .chapterContents{position:sticky;top:110px;display:grid;gap:14px;padding:8px 0 12px 20px;border-left:1px solid #71809255}
 .chapterContents p{font:400 18px/1.4 'Crimson Text',Georgia,serif;margin:0 0 8px;color:#e9dfcc}
@@ -1208,5 +1205,5 @@ header>.entryLink:focus-visible{outline:2px solid #fff2ca;outline-offset:4px}
 .loreChapter .manuscript section p:first-of-type{font:400 20px/1.65 'Crimson Text',Georgia,serif;color:#c5cfdb}
 .loreChapter .manuscript section p{line-height:1.65;max-width:none}
 .loreChapter .horizons{justify-content:flex-start;border-top:1px solid #71809244;margin-top:12px;gap:20px 30px}
-@media(max-width:850px){.chapterLayout{display:block;max-width:740px;padding:38px 24px 70px}.chapterContents{position:static;margin:0 0 48px;display:flex;flex-wrap:wrap;gap:12px 24px;padding:0 0 26px;border-left:0;border-bottom:1px solid #71809244}.chapterContents p{width:100%;margin:0}.chapterContents a{font-size:17px}.loreChapter .voicePhoto>img{object-position:40% center}}
-@media(max-width:480px){.loreChapter .voicePhoto>div{padding:32px 22px 0}.chapterLayout{padding-inline:22px}.loreChapter .manuscript section{margin-bottom:48px}.chapterContents a{font-size:16px}}
+@media(max-width:850px){.chapterLayout{display:block;max-width:740px;padding:38px 24px 70px}.chapterContents{position:static;margin:0 0 48px;display:flex;flex-wrap:wrap;gap:12px 24px;padding:0 0 26px;border-left:0;border-bottom:1px solid #71809244}.chapterContents p{width:100%;margin:0}.chapterContents a{font-size:17px}}
+@media(max-width:480px){.chapterLayout{padding-inline:22px}.loreChapter .manuscript section{margin-bottom:48px}.chapterContents a{font-size:16px}}
