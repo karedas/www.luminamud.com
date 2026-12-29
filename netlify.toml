@@ -7,6 +7,18 @@
   PNPM_VERSION = "10"
 
 [[redirects]]
+  from = "/login"
+  to = "https://play.luminamud.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/login/*"
+  to = "https://play.luminamud.com/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/reame.html"
   to = "/atlante.html"
   status = 301

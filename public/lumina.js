@@ -1058,7 +1058,3 @@ if(offline){
  document.body.append(panel);
  sync(readChoice());
 })();
-
-if (['127.0.0.1','localhost','[::1]'].includes(location.hostname)) {
-  for (const link of document.querySelectorAll('a.entryLink')) link.href = 'http://127.0.0.1:4173/login';
-}

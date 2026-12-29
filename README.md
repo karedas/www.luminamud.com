@@ -4,6 +4,8 @@ Public-facing marketing site for [Lumina MUD](https://www.luminamud.com) — a t
 
 The game client lives at [play.luminamud.com](https://play.luminamud.com). This repository only contains the landing page.
 
+All “Accedi” links open the dedicated game site. The former local login page and its assets have been removed; old `/login` URLs redirect to the game site through Netlify.
+
 ## Stack
 
 - [Vite](https://vitejs.dev/) — build and dev server
