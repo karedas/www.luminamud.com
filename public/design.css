@@ -1193,7 +1193,7 @@ header>.entryLink:focus-visible{outline:2px solid #fff2ca;outline-offset:4px}
 .loreChapter[data-chapter=zul]{--chapter-accent:#cbb6ac}
 .loreChapter[data-chapter=vhra] .voicePhoto>img{object-position:35% 75%}
 .loreChapter[data-chapter=zul] .voicePhoto>img{object-position:70% 85%}
-.loreChapter[data-chapter=nil-vhor] .voicePhoto>img{object-position:70% 75%}
+.loreChapter[data-chapter=nil-vhor] .voicePhoto>img{object-position:70% 50%}
 .chapterLayout{display:grid;grid-template-columns:220px minmax(0,720px);gap:clamp(32px,5vw,88px);max-width:1120px;padding:70px 28px 100px;margin:auto;align-items:start}
 .chapterContents{position:sticky;top:110px;display:grid;gap:14px;padding:8px 0 12px 20px;border-left:1px solid #71809255}
 .chapterContents p{font:400 18px/1.4 'Crimson Text',Georgia,serif;margin:0 0 8px;color:#e9dfcc}
