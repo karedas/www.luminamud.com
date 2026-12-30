@@ -1,0 +1,98 @@
+{
+  "id": "vhra",
+  "title": "Vhra",
+  "subtitle": "La Resistenza Silenziosa",
+  "image": "vhra-cava-v1",
+  "alt": "Due cavatori sollevano piccoli frammenti davanti a un’immensa vena di roccia scura, nel silenzio di una cava sotterranea.",
+  "opening": "Tre schegge di pietra su un banco. Il carrettiere si leva il mantello, sputa nelle mani e ti fa cenno di afferrare la più piccola dall’altro lato. Ti scappa da ridere. «Va bene», dice lui, e si siede sul carro. «Fa’ pure.»",
+  "sections": [
+    {
+      "id": "vena",
+      "title": "La vena che non canta",
+      "paragraphs": [
+        "Riesci a sollevare la scheggia quanto basta per infilarci sotto la punta delle dita. Quando ti cede la schiena, due mani ti afferrano per i polsi e ti tirano via. La pietra spacca l’asse del banco.",
+        "«Io ne ho salvate nove.» La donna che ti ha preso per i polsi alza la sinistra. Il mignolo finisce alla prima nocca. «Dera. Qui sotto comando io.»",
+        "Segui la capocava fin sotto le impalcature. Una vena scura larga quanto la facciata del Tempio della Prima Luce attraversa la montagna. Dera batte il piccone sulla roccia chiara e l’eco fa voltare i portatori. Al secondo colpo, sulla vena, il manico le salta di mano. Senti il fiato che le sfugge tra i denti."
+      ]
+    },
+    {
+      "id": "nome",
+      "title": "La pietra fredda fra le braci",
+      "paragraphs": [
+        "Sui registri del carrettiere c’è scritto «pietra inerte». Chiedi a Dera se è così che la chiamano anche i cavatori.",
+        "«Vhra.» Ti sorprende a guardarle il sigillo di Vhrant al polso. «A lui chiedo che regga la volta.» Poi posa il palmo sulla fascia scura. «Questa la chiamava Vhra anche mia nonna. Diceva che il resto della montagna aveva imparato a cambiare. Lei dormiva ancora.»",
+        "Un ragazzo posa un braciere ai piedi di Dera. «Scommettiamo la colazione che riesco a prenderne un pezzo a mani nude?» Sceglie una scaglia sottile, la infila fra i carboni con le pinze e aspetta che le punte di ferro diventino rosse.",
+        "Stai già slacciando la borraccia per bagnargli le dita quando ti tocca la guancia con la pietra. È fredda da far male."
+      ]
+    },
+    {
+      "id": "labirinto",
+      "title": "Sette chiodi per il Labirinto Grigio",
+      "paragraphs": [
+        "Per arrivare alla vena più pura si scende nel Labirinto Grigio. Alla prima biforcazione, su una tavoletta, ci sono sette chiodi di ferro. Ciascuno ne prende uno e se lo infila nella cintura. «Quando risaliamo li rimettiamo qui», ti spiega il ragazzo, masticando il tuo pane. «Finché ne manca uno, Dera resta giù.»",
+        "Sulle pareti delle gallerie i cavatori disegnano mani aperte. Alla terza curva ne vedi una col pollice all’ingiù. Il ragazzo si sposta verso la parete opposta.",
+        "«Qui abbiamo trovato quello con la corazza», dice Dera. Un uomo era sceso fino alla vena in un’armatura foderata di pietra pura. Si era seduto a riposare. Quando lo raggiunsero non riusciva più a piegare le ginocchia. «Per portarlo fuori abbiamo spezzato tre slitte.»"
+      ]
+    },
+    {
+      "id": "frammenti",
+      "title": "I Frammenti Sordi",
+      "paragraphs": [
+        "I Frammenti Sordi più pregiati finiscono su cuscini di velluto nelle botteghe di Xandria. Sceglierli tocca ai guaritori. Provano a scaldarli con una fiamma richiamata, vi tracciano segni con l’Icore, li benedicono. Si comprano a peso d’oro quelli su cui falliscono tutte e tre le prove.",
+        "In una nicchia Dera conserva un vaso arrivato dai canali del Sud. Dentro c’è un pezzo di legno che si gonfia a intervalli regolari. Quando solleva il coperchio, una fibra umida si tende verso il dorso della sua mano. Lei frappone una piccola placca. La fibra si raccoglie su se stessa e il legno smette di gonfiarsi dal lato più vicino alla pietra.",
+        "«Chi entra nella palude ci paga per questo.» Ti mostra il bordo interno del suo scudo. Tre placche sono cucite sotto il cuoio, lontane abbastanza da lasciare flettere il braccio. «Se una radice ti si avvolge al braccio, hai il tempo di tagliarla prima che cominci a crescerti sotto la pelle.»"
+      ]
+    },
+    {
+      "id": "prezzo",
+      "title": "Tre placche sotto lo scudo",
+      "paragraphs": [
+        "Le chiedi perché lasci tanto cuoio scoperto. Dera ti fa infilare il braccio nelle cinghie e ti dice di alzare lo scudo. Alla prima prova arrivi alla spalla. Alla seconda ti devi aiutare con l’altra mano. Mentre lei parla, ti accorgi che stai già cercando un punto su cui appoggiare il gomito.",
+        "«In una barca il peso resta in barca. Quando scendi, viene con te.» Gli esploratori più ricchi ordinano pettorali interi e stivali foderati. I cavatori provano a dissuaderli. Quasi tutti credono che sia un modo per alzare il prezzo. Alcuni tornano a comprare uno scudo piccolo. Di altri arrivano soltanto le lettere di chi è partito con loro.",
+        "Dera ti slaccia le cinghie. Il ragazzo sbircia il fondo del vaso da dietro la sua spalla. «E se ce ne mettessi una sola? Per mia sorella. Ha trovato un imbarco a Porto Necrosi.»",
+        "«Se avanza una scaglia a fine turno, è tua.»"
+      ]
+    },
+    {
+      "id": "lampada",
+      "title": "Due colpi sul binario",
+      "paragraphs": [
+        "State legando l’ultima cassa quando dal fondo della galleria arrivano due colpi sul binario. Dera molla la fune. «Chi manca?»",
+        "Vi contate. Il ragazzo delle braci.",
+        "Corri dietro a Dera. Oltrepassate il disegno della mano col pollice all’ingiù. Dal buio arriva un altro colpo, debolissimo. Aspetti il secondo per capire da dove venga. Invece senti qualcuno che si sforza di tirare il fiato.",
+        "Lo trovi steso a faccia in giù accanto al binario, il chiodo di ferro ancora in pugno. Ha un braccio piegato sotto il petto. Attorno al polso si è stretta la tracolla di una sacca piena di schegge. La sacca è caduta nello scavo fra le traversine. Pende dal braccio del ragazzo e lo tira giù. Ogni volta che prova a sollevarsi il cuoio gli morde la carne.",
+        "«Dera, mi dispiace. Ne volevo prendere una sola. Non sapevo quale…»",
+        "«Guardami. Quando dico tre voglio che provi a tirarti su. Uno…»",
+        "Lo prendi per le spalle. «Due…» Dera infila la lama sotto la cinghia. «Tre!» Il ragazzo caccia un urlo e ti pianta i denti nel braccio. Tieni duro finché il cuoio cede e tutti e tre andate a sbattere contro la parete.",
+        "Per un tratto lo portate di peso. Poi ti accorgi che sta spingendo anche lui, prima con un piede, poi con tutti e due."
+      ]
+    },
+    {
+      "id": "ritorno",
+      "title": "Il settimo chiodo",
+      "paragraphs": [
+        "All’imbocco del Labirinto quattro chiodi sono già al loro posto. Aggiungi il tuo. Dera rimette il sesto. Il ragazzo fruga nella cintura, si guarda le mani. Dera si volta a guardare la galleria.",
+        "«Ce l’ho, Dera. Ce l’ho.»",
+        "Lo tira fuori dalla tasca e lo stringe fra il pollice e l’indice della mano ferita. Ci mette un’eternità a centrare il foro. Dera gli tiene ferma la tavoletta.",
+        "Al carro ti consegnano la paga, un frammento piccolo abbastanza da portare alla cintura. Dera è seduta sul predellino col ragazzo. Ha un piccolo scudo di cuoio sulle ginocchia e sta cucendo una placca all’interno.",
+        "«Come si chiama tua sorella?»",
+        "«Alba.»",
+        "«Domattina mi porti da Alba. E le insegni a sfilarsi lo scudo con una mano sola.»"
+      ]
+    }
+  ],
+  "onward": [
+    [
+      "peso",
+      "I Canyon del Peso"
+    ],
+    [
+      "fucine",
+      "Le gallerie di Grave-Profonda"
+    ],
+    [
+      "vhrant",
+      "Il culto di Vhrant"
+    ]
+  ]
+}

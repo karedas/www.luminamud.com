@@ -1,0 +1,166 @@
+/* Cinematic scene layer, with natural scrolling, no scroll lock. */
+:root{--navy:#030c19;--snow:#fff1d9;--gold:#e5bf7d;--line:#be995d56;--trail:78px}
+body{background:radial-gradient(ellipse at 10% 40%,#091e36,transparent 58%),var(--navy);background-attachment:fixed}
+header.solid,header.open,[data-page=prologo] header{background:#030d1df2}
+header:after{background:linear-gradient(90deg,transparent,#d9af7059 18%,#f1d5a176 50%,#d9af7059 82%,transparent)}
+header .brand{color:#f3d9a6}
+.brand .star{transition:transform .85s cubic-bezier(.15,.64,.18,1)}
+.brand:hover .star{transform:rotate(90deg)}
+.stage:after{background:linear-gradient(90deg,#020b19f2 0%,#041326d9 19%,#04142ab0 32%,#03132959 46%,transparent 61%),linear-gradient(0deg,#030c19,transparent 22%),linear-gradient(180deg,#06122357,transparent 28%)}
+.stage[data-art=serpe] img{object-position:72% 48%}
+.stage[data-art=oceano] img{object-position:59% 48%}
+.stage[data-art=pozzo] img{object-position:56% 48%}
+.intro h1{font-size:clamp(4.5rem,7.6vw,7.7rem);letter-spacing:.085em}
+.intro p{max-width:min(23em,95%)}
+.intro .quiet svg{width:24px;height:24px}
+.hero .thumbs button{aspect-ratio:1.75;opacity:.76;overflow:visible}
+.hero .thumbs button[aria-pressed=true]{opacity:1;box-shadow:0 0 24px #e0b37044}
+.thumbs button[data-scene=candore] img,.tile img[src="candore.jpg"],.tile img[data-file="candore.jpg"]{object-position:80% 0}
+.hero .dust{display:none}
+.lightfield{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:0;mix-blend-mode:screen}
+.hero .lightfield{z-index:-1}
+.splash{min-height:clamp(470px,74svh,940px);padding-bottom:clamp(50px,8vh,120px)}
+.splash:after{background:linear-gradient(90deg,#020a18ef,#0413268f 34%,transparent 70%),linear-gradient(0deg,#030c19,transparent 46%)}
+.splash>div,.intro{position:relative;z-index:1}
+.sceneNav{z-index:2}
+.splash h1,.inscription h1,.inscription h2{color:#fff2d6;letter-spacing:.025em;text-shadow:0 5px 24px #0006}
+.splash p{max-width:39ch}
+[data-page=risveglio] .splash img{object-position:64% 62%}
+[data-page=gioco] .splash img{object-position:70% 45%}
+[data-page=terre] .splash img{object-position:60% center}
+.chapters,.trail{background:#061323;border-block:1px solid var(--line)}
+.continue{min-height:clamp(320px,47vh,600px);margin-top:76px}
+.discover+.continue,.descentBook+.continue{margin-top:0}
+.continue:after{background:linear-gradient(0deg,#020b19ce,transparent 48%,#030c19cc),#020a1861}
+.discover h2,.split h2,.prose h2,.social h2{font-size:clamp(1.7rem,2.1vw,2.25rem)}
+.prose,.chronicle,.note{font-size:1.12rem;line-height:1.78}
+.chronicle p,.prose p,.split p{color:#ced8e2}
+.wide,figure button{position:relative}
+.wide:before{content:'';position:absolute;top:-11px;left:8%;width:84%;height:1px;background:linear-gradient(90deg,transparent,#c99f645e,transparent)}
+.tile:after{background:linear-gradient(0deg,#020b18,#051124c9 25%,transparent 76%)}
+.tile img,.split img{object-position:61% center}
+.split img[src="candore.jpg"],.split img[data-file="candore.jpg"]{object-position:80% 0}
+.tile{border-bottom-color:#b29160}
+.tile:hover{border-bottom-color:#ffde9f}
+.descentBook{position:relative;padding-bottom:var(--trail)}
+.trail{position:sticky;top:calc(100svh - var(--trail));height:var(--trail);margin-bottom:calc(-1 * var(--trail));display:grid;grid-template-columns:repeat(4,1fr);padding:0 6vw;background:linear-gradient(90deg,#030b18fa,#09182af5,#030b18fa);backdrop-filter:blur(16px);z-index:5;isolation:isolate}
+.trail a{display:flex;align-items:center;justify-content:center;gap:12px;position:relative;font:600 clamp(.78rem,1vw,.94rem) var(--display);letter-spacing:.08em;text-transform:uppercase;color:#b5c3d1}
+.trail span{font:italic 1.05rem Crimson,serif;color:#b19b7c;letter-spacing:.015em}
+.trail a:before,.trail a:after{content:'';position:absolute;top:-1px}
+.trail a:before{height:1px;background:linear-gradient(90deg,transparent,#ebbe79,transparent);width:100%;opacity:0;transform:scaleX(0);transition:.65s}
+.trail a:after{background:#947849;left:50%;width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);transition:.45s}
+.trail a[aria-current],.trail a:hover,.trail a[aria-current] span{color:#f7d8a2}
+.trail a[aria-current]:before{opacity:1;transform:scaleX(1)}
+.trail a[aria-current]:after{background:#ffdf92;box-shadow:0 0 14px #ffbf5b;width:9px;height:9px}
+.folio{scroll-margin-top:calc(-1 * var(--head) - 32px)}
+.vista{position:relative;isolation:isolate;min-height:max(635px,100svh);display:grid;align-items:center;overflow:hidden;padding:calc(var(--head) + 60px) 7.6vw calc(var(--trail) + 64px)}
+.vista .back{z-index:-3;object-position:65% 45%}
+.vista:before,.vista:after{position:absolute;inset:0;content:'';z-index:-1;pointer-events:none}
+.vista:before{background:linear-gradient(90deg,#010a18ed,#0210249c 30%,transparent 62%),linear-gradient(0deg,#030c19 1%,transparent 30%,transparent 82%,#030c199c)}
+.vista:after{background:linear-gradient(176deg,#030c19,transparent 21%);opacity:.75}
+#marmo .vista:after{opacity:0}
+#marmo .vista .back{top:calc(var(--head) - 6px);height:calc(100% - var(--head) - var(--trail) + 7px);object-position:69% top}
+#marmo .vista:before{background:linear-gradient(90deg,#020a17e8,#030f23ab 28%,transparent 62%),linear-gradient(0deg,#030c19 4%,transparent 25%,transparent 80%,#030c19a1 93%,#030c19)}
+#corte .vista .back{object-position:75% 44%}
+#corte .vista:before{background:linear-gradient(90deg,#020a18f5,#041326d4 27%,transparent 58%),linear-gradient(0deg,#030c19,transparent 39%)}
+#trono .vista .back{object-position:58% 42%}
+#abisso .vista .back{object-position:58% 52%}
+.inscription{position:relative;z-index:1;width:min(42vw,650px)}
+.inscription h1,.inscription h2{font-size:clamp(3.35rem,6.1vw,7.1rem);line-height:1.12;margin:24px 0 22px}
+.inscription h2{font-size:clamp(2.8rem,4.35vw,5.25rem)}
+.inscription p{font:italic clamp(1.23rem,1.63vw,1.65rem)/1.44 Crimson,Georgia,serif;color:#f5e8d0;max-width:30ch;text-wrap:balance;text-shadow:0 2px 6px #0008}
+.inscription cite{font-size:.69rem;letter-spacing:.14em;display:block;margin-top:12px}
+.jump{display:flex;align-items:center;gap:16px;width:max-content;max-width:100%;margin-top:38px;font:600 .79rem var(--display);text-transform:uppercase;letter-spacing:.11em;color:#edce9b}
+.jump svg,.fullPhoto{color:#f8d59e;width:44px;height:44px;border-radius:50%;border:1px solid #d5ae6a85;background:#04112363;display:grid;place-items:center}
+.jump svg{padding:10px;transition:transform .38s,border-color .38s}
+.jump:hover svg{transform:translateY(5px);border-color:#f5cd87}
+.fullPhoto{position:absolute;bottom:calc(var(--trail) + 36px);right:5vw;z-index:2}
+.fullPhoto:hover{background:#11223f;border-color:#ffc379}
+.chronicle{max-width:1240px;display:grid;grid-template-columns:1fr 1.55fr;gap:7vw;padding:clamp(68px,8vw,130px) 6vw clamp(90px,10vw,145px);margin:0 auto}
+.chronicle>div:first-child{position:relative}
+.chronicle .seal{width:115px;height:115px;margin:0 0 20px -8px;color:#dfb46c}
+.chronicle h2{margin-top:20px;font-size:clamp(1.75rem,2.4vw,2.5rem)}
+.chronicle p{margin-bottom:1.25em}
+.chronicle p:first-child:first-letter{float:left;font:3.85rem/.85 var(--display);color:#eac48b;margin:9px 10px 0 0}
+.chronicle figure{margin-top:38px}
+.chronicle figure img{aspect-ratio:1.7;object-position:62% center}
+@media(min-width:761px) and (max-width:1030px){
+ .intro h1{font-size:8.7vw}
+ .inscription{width:53vw}
+ .trail{padding:0 3vw}
+ .trail a{letter-spacing:.04em}
+ .chronicle{gap:4vw}
+}
+@media(max-width:760px){
+ :root{--trail:68px}
+ .stage:after{background:linear-gradient(0deg,#030c19 1%,#030c19d9 10%,#06112035 24%,transparent 44%),linear-gradient(180deg,#06122380,transparent 24%)}
+ .stage[data-art=serpe] img{object-position:76% 48%}
+ .stage[data-art=pozzo] img{object-position:62% 50%}
+ .intro h1{font-size:clamp(3.4rem,15.8vw,5.25rem)}
+ .intro p{max-width:min(23em,100%)}
+ .hero .thumbs button{aspect-ratio:1.5}
+ .splash{min-height:clamp(490px,73svh,690px);padding-bottom:40px}
+ .splash:after{background:linear-gradient(0deg,#030c19 0%,#041327ba 31%,transparent 71%),linear-gradient(180deg,#03112378,transparent 24%)}
+ .splash p{max-width:36ch}
+ .trail{padding:0 .6vw}
+ .trail a{flex-direction:column;gap:4px;font-size:clamp(.53rem,2.2vw,.77rem);letter-spacing:.01em;text-align:center}
+ .trail span{font-size:.92rem}
+ .vista{align-items:end;min-height:max(720px,100svh);padding:0 6vw calc(var(--trail) + 36px)}
+ .inscription{width:100%}
+ .inscription h1,.inscription h2{font-size:clamp(2.35rem,10vw,3.8rem);margin:14px 0}
+ .inscription p{font-size:1.17rem;line-height:1.34}
+ .inscription cite{font-size:.63rem;letter-spacing:.09em}
+ .inscription .kicker{letter-spacing:.13em}
+ .jump{margin-top:24px;font-size:.73rem;gap:12px}
+ .fullPhoto{right:6vw}
+ .vista .back,#marmo .vista .back{top:0;height:calc(100% - 214px)}
+ #marmo .vista .back{top:var(--head);height:calc(100% - 284px);object-position:86% top}
+ #corte .vista .back{object-position:79% center}
+ #trono .vista .back{object-position:72% center}
+ #abisso .vista .back{object-position:63% center}
+ .vista:before,#marmo .vista:before,#corte .vista:before{background:linear-gradient(0deg,#030c19 220px,#030c19c2 285px,transparent 440px),linear-gradient(180deg,#030c19b0,transparent 24%)}
+ .chronicle{display:block;padding:68px 7vw 100px}
+ .chronicle h2{margin:18px 0 28px}
+ .chronicle .seal{position:absolute;right:0;top:-28px;width:78px;height:78px;opacity:.55}
+ .chronicle p:first-child:first-letter{font-size:3.1rem}
+ .continue{min-height:255px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .intro>*,.splash>div>*,.folio:first-of-type .inscription>*{animation:lit .95s cubic-bezier(.15,.64,.24,1) both}
+ .intro h1,.splash h1,.folio:first-of-type .inscription h1{animation-delay:.09s}
+ .intro .subline,.splash p,.folio:first-of-type .inscription p{animation-delay:.18s}
+ .intro p,.splash .btn,.folio:first-of-type .inscription cite{animation-delay:.26s}
+ .intro .actions,.folio:first-of-type .inscription a{animation-delay:.35s}
+ .sceneNav,.trail{animation:lightUp 1.15s ease both}
+ .stage .fading{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+ .inscription .jump svg{animation:beacon 3s ease-in-out infinite}
+ .chronicle .seal{transform-origin:50% 50%}
+}
+@keyframes lit{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:none}}
+@keyframes lightUp{from{opacity:.15}to{opacity:1}}
+@keyframes beacon{50%{box-shadow:0 0 25px #e6bb6f29,inset 0 0 12px #e6bb6f1a;border-color:#ffd992}}
+@media(prefers-reduced-motion:reduce){.lightfield{display:none}}
+@media(max-height:600px) and (min-width:761px){.vista{padding:105px 7vw 112px;min-height:570px}.inscription h1,.inscription h2{font-size:3rem}.jump{margin-top:22px}:root{--trail:56px}}
+@media(min-aspect-ratio:23/10){#marmo .vista .back{object-position:70% 8%}.stage img{object-position:64% 36%}}
+.below{position:absolute;inset:0;z-index:-2;clip-path:circle(0 at 50% 50%);pointer-events:none}
+#marmo .below img.back{object-position:56% 55%}
+.lift{position:absolute;right:calc(5vw + 69px);bottom:calc(var(--trail) + 32px);display:flex;flex-direction:row-reverse;align-items:center;gap:14px;z-index:3;font:600 .76rem var(--display);letter-spacing:.13em;color:#ffe1a7;text-transform:uppercase;text-shadow:0 2px 6px #000}
+.orb{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:1px solid #e7c084ad;box-shadow:0 0 25px #ffc87845;background:radial-gradient(circle,#89502c 0,#09182b 55%,#010913)}
+.orb svg{width:50px;height:50px;transition:transform 1.3s cubic-bezier(.58,.04,.16,1)}
+.orb:before{content:'';position:absolute;inset:-6px;border:1px dashed #d4ae7880;border-radius:50%}
+.lift:hover .orb{box-shadow:0 0 36px #f4c27890}
+.lift:hover svg{transform:rotate(45deg)}
+.lift[aria-pressed=true] svg{transform:rotate(180deg)}
+.depth .orb{background:radial-gradient(circle,#4988ba 0,#09182b 55%,#010913);box-shadow:0 0 30px #67bfff66}
+.revelation{width:1px;height:1px;overflow:hidden;position:absolute;clip-path:inset(50%)}
+@media(max-width:760px){
+ .lift{bottom:auto;top:calc(var(--head) + 25px);right:auto;left:6vw;flex-direction:row;gap:14px;font-size:.63rem;letter-spacing:.075em;background:linear-gradient(90deg,transparent 11%,#020b19a1 24%,#020b19a1 88%,transparent);padding-right:14px}
+ .orb{width:44px;height:44px}
+ .orb svg{width:41px;height:41px}
+ #marmo .below img.back{object-position:62% center}
+ .hero .sceneNav .currentScene{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.orb:before{animation:litOrbit 20s linear infinite}}
+@keyframes litOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orb svg{transition:none}}

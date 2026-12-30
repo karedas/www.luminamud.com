@@ -1,0 +1,210 @@
+[
+  {
+    "id": "xandria",
+    "name": "Xandria",
+    "art": "candore",
+    "tag": "La capitale",
+    "lead": "Quando passa la Regina, perfino i venditori del porto tacciono. Un bambino accanto a te ha una domanda.",
+    "story": "Dal mercato al Trono d’Oro, una città in ginocchio sotto la maschera di Krys-Thea II.",
+    "sighting": "Lucertole cieche"
+  },
+  {
+    "id": "bacino",
+    "name": "Il Bacino di Xandros",
+    "art": "bacino",
+    "tag": "Il veliero dalle vele verdi",
+    "lead": "Un’ancora sfiora la cima dell’albero di maestra. Per vedere a quale nave appartiene devi ripararti gli occhi dal sole.",
+    "story": "A occidente il vento strappa al Bacino intere masse d’acqua. Nelle sfere sospese in cielo guizzano banchi di pesci argentati. Ogni tanto ci resta prigioniera una nave.|Da tre estati i pescatori tengono d’occhio il veliero dalle vele verdi. Oggi è così vicino che il tuo capitano ordina di lanciare una cima. Al terzo lancio un ragazzo si sporge dalla murata del veliero e la prende al volo.|La lega al parapetto e si cala a mani nude. Appena tocca il ponte si inginocchia e bacia le assi. Poi srotola una carta fradicia sotto gli stivali del capitano.|«Quante ore ci restano prima del tramonto? Se prendiamo la corrente adesso vi guido fino al porto sommerso. Da lassù si vede ancora la strada.»",
+    "onward": [
+      "campane",
+      "Cerca il porto sommerso"
+    ]
+  },
+  {
+    "id": "bosco",
+    "name": "Il Bosco dei Nodi",
+    "art": "bosco",
+    "tag": "I lupi delle radici",
+    "lead": "Un cervo immobile fra le felci. Fra le sue corna si è impigliato il filo rosso che segna la strada del ritorno.",
+    "story": "Nel Bosco dei Nodi i cacciatori tendono un filo rosso da una quercia all’altra. Anche al buio ti basta tenerlo fra le dita per ritrovare il campo.|Il filo si tende di colpo e comincia a scorrerti fra le dita. Ti brucia il palmo. Fra le felci la testa del cervo si solleva a scatti, la lingua penzola da un lato. Un lupo lo sta trascinando per la gola. Con una zampa larga quanto uno scudo spezza il ramo a cui era legato il filo.|«Dammi la mano. Su!» La guida è già a cavalcioni di una quercia. Ti appendi al suo braccio e cerchi un appoggio per i piedi.|Il lupo ha ancora il cervo fra i denti quando senti il secondo chiudere le fauci sul tacco del tuo stivale.",
+    "onward": [
+      "voliera",
+      "Raggiungi la Voliera"
+    ],
+    "sighting": "Lupi delle radici"
+  },
+  {
+    "id": "terrazzamenti",
+    "name": "I Terrazzamenti di Syrax",
+    "art": "arature",
+    "tag": "Il canto della mietitura",
+    "lead": "A fine estate il canto di Syrax si sente meglio sdraiati nel grano.",
+    "story": "Al tramonto, dalla terrazza più alta, parte una nota così bassa che la senti nelle costole. Le spighe si piegano a migliaia e la musica scende per i campi fino al lago.|La bambina accanto a te canta a squarciagola. Tiene la nota finché diventa paonazza, poi scoppia a ridere e tocca a suo padre darle il cambio. Quando il fiato manca anche a lui, tutti e due guardano te.|A metà della tua prima nota si accende una finestra sull’altra riva. Alla fine della seconda hai davanti un’intera collina di lumi.",
+    "onward": [
+      "bacino",
+      "Scendi al Bacino"
+    ]
+  },
+  {
+    "id": "gelo",
+    "name": "Il Gelo Silente",
+    "art": "serpe",
+    "tag": "La serpe sotto il lago",
+    "lead": "Sotto il ghiaccio si apre un occhio azzurro. La pupilla si stringe alla luce della tua lanterna.",
+    "story": "Sull’altra riva il disgelo ha scoperto una scalinata nel ghiacciaio. Sull’ultimo gradino arde un braciere. Da quattro notti qualcuno, lassù, manda segnali verso il molo. La guida è convinta che sia sua figlia.|La sposti a destra. L’occhio gira nell’orbita. A sinistra. Ti segue. A mezzo lago hai la testa della serpe sotto i piedi e la coda ancora avvolta ai pali del molo.|La guida sfila dallo zaino una piccola slitta. Le sue dita tremano tanto che tocca a te legarci il lume. «Al mio segnale corri verso la scala. Se cado, tu vai a prenderla lo stesso.»|«Via!» Dà una spinta alla slitta. La luce fila verso il largo. L’occhio la segue e per un istante riesci a respirare.|Il ghiaccio si inarca. Partite di corsa, voi due da una parte, la slitta dall’altra. Davanti a voi, in cima alla scala, la fiamma si oscura due volte.",
+    "onward": [
+      "terre#nord",
+      "Leggi il diario della traversata"
+    ],
+    "sighting": "La serpe del lago"
+  },
+  {
+    "id": "palude",
+    "name": "La Palude della Carne",
+    "art": "palude",
+    "tag": "La voce del barcaiolo",
+    "lead": "Da una cappella invasa dalle canne arriva una richiesta d’aiuto. La voce è quella del tuo barcaiolo. È seduto accanto a te.",
+    "story": "L’uomo ti preme una mano sulla bocca. Fra le colonne una radice si gonfia a ogni respiro. La corteccia si spacca e dalle labbra di legno esce un singhiozzo.|«Una cantatrice», ti soffia all’orecchio. «Se le rispondi si prende anche la tua voce.»|Da quando la piaga di Zul ha raggiunto i canali, i barcaioli passano al largo della cappella. Nell’acqua bassa vedi le radici strette attorno a tre chiglie sfondate.|Dal campanile cala una giubba annodata per le maniche. Sul petto c’è una toppa gialla a forma di pesce. Il barcaiolo lascia il remo. «Quel pesce gliel’ho cucito io.»|Si alza così in fretta che la barca sbanda. Lo afferri per la cintura appena in tempo. Una radice sale lungo il bordo, tasta il punto dove lui teneva la mano.|Mentre spingi la barca al largo, dalla bocca fra le canne esce una voce nuova. «Papà?»",
+    "onward": [
+      "terre#sud",
+      "Segui il canale fra le rovine"
+    ],
+    "sighting": "Le cantatrici di Zul"
+  },
+  {
+    "id": "sarti",
+    "name": "La Torre Capovolta",
+    "art": "sarti",
+    "tag": "I ladri del temporale",
+    "lead": "La prima goccia di pioggia si ferma a mezz’aria. Poi ne cadono a migliaia e sopra Xandria affiora una ragnatela grande quanto la città.",
+    "story": "Al centro della tela pende la Torre Capovolta. Nella cella campanaria ardono ancora le lanterne dei guardiani, benché l’ultima scala sia crollata secoli fa.|Dai tetti parte un solo filo abbastanza spesso da reggere una persona. La Filatrice vi tiene appoggiata una zampa. Sente persino un corvo che ripiega le ali a metà strada.|«Fra il lampo e il tuono, stai fermo. Quando tuona, corri.» La ladra si infila i grimaldelli nella cintura e mette un piede sul filo. Il primo tuono la porta fino al comignolo. Il secondo oltre i tetti.|Aspetti il terzo. Fra le nuvole si apre uno squarcio di azzurro.|Il primo grimaldello rimbalza sulle tegole. Il secondo ti cade in grembo.",
+    "onward": [
+      "xandria#abisso",
+      "Esplora il sottosuolo di Xandria"
+    ],
+    "sighting": "La Filatrice"
+  },
+  {
+    "id": "voliera",
+    "name": "La Voliera",
+    "art": "voliera",
+    "tag": "Tre corvi per tre dispersi",
+    "lead": "Per trovare un disperso, i monaci affidano a un corvo una ciocca dei suoi capelli.",
+    "story": "Se trova il disperso senza vita, il corvo riporta la ciocca al convento. Se respira ancora, gli resta accanto e chi viene a cercarlo può seguirne il richiamo.|Da nove giorni, ogni mattina, una donna sale alla Voliera a chiedere dei figli scomparsi nelle gole. Il primo giorno ha portato tre riccioli avvolti nella carta, i primi che aveva tagliato a ciascuno dei suoi bambini. Stamattina si ferma sulla soglia. «È tornato qualche corvo?»|«Nemmeno uno», le dici. Lei si siede sul gradino per riprendere fiato. È la prima volta che la vedi sorridere.|Quella sera, alla luce dei lampi, scorgi i tre corvi. Sono appollaiati alle finestre della Torre Capovolta, sopra i tetti di Xandria.",
+    "onward": [
+      "sarti",
+      "Segui il corvo fino alla torre"
+    ]
+  },
+  {
+    "id": "saline",
+    "name": "Le Saline di Vetra",
+    "art": "saline",
+    "tag": "Le stelle di sale",
+    "lead": "Quando il vento si placa, nelle vasche di sale si vedono le stelle in pieno giorno.",
+    "story": "I raccoglitori camminano scalzi fra le costellazioni. Ogni tanto uno si china e solleva dall’acqua una piccola stella di sale, ancora tiepida.|Una bambina te ne mette una in mano. «Tienila per le punte. Se la chiudi nel pugno sudi e la sciogli.» Ti accompagna fino a casa sua per mostrarti come si appende una stella al filo della finestra.|Al tramonto, dal promontorio, cerchi di ritrovare quella finestra. Solo quando si alza il vento riesci a capire dove finisce il cielo e comincia Vetra. Le stelle appese ai fili dondolano tutte insieme.",
+    "onward": [
+      "terrazzamenti",
+      "Segui la strada del grano"
+    ]
+  },
+  {
+    "id": "fucine",
+    "name": "Grave-Profonda",
+    "art": "forgia",
+    "tag": "Il martello di mio padre",
+    "lead": "Da quando la miniera è crollata, ogni notte qualcuno batte sul ferro dall’altra parte della frana.",
+    "story": "Mia madre riconoscerebbe fra mille il colpo doppio del martello di mio padre. Al sesto giorno di scavi ha portato in galleria la sua camicia pulita. «Non vorrà tornare a casa conciato a quel modo.»|Al settimo giorno abbiamo aperto una breccia. Mia madre mi ha spinto da parte per arrivarci prima. Ho fatto in tempo ad afferrarla per il grembiule quando dalla fessura è uscita una lunga antenna color rame.|Nel chiarore della forgia, un tarlo del ferro più grande di un cavallo batteva sul binario con le mandibole. Due colpi. Una pausa. Altri due.|Mia madre ha ripiegato la camicia. Io ho visto il tarlo voltarsi verso le puntellature e ho gridato a tutti di uscire.|Stavamo ancora correndo quando ha ceduto il primo sostegno.",
+    "onward": [
+      "peso",
+      "Cerca il passo dei minatori"
+    ],
+    "sighting": "Tarli del ferro"
+  },
+  {
+    "id": "dune",
+    "name": "Le Dune Nebbiose",
+    "art": "dune",
+    "tag": "La vigilia del Grande Oblio",
+    "lead": "Al tramonto, nell’arco in cima alla duna si vede Morvanya com’era prima della sua rovina.",
+    "story": "Oltre la soglia i mercanti ritirano le tende. Una bambina rincorre un cane fra le bancarelle. Aggiri il pilastro per fermare il cane e ti ritrovi a sprofondare nella sabbia, fra colonne spezzate.|Un foglio ancora umido d’inchiostro svolazza fuori dall’arco. È una pagina del registro di una locanda di Morvanya, datata la sera prima del Grande Oblio. Sotto il tuo nome c’è il numero della stanza.|«Finalmente!» La bambina è tornata a prenderti. Ha i sandali pieni di sabbia e porta al collo una chiave col tuo stesso numero.",
+    "onward": [
+      "morvanya",
+      "Entra a Morvanya"
+    ]
+  },
+  {
+    "id": "morvanya",
+    "name": "Le rovine di Morvanya",
+    "art": "morvanya",
+    "tag": "I leoni dell’archivio",
+    "lead": "Da diciassette secoli i custodi di Morvanya danno la caccia a chi porta via anche un solo foglio dall’archivio.",
+    "story": "Fra gli scaffali della rotonda riposano leoni d’alabastro. Uno tiene fra le fauci un braccio bianco di polvere. Da sotto un anello cola ancora sangue.|Sul leggio è aperto il registro degli ospiti. Alla pagina che porta il tuo nome qualcuno ha cucito una mappa. Una linea rossa attraversa il deserto e termina sulla riva di un fiume.|Sollevi un angolo della mappa. Il filo cede con un piccolo schiocco. Dalla fila dei leoni si leva una testa.|«Rimettila giù.» La guida ti tiene il polso, ma sei tu a dover spianare la carta. L’artiglio che raschia il pavimento si ferma contro il tuo stivale.|Per la prossima ora, col fiato del leone sul collo, impari a memoria ogni svolta della strada per il fiume.",
+    "onward": [
+      "traghetto",
+      "Trova il traghetto"
+    ],
+    "sighting": "Leoni d’alabastro"
+  },
+  {
+    "id": "traghetto",
+    "name": "Il Traghetto dei Volti",
+    "art": "traghetto",
+    "tag": "La passeggera sul molo",
+    "lead": "Il traghettatore ti porge una maschera di porcellana. «Tienila finché non tocchi terra. Qui sotto collezionano facce.»",
+    "story": "A metà del fiume una donna si china a raccogliere un remo. Per un istante la maschera le scivola di lato.|Nel riflesso il suo volto rimane immobile anche quando lei si rialza. Poi sorride e nuota controcorrente verso il molo.|Quando accostate, la donna col remo è ancora al tuo fianco. La sua gemella vi aspetta sulla banchina, asciutta dalla testa ai piedi.|Ti tende la mano per aiutarti a scendere. Senti la porcellana scricchiolare sotto le tue dita.",
+    "onward": [
+      "dune",
+      "Riprendi la pista delle dune"
+    ]
+  },
+  {
+    "id": "campane",
+    "name": "Le Campane Sommerse",
+    "art": "campane",
+    "tag": "Tre rintocchi per la cripta",
+    "lead": "Quando suonano le campane, l’acqua si ritira dalla navata. Per pochi minuti puoi camminare sul fondo del lago.",
+    "story": "Al primo rintocco le barche si radunano davanti al rosone. Al secondo i pescatori calano le scale. Salti gli ultimi pioli e corri fra le panche fino alla cripta.|Sulla parete di fondo c’è l’affresco per cui i sacerdoti di Xandria ti hanno pagato il viaggio. I Sette Eterni sono in ginocchio ai piedi di un trono. La figura seduta sul trono ha il volto coperto di limo.|Ti arrampichi sull’altare. Hai appena passato la manica sugli occhi della figura quando il terzo rintocco ti scuote le ossa.|Dalla scala ti gridano di sbrigarti. L’acqua ha già coperto i gradini della cripta. Ti manca una passata per scoprire quel viso.",
+    "onward": [
+      "le-lance",
+      "Scopri i Sette Eterni"
+    ]
+  },
+  {
+    "id": "peso",
+    "name": "I Canyon del Peso",
+    "art": "peso",
+    "tag": "Il nido sulla corona del re",
+    "lead": "Il ponte più antico del Reame poggia sulle spalle di un re di pietra. Sotto la sua corona nidificano i grifoni.",
+    "story": "Le ali del primo oscurano il sentiero. I muli si imbizzarriscono. Dall’alto piovono schegge di roccia e, fra le schegge, una fibbia d’argento con lo stemma della spedizione che stai cercando.|Una corda passa sopra il parapetto. Un uomo la tiene avvolta attorno alla vita. Lo vedi scivolare verso il bordo, i tacchi che scavano due solchi nella ghiaia.|«Prendi la corda!»|Ti butti su di lui e afferri la canapa con entrambe le mani. Il peso ti sbatte in ginocchio. Oltre il bordo, appesa all’altro capo, una donna cerca a tentoni un appiglio.|Sopra la corona del re il grifone richiude le ali e si lascia cadere.",
+    "onward": [
+      "fucine",
+      "Scendi a Grave-Profonda"
+    ],
+    "sighting": "Nidi di grifoni"
+  },
+  {
+    "id": "valthos",
+    "name": "La Cuna di Valthos",
+    "art": "guglie",
+    "tag": "L’alba delle Sette Lance",
+    "lead": "Dalla Cuna di Valthos, all’alba, si vedono tutte e sette le Lance.",
+    "story": "Scendi fra i frutteti sul carro di una fioraia. Sotto gli archi degli acquedotti la donna ferma il cavallo e ti fa salire in piedi sul sedile. «Su, che dal basso ne perdi due dietro le torri.»|Il sole tocca le guglie. Il vapore si alza dalla valle e, una dopo l’altra, sette colonne di luce si stagliano fino al limite del cielo. Il cavallo riparte da solo mentre hai ancora la bocca aperta.|«Fa questa strada da dodici anni», dice la fioraia. «Lo sa quanto dura.»",
+    "onward": [
+      "xandria",
+      "Entra a Xandria"
+    ]
+  },
+  {
+    "id": "sacche",
+    "name": "Le Sacche di Silenzio Assoluto",
+    "art": "sacche",
+    "tag": "La prova del filo di lana",
+    "lead": "La guida lancia una fiaccola sulla pista. A dieci passi da voi spariscono insieme la fiamma e il legno.",
+    "story": "«Fermi!» L’ultimo carro urta quello davanti. Un cavallo si impenna. La guida gli si appende alla briglia e lo costringe a girarsi. Gli zoccoli ricadono a un palmo dal punto in cui è sparita la fiaccola.|La guida lega un filo di lana a un rocchetto e lo fa rotolare sulla pista. Il legno scompare nello stesso punto della fiaccola. Lei recupera il filo. Ti passa fra le dita il capo reciso. Un taglio netto, senza un pelo fuori posto.|«Ieri siamo passati di qui», protesta uno degli Integri.|«Ieri la Sacca di Silenzio era dietro quella collina.»|L’uomo guarda la collina. Poi scende dal carro e aiuta il cocchiere a far girare i cavalli. Per il giorno di viaggio in più offre il doppio della paga.",
+    "onward": [
+      "dune",
+      "Segui la carovana"
+    ]
+  }
+]

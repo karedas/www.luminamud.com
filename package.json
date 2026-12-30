@@ -10,6 +10,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "editoria": "node editoria/build.cjs --write",
+    "test:editoria": "node editoria/build.cjs",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",

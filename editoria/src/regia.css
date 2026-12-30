@@ -1,0 +1,102 @@
+/* La scena segue la lettura. Il documento mantiene lo scorrimento nativo. */
+header{translate:0 var(--retreat,0px);will-change:translate}
+header.open,header:focus-within{translate:0 0}
+.hero{touch-action:pan-y pinch-zoom}
+.hero .stage{translate:0 var(--drift,0px)}
+.stage .outgoing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .intro,.vista .inscription,.chapterHero>div{translate:0 var(--rise,0px);opacity:var(--out,1)}
+.hero:after,.splash.chapterHero:before{content:'';position:absolute;inset:0;pointer-events:none;background:#030c19;opacity:var(--ink,0);z-index:0}
+.hero .intro p{min-height:3.1em}
+.hero .intro .gold{min-width:220px}
+.hero .sceneNav{gap:clamp(18px,2.4vw,47px);justify-content:flex-start;align-items:center}
+.sceneNav .caption{margin-left:auto}
+.reelStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reelTools{display:flex;align-items:center;gap:4px;color:#ffe4ac;flex-shrink:0}
+.reelTools button{height:44px;width:33px;display:grid;place-items:center;position:relative;color:#f5dcaf}
+.reelTools button:hover{color:#fff}
+.reelTools svg{width:18px;height:18px;display:block}
+.reelTools .reelClock{width:44px;border-radius:50%;background:#030d1a70}
+.reelClock span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #bc9e6d70}
+.reelClock span svg{width:20px;height:20px;stroke-width:2.7px}
+.reelClock.paused span svg{width:17px;height:17px;stroke-width:2px;fill:currentColor}
+.reelClock .clockRing{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg);fill:none;stroke:#f6d79a;stroke-width:1.55;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;filter:drop-shadow(0 0 3px #ffd78b73)}
+.reelTrack{position:absolute;left:0;bottom:-2.3vh;height:1px;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,transparent,#c39c60 40%,#efdaac);pointer-events:none}
+.reelTrack:after{content:'';position:absolute;right:0;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:#f7d8a2;box-shadow:0 0 10px #dfaa57}
+.hero .thumbs button{transition:opacity .55s,border-color .45s,translate .45s}
+.hero .thumbs button[aria-pressed=true]{translate:0 -3px}
+.hero .thumbs button:hover{translate:0 -4px}
+.trail:after{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;transform-origin:left center;transform:scaleX(var(--line,0));background:linear-gradient(90deg,#be8d4a3d,#f9d792);pointer-events:none;z-index:-1}
+.chronicle .seal{rotate:var(--turn,0deg)}
+.folio:where(:not(#marmo,#trono)) .vista>.back,.splash>.back,.continue>img{translate:0 var(--drift,0px)}
+.folio:where(:not(#marmo,#trono)) .vista>.back,.splash>.back,.continue>img{height:calc(100% + 94px);top:-47px}
+#trono .vista .back{height:100%;top:0;translate:0 0}
+.folio:where(:not(#marmo)) .vista.inFilm .inscription:before{content:'';position:absolute;left:0;top:-27px;height:1px;width:min(28vw,350px);background:linear-gradient(90deg,#e7bd77,transparent);transform-origin:left;animation:drawRule 1.45s ease both}
+.insignia .engraving,.chronicle.inFilm .engraving{stroke-dasharray:var(--length);animation:etch 1.65s ease-out both}
+.firmament{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.firmament path{fill:none;stroke:#ffdb99;stroke-width:.9;stroke-dasharray:1;stroke-opacity:.55;filter:drop-shadow(0 0 5px #ffad37)}
+.sky.inFilm .firmament path{animation:mapSky 3.2s ease-in-out both}
+.sky.inFilm .beacon i{animation:wakeStar .82s calc(.12s - var(--delay)) ease backwards}
+.tile:before,.portrait:after{position:absolute;inset:0;content:'';pointer-events:none;z-index:0;background:radial-gradient(circle 180px at var(--mx,50%) var(--my,50%),#ffe0ab32,transparent);opacity:0;mix-blend-mode:screen;transition:opacity .32s}
+.tile:hover:before,.portrait:hover:after{opacity:1}
+.tile div,.portrait div{position:relative}
+.tile img,.continue img,figure img{transition:filter .55s}
+.tile:hover img,.continue:hover img,figure button:hover img{transform:none;filter:brightness(1.13) saturate(1.07)}
+.discover.inFilm .tile{animation:stripOpen 1s cubic-bezier(.15,.55,.18,.98) backwards}
+.discover.inFilm .tile:nth-child(2){animation-delay:.11s}
+.discover.inFilm .tile:nth-child(3){animation-delay:.22s}
+.wide.inFilm button,.continue.inFilm>div{animation:stripOpen .96s cubic-bezier(.15,.55,.18,.98) backwards}
+dialog[open] img{animation:project .48s ease both}
+dialog[open]::backdrop{animation:blackout .4s ease both}
+.secret[open]>:not(summary){animation:unseal .64s ease both}
+@keyframes stripOpen{from{clip-path:inset(12% 0 28%);opacity:.2}to{clip-path:inset(0);opacity:1}}
+@keyframes project{from{opacity:.08;clip-path:inset(26% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes blackout{from{opacity:0}to{opacity:1}}
+@keyframes unseal{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0}}
+@keyframes mapSky{0%{stroke-dashoffset:1;stroke-opacity:0}15%{stroke-opacity:.68}100%{stroke-dashoffset:0;stroke-opacity:.38}}
+@keyframes wakeStar{0%{opacity:.35}60%{box-shadow:0 0 23px 6px #f4c278af}100%{opacity:1}}
+@keyframes etch{from{stroke-dashoffset:var(--length)}to{stroke-dashoffset:0}}
+@keyframes drawRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(min-width:761px) and (max-width:980px){
+ .hero .sceneNav{gap:18px}
+ .hero .thumbs{gap:11px}
+ .sceneNav .caption{gap:12px;letter-spacing:.04em}
+ .reelTools{gap:0}
+ .hero .intro .gold{min-width:170px}
+ .hero .intro p{min-height:4.65em}
+}
+@media(max-width:760px){
+ .hero .sceneNav{justify-content:center;bottom:26px;gap:4vw}
+ .sceneNav .caption{margin-left:0}
+ .reelTools .reelBack,.reelTools .reelNext{display:none}
+ .reelTools .reelClock,.reelClock .clockRing{width:40px;height:40px}
+ .reelClock span{width:36px;height:36px}
+ .reelTrack{width:88%;left:6%;bottom:-14px}
+ .hero .thumbs{gap:2.8vw}
+ .hero .thumbs button{width:min(14.5vw,71px)}
+ .hero .intro .gold{min-width:154px}
+ .hero .intro p{min-height:4.26em;margin:15px auto 19px}
+ .hero .intro{padding-bottom:100px}
+ .hero .intro .subline{font-size:clamp(.74rem,3.55vw,.98rem)}
+ .folio:where(:not(#marmo,#trono)) .vista>.back{height:calc(100% - 214px);top:0;translate:0 0}
+ .splash>.back{height:100%;top:0;translate:0 0}
+ .splash.chapterHero>.back{height:80%}
+ .folio:where(:not(#marmo)) .vista.inFilm .inscription:before{display:none}
+}
+@media(max-width:370px){
+ .hero .intro .gold{min-width:142px}
+ .hero .thumbs button{width:13vw}
+ .hero .sceneNav{gap:3vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .thumbs button,.hero .stage,.intro,.splash>.back,.vista .back,.continue>img{translate:none!important}
+ .firmament path,.insignia .engraving,.chronicle .engraving{stroke-dashoffset:0}
+}
+:root[data-still=yes] .hero .thumbs button{translate:none}
+:root[data-still=yes]::view-transition-new(root),:root[data-still=yes]::view-transition-old(root){animation:none}
+::view-transition-group(through-frame){animation-duration:.78s;animation-timing-function:cubic-bezier(.19,.7,.21,1)}
+::view-transition-image-pair(through-frame){isolation:isolate;overflow:clip}
+::view-transition-old(through-frame),::view-transition-new(through-frame){height:100%;width:100%;object-fit:cover;animation-duration:.68s}
+::view-transition-group(lumina-header){z-index:5}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

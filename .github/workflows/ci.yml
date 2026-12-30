@@ -30,5 +30,8 @@ jobs:
       - name: Lint & format (Biome)
         run: pnpm check:ci
 
+      - name: Check generated pages and editorial tests
+        run: pnpm test:editoria
+
       - name: Typecheck & production build
         run: pnpm build

@@ -20,6 +20,7 @@
       "!.astro",
       "!node_modules",
       "!public",
+      "!editoria",
       "!pnpm-lock.yaml",
       "!**/*.astro"
     ]
